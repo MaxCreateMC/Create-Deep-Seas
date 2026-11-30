@@ -55,6 +55,7 @@ public class LightIndex {
     private static final Map<Long, int[]> PARTS = new ConcurrentHashMap<>();
     private static final Map<BlockState, Integer> SHAPES = new ConcurrentHashMap<>();
     private static final Map<Long, int[]> EMITTERS = new ConcurrentHashMap<>();
+    private static final Map<Long, Runnable> PENDING = new ConcurrentHashMap<>();
     private static final Set<Long> CHUNKS = new HashSet<>();
     private static final AtomicInteger GLOW_VERSION = new AtomicInteger();
     private static final AtomicInteger SOLID_VERSION = new AtomicInteger();
@@ -241,6 +242,7 @@ public class LightIndex {
         SubLevelGlows.clear();
         SubLevelSolids.clear();
         GENERATION.incrementAndGet();
+        PENDING.clear();
         SOLIDS.clear();
         FILTERS.clear();
         PARTS.clear();
@@ -269,7 +271,7 @@ public class LightIndex {
         PalettedContainer<BlockState> states = lit || solid || tinted ? section.getStates().copy() : null;
         int generation = GENERATION.get();
 
-        WORKER.execute(() -> {
+        Runnable task = () -> {
             try {
                 int[] emitters = lit ? collectEmitters(states, glows) : null;
                 long[] bits = solid ? collectSolids(states, glows) : null;
@@ -320,7 +322,14 @@ public class LightIndex {
             } catch (RuntimeException e) {
                 CreateSubmarine.LOGGER.warn("Couldn't index the light of section {}", SectionPos.of(key), e);
             }
-        });
+        };
+
+        if (PENDING.put(key, task) == null)
+            WORKER.execute(() -> {
+                Runnable latest = PENDING.remove(key);
+                if (latest != null)
+                    latest.run();
+            });
     }
 
     static int cover(BlockState state, Map<BlockState, Glow> glows) {

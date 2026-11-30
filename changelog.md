@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.4.9]
+
+### Bug Fixes
+- Fixed the Boat Engine pushing the bow into the water since 3.4.8, it now pushes at the height of the ship's center of mass
+- Fixed a crash when taking the helm with Shoulder Surfing installed
+- Fixed a Steel Cable turning into a normal rope when placed on a holder that already had one
+- Fixed the Vortex Engine filling the memory until the game crashed, mostly with Distant Horizons (#160)
+- Fixed ships with fore-and-aft sails switching between going forward and backward (#151)
+- Fixed the Deep Seas config button covering Quark's button in the pause menu (#152)
+- Fixed the "[Water Cull] tracked=0" text showing with F3+B away from any ship (#148)
+
 ## [3.4.8]
 
 ### Bug Fixes

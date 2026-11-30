@@ -109,13 +109,13 @@ public class SailWindSystem {
             if (fwd != null)
                 return fwd;
         }
-        Vector3d axis = bb.maxX() - bb.minX() >= bb.maxZ() - bb.minZ() ? new Vector3d(1, 0, 0) : new Vector3d(0, 0, 1);
-        orient.transform(axis);
+        Vector3d along = bb.maxX() - bb.minX() >= bb.maxZ() - bb.minZ() ? new Vector3d(1, 0, 0) : new Vector3d(0, 0, 1);
+        Vector3d axis = orient.transform(new Vector3d(along));
         axis.y = 0.0;
         if (axis.lengthSquared() < 1.0e-9)
             return null;
         axis.normalize();
-        double sign = sailPush(root, axis, gameTime);
+        double sign = sailPush(root, along, gameTime);
         UUID id = root.getUniqueId();
         if (Math.abs(sign) < 1.0e-6) {
             Double last = HEADING.get(id);
@@ -131,13 +131,14 @@ public class SailWindSystem {
         return axis;
     }
 
-    private static double sailPush(SubLevel root, Vector3d axis, long gameTime) {
+    private static double sailPush(SubLevel root, Vector3d along, long gameTime) {
         Collection<SubLevel> chain;
         try {
             chain = SubLevelHelper.getConnectedChain(root);
         } catch (RuntimeException e) {
             chain = List.of(root);
         }
+        Quaterniond inverse = root.logicalPose().orientation().conjugate(new Quaterniond());
         double sign = 0.0;
         for (SubLevel s : chain) {
             Quaterniondc orient = s.logicalPose().orientation();
@@ -146,7 +147,8 @@ public class SailWindSystem {
                     continue;
                 Vec3 ln = g.localNormal();
                 Vector3d push = orient.transform(new Vector3d(ln.x, ln.y, ln.z).mul(-g.supportSign()));
-                sign += (push.x * axis.x + push.z * axis.z) * g.area();
+                inverse.transform(push);
+                sign += (push.x * along.x + push.z * along.z) * g.area();
             }
         }
         return sign;
