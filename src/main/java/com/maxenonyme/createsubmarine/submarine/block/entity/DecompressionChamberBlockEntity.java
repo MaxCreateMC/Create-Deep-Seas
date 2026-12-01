@@ -50,9 +50,6 @@ public class DecompressionChamberBlockEntity extends BlockEntity {
         NONE, CHAMBER, ROOM, OCEAN
     }
 
-    // shortcut: rooms over 8192 blocks are ignored, raise the constant if a real room exceeds it.
-    private static final int VANILLA_ROOM_CAP = 8192;
-
     private Mode mode = Mode.NONE;
 
     private CompartmentDetector.Component cachedCompartment;
@@ -180,6 +177,7 @@ public class DecompressionChamberBlockEntity extends BlockEntity {
         Set<BlockPos> room = floodVanilla(worldPosition.relative(front));
         if (room != null)
             return room;
+
         for (Direction dir : getHolesFaces()) {
             if (dir == front)
                 continue;
@@ -217,13 +215,14 @@ public class DecompressionChamberBlockEntity extends BlockEntity {
                 HullSeal.Shape nextShape = HullSeal.of(level.getBlockState(next));
                 if (!nextShape.passable() || !HullSeal.connects(shape, dir, nextShape))
                     continue;
-                if (inside.size() >= VANILLA_ROOM_CAP)
+                if (inside.size() >= 8192)
                     return null;
                 BlockPos cell = next.immutable();
                 inside.add(cell);
                 queue.add(cell);
             }
         }
+
         inside.removeIf(pos -> {
             BlockState state = level.getBlockState(pos);
             return !state.isAir() && !(state.getBlock() instanceof LiquidBlock);
@@ -382,7 +381,7 @@ public class DecompressionChamberBlockEntity extends BlockEntity {
     private void dryHullAround(BlockPos pos) {
         for (Direction dir : Direction.values()) {
             BlockPos hullPos = pos.relative(dir);
-            if (!cachedCompartment.hull().contains(hullPos))
+            if (cachedCompartment != null && !cachedCompartment.hull().contains(hullPos))
                 continue;
 
             BlockState state = level.getBlockState(hullPos);
