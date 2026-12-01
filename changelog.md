@@ -10,6 +10,7 @@
 - Fixed ships with fore-and-aft sails switching between going forward and backward (#151)
 - Fixed the Deep Seas config button covering Quark's button in the pause menu (#152)
 - Fixed the "[Water Cull] tracked=0" text showing with F3+B away from any ship (#148)
+- Fixed players drowning on ladders, trapdoors, slabs and in beds inside a boat's hold (#149, thanks to Koulmoir)
 - Fixed black streaks flickering on grass, kelp and other thin plants with the Vortex Engine's Pixel Mode and colored lighting (#155)
 
 ## [3.4.8]
