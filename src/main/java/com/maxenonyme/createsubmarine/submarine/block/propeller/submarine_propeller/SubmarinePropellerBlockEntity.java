@@ -76,7 +76,7 @@ public class SubmarinePropellerBlockEntity extends BasePropellerBlockEntity {
     public double getThrust() {
         if (groupMaster == null)
             return super.getThrust();
-        return isGroupMaster() && isSubmerged() ? groupThrust : 0;
+        return isGroupMaster() ? groupThrust : 0;
     }
 
     @Override
@@ -246,13 +246,19 @@ public class SubmarinePropellerBlockEntity extends BasePropellerBlockEntity {
 
         if (isGroupMaster()) {
             SubmarinePropellerBlockEntity fastest = this;
+            int wet = 0;
             for (BlockPos member : members) {
-                if (level.getBlockEntity(member) instanceof SubmarinePropellerBlockEntity prop
-                        && Math.abs(prop.rotationSpeed) > Math.abs(fastest.rotationSpeed))
+                if (!(level.getBlockEntity(member) instanceof SubmarinePropellerBlockEntity prop))
+                    continue;
+                if (Math.abs(prop.rotationSpeed) > Math.abs(fastest.rotationSpeed))
                     fastest = prop;
+                if (prop.isSubmerged())
+                    wet++;
             }
+
             driver = fastest.worldPosition;
-            groupThrust = memberThrust * fastest.getDirectionIndependentSpeed() * groupSize * groupSize;
+            groupThrust = memberThrust * fastest.getDirectionIndependentSpeed() * groupSize * groupSize
+                    * wet / Math.max(1, members.length);
         } else {
             driver = null;
         }

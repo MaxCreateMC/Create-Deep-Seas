@@ -1,5 +1,6 @@
 package com.maxenonyme.vortexengine;
 
+import com.mojang.logging.LogUtils;
 import net.neoforged.fml.loading.FMLPaths;
 
 import java.io.IOException;
@@ -36,6 +37,7 @@ public class VortexStartup {
                     return !text.substring(text.indexOf('=') + 1).strip().startsWith("false");
             }
         } catch (IOException e) {
+            LogUtils.getLogger().warn("Couldn't read {}, the Vortex Engine stays on", file, e);
             return true;
         }
 

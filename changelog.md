@@ -17,6 +17,11 @@
 - Fixed the "[Water Cull] tracked=0" text showing with F3+B away from any ship (#148)
 - Fixed players drowning on ladders, trapdoors, slabs and in beds inside a boat's hold (#149, thanks to Koulmoir)
 - Fixed black streaks flickering on grass, kelp and other thin plants with the Vortex Engine's Pixel Mode and colored lighting (#155)
+- Fixed the Oar doing nothing when the boat was moored next to a bigger one
+- Fixed a 2x2 or 3x3 Submarine Propeller losing all its thrust as soon as one corner came out of the water
+- Fixed the Decompression Chamber deleting water when it drained a waterlogged block
+- Fixed light from the Vortex Engine going through a slab when a mob or player stood on it
+- Fixed sun rays reaching water under a roof with the Vortex Engine
 
 ## [3.4.8]
 

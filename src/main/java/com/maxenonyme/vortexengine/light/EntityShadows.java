@@ -139,11 +139,14 @@ public class EntityShadows {
 
             int mask = entry.getValue();
             if (mask != 0 && cells[base + 3] != (byte) 255) {
-                if (cells[base + 3] == 1)
+                boolean partial = cells[base + 3] == 1;
+                if (partial)
                     mask |= cells[base] & 255;
 
                 int share = Math.min(Integer.bitCount(mask) * 32, 255);
-                packed = mask << 24 | share << 16 | share << 8 | 2;
+                packed = partial
+                        ? (cells[base] & 255) << 24 | share << 16 | share << 8 | 1
+                        : mask << 24 | share << 16 | share << 8 | 2;
             }
 
             ShadowGrid.write(index, packed);

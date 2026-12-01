@@ -419,6 +419,12 @@ public class DecompressionChamberBlockEntity extends BlockEntity {
                 pendingDrain = 0;
                 break;
             }
+            if (level.getBlockState(p).hasProperty(BlockStateProperties.WATERLOGGED)) {
+                setWaterLevel(p, 0);
+                pendingDrain -= 1000;
+                continue;
+            }
+
             int lvl = getWaterLevel(p);
             setWaterLevel(p, lvl - 1);
             pendingDrain -= 125;

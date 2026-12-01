@@ -57,6 +57,8 @@ public record Sunlight(float x, float y, float strength, double surface) {
                 top = cursor.getY() + 0.9;
             else if (level.getBlockState(cursor).isAir())
                 return level.getBrightness(LightLayer.SKY, cursor) > 0 ? top : Double.NaN;
+            else if (level.getBlockState(cursor).canOcclude())
+                return Double.NaN;
         }
 
         return Double.NaN;
