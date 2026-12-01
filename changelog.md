@@ -2,6 +2,9 @@
 
 ## [3.4.9]
 
+### Changes
+- Added draining and flooding sealed rooms outside of submarines with the Decompression Chamber (#154, thanks to Samhij)
+
 ### Bug Fixes
 - Fixed the Boat Engine pushing the bow into the water since 3.4.8
 - Fixed a crash when taking the helm with Shoulder Surfing installed
