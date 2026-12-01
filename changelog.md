@@ -3,6 +3,7 @@
 ## [3.4.9]
 
 ### Changes
+- Added draining and flooding sealed rooms outside of submarines with the Decompression Chamber (#154, thanks to Samhij)
 - Added server configs for the diver depth limit, the lethal margin and how deep each armor piece lets you go (#158, thanks to GDPulsar)
 - The diving suit now also draws air from a Netherite Backtank (#158)
 
