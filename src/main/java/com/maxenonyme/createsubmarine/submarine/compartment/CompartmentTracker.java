@@ -574,7 +574,7 @@ public class CompartmentTracker {
                     && pos.getZ() >= b.minZ() && pos.getZ() <= b.maxZ()) {
                 STRUCTURE_DIRTY.add(e.getKey());
                 STRUCTURE_VERSION.merge(e.getKey(), 1, Integer::sum);
-                if (!open)
+                if (!open || !leaks(e.getKey(), pos, shape))
                     unplug(e.getKey(), pos);
                 else if (SubmarineConfig.progressiveFlooding() && isSubmarineManaged(e.getKey(), level.getGameTime())
                         && isSealedHull(e.getKey(), pos) && opensOutward(e.getKey(), pos))
@@ -653,24 +653,40 @@ public class CompartmentTracker {
 
     private static boolean opensOutward(UUID id, BlockPos pos) {
         Set<BlockPos> solid = SOLID_BLOCKS.getOrDefault(id, Set.of());
-        Set<BlockPos> compromised = COMPROMISED_ANCHORS.getOrDefault(id, Set.of());
-        List<CompartmentDetector.Component> comps = COMPARTMENTS.getOrDefault(id, List.of());
 
         for (Direction dir : Direction.values()) {
             BlockPos n = pos.relative(dir);
-            if (solid.contains(n))
+            if (!solid.contains(n) && !enclosed(id, n))
+                return true;
+        }
+
+        return false;
+    }
+
+    private static boolean leaks(UUID id, BlockPos pos, HullSeal.Shape shape) {
+        Set<BlockPos> solid = SOLID_BLOCKS.getOrDefault(id, Set.of());
+        boolean outside = false;
+        boolean inside = false;
+
+        for (Direction dir : Direction.values()) {
+            BlockPos n = pos.relative(dir);
+            if (solid.contains(n) || !shape.opens(dir))
                 continue;
 
-            boolean enclosed = false;
+            if (enclosed(id, n))
+                inside = true;
+            else
+                outside = true;
+        }
 
-            for (CompartmentDetector.Component c : comps) {
-                if (c.sealed() && !compromised.contains(c.anchor()) && c.internal().contains(n)) {
-                    enclosed = true;
-                    break;
-                }
-            }
+        return outside && inside;
+    }
 
-            if (!enclosed)
+    private static boolean enclosed(UUID id, BlockPos pos) {
+        Set<BlockPos> compromised = COMPROMISED_ANCHORS.getOrDefault(id, Set.of());
+
+        for (CompartmentDetector.Component c : COMPARTMENTS.getOrDefault(id, List.of())) {
+            if (c.sealed() && !compromised.contains(c.anchor()) && c.internal().contains(pos))
                 return true;
         }
 

@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.maxenonyme.createsubmarine.submarine.CompatMixinPlugin",
   "mixins": [
-    "RopeTrackingSubLevelMixin"
+    "RopeTrackingSubLevelMixin",
+    "RopeReloadMixin"
   ],
   "client": [
     "ChunkRenderTypeSetAccessor",

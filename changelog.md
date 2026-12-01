@@ -22,6 +22,8 @@
 - Fixed the Decompression Chamber deleting water when it drained a waterlogged block
 - Fixed light from the Vortex Engine going through a slab when a mob or player stood on it
 - Fixed sun rays reaching water under a roof with the Vortex Engine
+- Fixed a door closing a hole in the hull still letting the sea in with progressive flooding
+- Fixed ships rolling over after coming back into render distance with ropes tied to their sails
 
 ## [3.4.8]
 
