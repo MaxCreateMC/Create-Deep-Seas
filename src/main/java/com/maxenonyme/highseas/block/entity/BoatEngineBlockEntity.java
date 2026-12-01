@@ -56,7 +56,6 @@ public class BoatEngineBlockEntity extends BlockEntity implements BlockEntitySub
     private static final float MAX_REVERSE_THROTTLE = 0.60f;
     private static final float STEER_RAMP = 0.10f;
     private static final float STEER_RETURN = 0.16f;
-    private static final double TRIM_LEVER = 0.45;
     private static final int SYNC_INTERVAL = 10;
 
     private static Holder<SoundEvent> activateSound;
@@ -398,8 +397,8 @@ public class BoatEngineBlockEntity extends BlockEntity implements BlockEntitySub
                 push.normalize();
                 inverse.transform(push);
                 double accel = HighSeasConfig.engineThrust * throttle * (throttle >= 0.0f ? 1.0 : HighSeasConfig.engineReverse) * bite * immersion;
-                Vec3 lever = offset(0.0, -1.15625 * TRIM_LEVER, 0.40625, facing);
-                handle.applyImpulseAtPoint(at.set(lever.x, lever.y, lever.z), push.mul(accel * mass * timeStep));
+                double trim = subLevel.getMassTracker().getCenterOfMass().y();
+                handle.applyImpulseAtPoint(at.set(prop.x, trim, prop.z), push.mul(accel * mass * timeStep));
             }
         }
 

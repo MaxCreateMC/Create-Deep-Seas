@@ -101,6 +101,9 @@ public class BoatCullDebugRenderer {
         if (!mc.getEntityRenderDispatcher().shouldRenderHitBoxes() || mc.level == null)
             return;
         Map<UUID, SubLevelAccess> subs = CompartmentTracker.getSubsSnapshot();
+        if (subs.isEmpty())
+            return;
+
         GuiGraphics g = event.getGuiGraphics();
         g.drawString(mc.font, "[Water Cull] tracked=" + subs.size(), 4, 4, 0x55FFFF);
     }

@@ -8,6 +8,7 @@ import dev.ryanhcode.sable.companion.SubLevelAccess;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Pose;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -143,6 +144,12 @@ public abstract class EntityWaterPhysicsMixin {
         }
 
         Vec3 eyePos = new Vec3(x, eyeY, z);
+        if (entity.getPose() == Pose.SLEEPING) {
+            SubLevelAccess ship = SableCompanion.INSTANCE.getContaining(level, eyePos);
+            Vec3 up = new Vec3(0, 1, 0);
+            eyePos = eyePos.add(ship == null ? up : ship.logicalPose().transformNormal(up));
+        }
+
         boolean inside = CompartmentTracker.isInSealedExact(level, eyePos);
         if (!inside) {
             inside = CompartmentTracker.isInSealedExact(level, entity.position());
@@ -154,12 +161,12 @@ public abstract class EntityWaterPhysicsMixin {
                 Vector3d localPos = new Vector3d(x, eyeY, z);
                 ship.logicalPose().transformPositionInverse(localPos);
                 BlockPos localBlockPos = BlockPos.containing(localPos.x, localPos.y, localPos.z);
-                
+
                 Level subLevel = SubLevelRegistry.getLevel(ship.getUniqueId());
                 if (subLevel == null && ship instanceof SubLevel sl) {
                     subLevel = sl.getLevel();
                 }
-                
+
                 if (subLevel != null) {
                     FluidState fs = subLevel.getFluidState(localBlockPos);
                     if (fs.is(CreateSubmarine.WATER_TAG)) {

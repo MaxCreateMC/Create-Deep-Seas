@@ -8,6 +8,7 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
@@ -20,6 +21,7 @@ public class HelmClientHandler {
     private static final int RESEND_INTERVAL = 5;
     private static final int RELEASE_LOCKOUT = 10;
     private static final int CAMERA_ATTEMPTS = 40;
+    private static final boolean SHOULDER_SURFING = ModList.get().isLoaded("shouldersurfing");
 
     private static boolean engaged;
     private static BlockPos enginePos;
@@ -166,6 +168,12 @@ public class HelmClientHandler {
     }
 
     private static void applyCamera(Minecraft mc) {
+        if (SHOULDER_SURFING) {
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            appliedCamera = CameraType.THIRD_PERSON_BACK;
+            return;
+        }
+
         try {
             mc.options.setCameraType(SableCameraTypes.SUB_LEVEL_VIEW);
             appliedCamera = SableCameraTypes.SUB_LEVEL_VIEW;
