@@ -3,10 +3,8 @@ package com.maxenonyme.highseas.oar;
 import com.maxenonyme.createsubmarine.CreateSubmarine;
 import com.maxenonyme.createsubmarine.submarine.compartment.CompartmentTracker;
 import com.maxenonyme.createsubmarine.submarine.util.SablePhysicsHelper;
-import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
-import dev.ryanhcode.sable.companion.math.BoundingBox3ic;
+import dev.ryanhcode.sable.companion.SableCompanion;
 import dev.ryanhcode.sable.sublevel.SubLevel;
-import dev.ryanhcode.sable.sublevel.plot.LevelPlot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -104,8 +102,7 @@ public class OarPropulsionSystem {
             return false;
         Level level = player.level();
 
-        SubLevel subLevel = resolveBoat(level, player);
-        if (subLevel == null)
+        if (!(SableCompanion.INSTANCE.getTrackingOrVehicleSubLevel(player) instanceof SubLevel subLevel))
             return false;
 
         if (CompartmentTracker.isInSealedExact(level, player.position())
@@ -151,38 +148,6 @@ public class OarPropulsionSystem {
             SablePhysicsHelper.applyLinearImpulse(handle, impulse);
         return true;
     }
-
-    private static SubLevel resolveBoat(Level level, ServerPlayer player) {
-        SubLevelContainer container = SubLevelContainer.getContainer(level);
-        if (container == null)
-            return null;
-
-        double px = player.getX(), py = player.getY(), pz = player.getZ();
-        SubLevel best = null;
-        double bestDistSq = Double.MAX_VALUE;
-        Vector3d local = new Vector3d();
-        for (SubLevel subLevel : container.getAllSubLevels()) {
-            LevelPlot plot = subLevel.getPlot();
-            if (plot == null)
-                continue;
-            BoundingBox3ic bb = plot.getBoundingBox();
-            local.set(px, py, pz);
-            subLevel.logicalPose().transformPositionInverse(local);
-            if (local.x < bb.minX() - 0.6 || local.x > bb.maxX() + 1.6
-                    || local.z < bb.minZ() - 0.6 || local.z > bb.maxZ() + 1.6
-                    || local.y < bb.minY() - 1.0 || local.y > bb.maxY() + 2.6)
-                continue;
-            double cx = (bb.minX() + bb.maxX() + 1) * 0.5;
-            double cz = (bb.minZ() + bb.maxZ() + 1) * 0.5;
-            double d = (local.x - cx) * (local.x - cx) + (local.z - cz) * (local.z - cz);
-            if (d < bestDistSq) {
-                bestDistSq = d;
-                best = subLevel;
-            }
-        }
-        return best;
-    }
-
 
     private static boolean waterNearby(Level parent, ServerPlayer player) {
         int px = Mth.floor(player.getX());

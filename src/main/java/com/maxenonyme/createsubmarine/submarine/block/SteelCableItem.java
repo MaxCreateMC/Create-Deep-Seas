@@ -37,10 +37,8 @@ public class SteelCableItem extends RopeItem {
         } finally {
             creatingSteel = false;
         }
-        if (!made) {
-            a.createsubmarine$setSteelCable(false);
-            b.createsubmarine$setSteelCable(false);
-        }
+        a.createsubmarine$setSteelCable(made);
+        b.createsubmarine$setSteelCable(made);
         return made;
     }
 

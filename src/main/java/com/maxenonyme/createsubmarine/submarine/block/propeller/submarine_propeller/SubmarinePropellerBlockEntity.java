@@ -206,6 +206,7 @@ public class SubmarinePropellerBlockEntity extends BasePropellerBlockEntity {
         if (parentLevel == null && ship instanceof SubLevel sl) {
             parentLevel = sl.getLevel();
         }
+
         if (parentLevel == null) {
             return false;
         }
@@ -242,15 +243,22 @@ public class SubmarinePropellerBlockEntity extends BasePropellerBlockEntity {
                     memberThrust += prop.getConfigThrust();
             }
         }
+
         if (isGroupMaster()) {
             SubmarinePropellerBlockEntity fastest = this;
+            int wet = 0;
             for (BlockPos member : members) {
-                if (level.getBlockEntity(member) instanceof SubmarinePropellerBlockEntity prop
-                        && Math.abs(prop.rotationSpeed) > Math.abs(fastest.rotationSpeed))
+                if (!(level.getBlockEntity(member) instanceof SubmarinePropellerBlockEntity prop))
+                    continue;
+                if (Math.abs(prop.rotationSpeed) > Math.abs(fastest.rotationSpeed))
                     fastest = prop;
+                if (prop.isSubmerged())
+                    wet++;
             }
+
             driver = fastest.worldPosition;
-            groupThrust = memberThrust * fastest.getDirectionIndependentSpeed() * groupSize * groupSize;
+            groupThrust = memberThrust * fastest.getDirectionIndependentSpeed() * groupSize * groupSize
+                    * wet / Math.max(1, members.length);
         } else {
             driver = null;
         }
@@ -273,6 +281,7 @@ public class SubmarinePropellerBlockEntity extends BasePropellerBlockEntity {
         if (this.prop != null) {
             this.prop.pushEntities();
         }
+
         if (level != null && level.isClientSide()) {
             if (isSubmerged()) {
                 spawnSubmarineBubbles();

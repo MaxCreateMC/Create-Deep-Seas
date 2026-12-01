@@ -5,6 +5,7 @@ import com.simibubi.create.infrastructure.gui.OpenCreateMenuButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -52,9 +53,23 @@ public class DeepSeasMenuButton extends Button {
             return;
         for (GuiEventListener listener : event.getListenersList()) {
             if (listener instanceof OpenCreateMenuButton create) {
-                event.addListener(new DeepSeasMenuButton(create.getX(), create.getY() + ROW, screen));
+                int y = create.getY() + ROW;
+                while (taken(event, create.getX(), y))
+                    y += ROW;
+
+                event.addListener(new DeepSeasMenuButton(create.getX(), y, screen));
                 return;
             }
         }
+    }
+
+    private static boolean taken(ScreenEvent.Init.Post event, int x, int y) {
+        for (GuiEventListener listener : event.getListenersList()) {
+            if (listener instanceof AbstractWidget widget
+                    && widget.getX() < x + 20 && x < widget.getX() + widget.getWidth()
+                    && widget.getY() < y + 20 && y < widget.getY() + widget.getHeight())
+                return true;
+        }
+        return false;
     }
 }
