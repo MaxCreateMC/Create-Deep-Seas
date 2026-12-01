@@ -65,8 +65,9 @@ public class DeepSeasMenuButton extends Button {
 
     private static boolean taken(ScreenEvent.Init.Post event, int x, int y) {
         for (GuiEventListener listener : event.getListenersList()) {
-            if (listener instanceof AbstractWidget w && w.getX() < x + 20 && x < w.getX() + w.getWidth()
-                    && w.getY() < y + 20 && y < w.getY() + w.getHeight())
+            if (listener instanceof AbstractWidget widget
+                    && widget.getX() < x + 20 && x < widget.getX() + widget.getWidth()
+                    && widget.getY() < y + 20 && y < widget.getY() + widget.getHeight())
                 return true;
         }
         return false;

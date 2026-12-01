@@ -146,13 +146,18 @@ bool thin(vec3 before, vec3 after, float footprint) {
     return shortest > footprint * footprint && dot(before, after) < 0.0;
 }
 
-vec3 normalAt(vec2 frag, vec3 world) {
+bool torn(vec3 before, vec3 after, float footprint) {
+    return max(dot(before, before), dot(after, after)) > footprint * footprint;
+}
+
+vec3 normalAt(vec2 frag, vec3 world, out bool rough) {
     vec3 left = world - worldNear(frag, vec2(-1.0, 0.0));
     vec3 right = worldNear(frag, vec2(1.0, 0.0)) - world;
     vec3 down = world - worldNear(frag, vec2(0.0, -1.0));
     vec3 up = worldNear(frag, vec2(0.0, 1.0)) - world;
 
     float footprint = 16.0 * length(world) * InvProjMat[1][1] / ScreenSize.y;
+    rough = torn(left, right, footprint) || torn(down, up, footprint);
     if (thin(left, right, footprint) || thin(down, up, footprint))
         return -normalize(world);
 
@@ -180,12 +185,13 @@ void main() {
         discard;
 
     vec3 world = worldAt(uv, depth);
-    vec3 normal = axis(normalAt(frag, world));
+    bool rough;
+    vec3 normal = axis(normalAt(frag, world, rough));
 
-    vec3 point = world;
+    vec3 base = world;
     if (Pixelated > 0.5)
-        point = (floor((world + CameraFract) * 16.0) + 0.5) / 16.0 - CameraFract;
-    point += normal * 0.05;
+        base = (floor((world + CameraFract) * 16.0) + 0.5) / 16.0 - CameraFract;
+    vec3 point = base + normal * 0.05;
 
     ivec2 tile = ivec2(frag) / TileSize;
     int tileWord = texelFetch(Tiles, tile, 0).r;
@@ -203,13 +209,14 @@ void main() {
         vec3 toLight = place.xyz - point;
         vec3 span = abs(toLight);
         float level = place.w + 0.5 - (span.x + span.y + span.z);
-        if (level < 1.0 || dot(toLight, normal) < -0.25)
+        if (level < 1.0 || !rough && dot(toLight, normal) < -0.25)
             continue;
 
-        if (Shadows > 0.5 && boxed(point, place.xyz))
+        vec3 from = rough ? base + normalize(place.xyz - base) * 0.05 : point;
+        if (Shadows > 0.5 && boxed(from, place.xyz))
             continue;
 
-        vec3 through = Shadows > 0.5 ? passing(point, place.xyz) : vec3(1.0);
+        vec3 through = Shadows > 0.5 ? passing(from, place.xyz) : vec3(1.0);
         if (max(through.r, max(through.g, through.b)) <= 0.0)
             continue;
 
