@@ -164,33 +164,25 @@ public class SubmarineConfig {
                                 .comment("Flammable hull blocks (wood, wool...) touching lava catch fire.")
                                 .define("lavaBurnsHull", true);
                 DIVER_PRESSURE = server
-                                .comment("Deep water hurts and finally crushes players swimming past their depth limit",
-                                                "Limits are defined using baseDepthLimit and depthValues.")
+                                .comment("Deep water hurts and finally crushes divers past their depth limit:",
+                                                "baseDepthLimit plus what each armor piece adds in depthValues.")
                                 .define("diverPressure", true);
                 BASE_DEPTH_LIMIT = server
-                                .comment("The maximum depth a player without any armor can go before starting to get crushed.")
+                                .comment("Depth in metres a diver reaches before the water starts to hurt.")
                                 .defineInRange("baseDepthLimit", 120.0, 0.0, 1024.0);
                 LETHAL_MARGIN = server
-                        .comment("The maximum depth a player can go beyond their depth limit.")
-                        .defineInRange("lethalMargin", 60.0, 0.0, 1024.0);
+                                .comment("Metres past the depth limit before the water crushes the diver.")
+                                .defineInRange("lethalMargin", 60.0, 0.0, 1024.0);
                 DEPTH_VALUES = server
-                                .comment("The depth an armor piece contributes to pressure immunity, as \"item=density\" or \"#tag=density\".",
-                                                "No pressure immunity if an armor slot doesn't contain an item in this list.")
-                                .defineListAllowEmpty("depthValues", List.of(
-                                                                "create:copper_diving_helmet=40.0", "create_submarine:diving_chestplate=40.0", "create_submarine:diving_leggings=40.0", "create:copper_diving_boots=40.0"
-                                                ), // I would personally recommend changing these values so the chestplate and leggings contribute more.
-                                                () -> "minecraft:iron_helmet=0.0", o -> {
-                                                        if (!(o instanceof String str))
-                                                                return false;
-                                                        int eq = str.indexOf('=');
-                                                        if (eq <= 0)
-                                                                return false;
-                                                        try {
-                                                                return Double.isFinite(Double.parseDouble(str.substring(eq + 1).trim()));
-                                                        } catch (NumberFormatException e) {
-                                                                return false;
-                                                        }
-                                                });
+                                .comment("Metres each armor piece adds to the depth limit,",
+                                                "as \"item=depth\" or \"#tag=depth\".",
+                                                "With an empty armor slot the diver keeps baseDepthLimit.")
+                                .defineListAllowEmpty("depthValues", List.of("create:copper_diving_helmet=40.0",
+                                                "create_submarine:diving_chestplate=40.0",
+                                                "create_submarine:diving_leggings=40.0",
+                                                "create:copper_diving_boots=40.0"),
+                                                () -> "create:copper_diving_helmet=40.0",
+                                                o -> o instanceof String str && str.contains("="));
                 server.pop();
 
                 server.push("mechanics");
