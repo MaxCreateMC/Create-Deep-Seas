@@ -2,6 +2,10 @@
 
 ## [3.4.9]
 
+### Changes
+- Added server configs for the diver depth limit, the lethal margin and how deep each armor piece lets you go (#158, thanks to GDPulsar)
+- The diving suit now also draws air from a Netherite Backtank (#158)
+
 ### Bug Fixes
 - Fixed the Boat Engine pushing the bow into the water since 3.4.8
 - Fixed a crash when taking the helm with Shoulder Surfing installed
