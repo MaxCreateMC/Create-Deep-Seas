@@ -19,7 +19,17 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -231,13 +241,11 @@ class BoatHoldScan {
                         wall[i] = seal;
                         solid.add(position);
 
-                        if (state != null && !(glued != null && glued[i])){
+                        if (state != null && !(glued != null && glued[i])) {
                             HullSeal.Shape shape = HullSeal.of(state);
-                            if (HullSeal.partial(shape)) {
+                            if (HullSeal.partial(shape))
                                 partial.put(position, shape);
-                            }
                         }
-
                     }
                 }
             }
@@ -480,30 +488,25 @@ class BoatHoldScan {
 
     private static void admit(Set<BlockPos> group, Map<BlockPos, HullSeal.Shape> partial) {
         ArrayDeque<BlockPos> queue = new ArrayDeque<>(group);
+
         while (!queue.isEmpty()) {
             BlockPos current = queue.poll();
-            HullSeal.Shape shape = partial.get(current);
+            HullSeal.Shape shape = partial.getOrDefault(current, HullSeal.OPEN);
 
-            for (Direction direction: Direction.values()) {
-                if (shape != null && !shape.opens(direction))
+            for (Direction dir : Direction.values()) {
+                if (!shape.opens(dir))
                     continue;
 
-                BlockPos neighbour = current.relative(direction);
+                BlockPos neighbour = current.relative(dir);
                 HullSeal.Shape neighbourShape = partial.get(neighbour);
-
-                if (neighbourShape == null)
+                if (neighbourShape == null || group.contains(neighbour))
                     continue;
-                if (group.contains(neighbour))
-                    continue;
-                HullSeal.Shape fromShape = shape != null ? shape : HullSeal.OPEN;
-                if (!HullSeal.connects(fromShape, direction, neighbourShape))
+                if (!HullSeal.connects(shape, dir, neighbourShape))
                     continue;
 
                 group.add(neighbour);
                 queue.add(neighbour);
-
             }
-
         }
     }
 }
