@@ -45,6 +45,9 @@ public class SubmarineConfig {
         public static final ModConfigSpec.ConfigValue<List<? extends String>> LIQUID_DENSITIES;
         public static final ModConfigSpec.BooleanValue LAVA_BURNS_HULL;
         public static final ModConfigSpec.BooleanValue DIVER_PRESSURE;
+        public static final ModConfigSpec.DoubleValue BASE_DEPTH_LIMIT;
+        public static final ModConfigSpec.DoubleValue LETHAL_MARGIN;
+        public static final ModConfigSpec.ConfigValue<List<? extends String>> DEPTH_VALUES;
         public static final ModConfigSpec.BooleanValue EXPERIMENTAL_ABYSS_WORLDGEN;
 
         public enum PressureModel implements TranslatableEnum {
@@ -161,9 +164,25 @@ public class SubmarineConfig {
                                 .comment("Flammable hull blocks (wood, wool...) touching lava catch fire.")
                                 .define("lavaBurnsHull", true);
                 DIVER_PRESSURE = server
-                                .comment("Deep water hurts and finally crushes players swimming past their depth limit",
-                                                "(120 m, or 280 m in the full Copper Diving Suit).")
+                                .comment("Deep water hurts and finally crushes divers past their depth limit:",
+                                                "baseDepthLimit plus what each armor piece adds in depthValues.")
                                 .define("diverPressure", true);
+                BASE_DEPTH_LIMIT = server
+                                .comment("Depth in metres a diver reaches before the water starts to hurt.")
+                                .defineInRange("baseDepthLimit", 120.0, 0.0, 1024.0);
+                LETHAL_MARGIN = server
+                                .comment("Metres past the depth limit before the water crushes the diver.")
+                                .defineInRange("lethalMargin", 60.0, 0.0, 1024.0);
+                DEPTH_VALUES = server
+                                .comment("Metres each armor piece adds to the depth limit,",
+                                                "as \"item=depth\" or \"#tag=depth\".",
+                                                "With an empty armor slot the diver keeps baseDepthLimit.")
+                                .defineListAllowEmpty("depthValues", List.of("create:copper_diving_helmet=40.0",
+                                                "create_submarine:diving_chestplate=40.0",
+                                                "create_submarine:diving_leggings=40.0",
+                                                "create:copper_diving_boots=40.0"),
+                                                () -> "create:copper_diving_helmet=40.0",
+                                                o -> o instanceof String str && str.contains("="));
                 server.pop();
 
                 server.push("mechanics");
