@@ -27,6 +27,7 @@ replay_pid*
 /Docs
 /.vscode
 /run
+/run2
 /build
 /.gradle
 /bin

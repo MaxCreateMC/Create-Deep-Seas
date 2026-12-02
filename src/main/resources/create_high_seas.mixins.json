@@ -7,12 +7,13 @@
   "mixins": [
     "RopeTrackingSubLevelMixin",
     "RopeReloadMixin",
-    "HarpoonRopeCollisionMixin"
+    "PlungerRopeCollisionMixin"
   ],
   "client": [
     "ChunkRenderTypeSetAccessor",
     "ContraptionSailBakeMixin",
     "ContraptionVisualSailBakeMixin",
+    "HarpoonMuzzleMixin",
     "HumanoidModelPoseMixin",
     "compat.iris.IrisSailPhaseMixin",
     "compat.iris.IrisSailVanillaMixin",

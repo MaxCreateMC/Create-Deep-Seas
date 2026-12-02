@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "create_high_seas:harpoon_launcher"
+          "name": "create_high_seas:plunger_cannon"
         }
       ],
       "conditions": [

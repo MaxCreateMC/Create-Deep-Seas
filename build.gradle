@@ -77,6 +77,13 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', "${project.mod_id},${project.abyss_mod_id},${project.high_seas_mod_id}"
         }
 
+        client2 {
+            client()
+            gameDirectory = project.file('run2')
+            jvmArgument '-Xmx8G'
+            programArguments.addAll '--username', 'Dev2'
+        }
+
         server {
             server()
             programArgument '--nogui'

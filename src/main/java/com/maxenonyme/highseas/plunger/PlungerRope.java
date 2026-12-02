@@ -1,4 +1,4 @@
-package com.maxenonyme.highseas.harpoon;
+package com.maxenonyme.highseas.plunger;
 
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
@@ -24,11 +24,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class HarpoonRope {
+public class PlungerRope {
 
-    private static final Set<HarpoonPlunger> PLUNGERS = ConcurrentHashMap.newKeySet();
-    private static final Map<HarpoonPlunger, List<Vec3>> LAST_PATHS = new ConcurrentHashMap<>();
-    private static final Map<HarpoonPlunger, AABB> ROPE_BOUNDS = new ConcurrentHashMap<>();
+    private static final Set<CannonPlunger> PLUNGERS = ConcurrentHashMap.newKeySet();
+    private static final Map<CannonPlunger, List<Vec3>> LAST_PATHS = new ConcurrentHashMap<>();
+    private static final Map<CannonPlunger, AABB> ROPE_BOUNDS = new ConcurrentHashMap<>();
 
     private static final double CORRECTION_RATE = 4.0;
     private static final double MAX_CORRECTION = 8.0;
@@ -38,11 +38,11 @@ public class HarpoonRope {
     private static final double ROPE_RADIUS = 0.125;
     private static final double KNOT_SPACING = 0.2;
 
-    public static void track(HarpoonPlunger plunger) {
+    public static void track(CannonPlunger plunger) {
         PLUNGERS.add(plunger);
     }
 
-    public static void untrack(HarpoonPlunger plunger) {
+    public static void untrack(CannonPlunger plunger) {
         PLUNGERS.remove(plunger);
     }
 
@@ -61,7 +61,7 @@ public class HarpoonRope {
         return points;
     }
 
-    public static double sag(HarpoonPlunger plunger, double span) {
+    public static double sag(CannonPlunger plunger, double span) {
         if (!plunger.isPlunged())
             return 0;
 
@@ -75,7 +75,7 @@ public class HarpoonRope {
         LAST_PATHS.keySet().retainAll(PLUNGERS);
         ROPE_BOUNDS.keySet().retainAll(PLUNGERS);
 
-        for (HarpoonPlunger plunger : PLUNGERS) {
+        for (CannonPlunger plunger : PLUNGERS) {
             if (plunger.level() != level)
                 continue;
 
@@ -104,7 +104,7 @@ public class HarpoonRope {
     }
 
     private static boolean rides(Entity entity, Level level) {
-        if (!entity.isAlive() || entity.isPassenger() || entity.isSpectator() || entity instanceof HarpoonPlunger)
+        if (!entity.isAlive() || entity.isPassenger() || entity.isSpectator() || entity instanceof CannonPlunger)
             return false;
 
         if (level.isClientSide)
@@ -156,11 +156,11 @@ public class HarpoonRope {
     }
 
     public static List<VoxelShape> withRope(Entity entity, AABB area, List<VoxelShape> shapes) {
-        if (PLUNGERS.isEmpty() || entity instanceof HarpoonPlunger)
+        if (PLUNGERS.isEmpty() || entity instanceof CannonPlunger)
             return shapes;
 
         List<VoxelShape> collisions = shapes;
-        for (HarpoonPlunger plunger : PLUNGERS) {
+        for (CannonPlunger plunger : PLUNGERS) {
             AABB bounds = ROPE_BOUNDS.get(plunger);
             List<Vec3> points = LAST_PATHS.get(plunger);
             if (plunger.level() != entity.level() || bounds == null || points == null || !bounds.intersects(area))
@@ -195,18 +195,18 @@ public class HarpoonRope {
 
         SubLevelPhysicsSystem system = event.getPhysicsSystem();
         ServerLevel level = system.getLevel();
-        for (HarpoonPlunger plunger : PLUNGERS) {
+        for (CannonPlunger plunger : PLUNGERS) {
             if (plunger.level() != level || plunger.isRemoved() || !plunger.isPlunged())
                 continue;
 
-            HarpoonLauncherBlockEntity launcher = plunger.launcher();
+            PlungerCannonBlockEntity launcher = plunger.launcher();
             if (launcher != null)
                 pull(system, level, plunger, launcher, event.getTimeStep());
         }
     }
 
-    private static void pull(SubLevelPhysicsSystem system, ServerLevel level, HarpoonPlunger plunger,
-            HarpoonLauncherBlockEntity launcher, double timeStep) {
+    private static void pull(SubLevelPhysicsSystem system, ServerLevel level, CannonPlunger plunger,
+            PlungerCannonBlockEntity launcher, double timeStep) {
         Vec3 plungerLocal = plunger.attachment();
         Vec3 mouthLocal = launcher.mouth();
         ServerSubLevel plungerShip = ship(Sable.HELPER.getContaining(plunger));

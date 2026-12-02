@@ -1,4 +1,4 @@
-package com.maxenonyme.highseas.harpoon;
+package com.maxenonyme.highseas.plunger;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -10,12 +10,12 @@ import net.minecraft.world.level.block.Block;
 
 import java.util.List;
 
-public class HarpoonLauncherItem extends BlockItem {
+public class PlungerCannonItem extends BlockItem {
 
     private static final int CREATE_YELLOW = 0xEBC255;
-    private static final String KEY = "item.create_high_seas.harpoon_launcher.tooltip.";
+    private static final String KEY = "item.create_high_seas.plunger_cannon.tooltip.";
 
-    public HarpoonLauncherItem(Block block, Properties properties) {
+    public PlungerCannonItem(Block block, Properties properties) {
         super(block, properties);
     }
 

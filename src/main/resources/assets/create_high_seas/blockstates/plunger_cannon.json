@@ -7,7 +7,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body",
+        "model": "create_high_seas:block/plunger_cannon/body",
         "y": 90
       }
     },
@@ -18,7 +18,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered",
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
         "y": 90
       }
     },
@@ -29,7 +29,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger",
+        "model": "create_high_seas:block/plunger_cannon/plunger",
         "y": 90
       }
     },
@@ -40,7 +40,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body"
+        "model": "create_high_seas:block/plunger_cannon/body"
       }
     },
     {
@@ -50,7 +50,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered"
+        "model": "create_high_seas:block/plunger_cannon/body_powered"
       }
     },
     {
@@ -60,7 +60,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger"
+        "model": "create_high_seas:block/plunger_cannon/plunger"
       }
     },
     {
@@ -70,7 +70,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body",
+        "model": "create_high_seas:block/plunger_cannon/body",
         "x": 180,
         "y": 90
       }
@@ -82,7 +82,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered",
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
         "x": 180,
         "y": 90
       }
@@ -94,7 +94,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger",
+        "model": "create_high_seas:block/plunger_cannon/plunger",
         "x": 180,
         "y": 90
       }
@@ -106,7 +106,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body",
+        "model": "create_high_seas:block/plunger_cannon/body",
         "x": 180
       }
     },
@@ -117,7 +117,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered",
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
         "x": 180
       }
     },
@@ -128,7 +128,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger",
+        "model": "create_high_seas:block/plunger_cannon/plunger",
         "x": 180
       }
     },
@@ -139,7 +139,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_z",
+        "model": "create_high_seas:block/plunger_cannon/body_z",
         "x": 90
       }
     },
@@ -150,7 +150,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered_z",
+        "model": "create_high_seas:block/plunger_cannon/body_powered_z",
         "x": 90
       }
     },
@@ -161,7 +161,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger_z",
+        "model": "create_high_seas:block/plunger_cannon/plunger_z",
         "x": 90
       }
     },
@@ -172,7 +172,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body",
+        "model": "create_high_seas:block/plunger_cannon/body",
         "x": 90
       }
     },
@@ -183,7 +183,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered",
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
         "x": 90
       }
     },
@@ -194,7 +194,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger",
+        "model": "create_high_seas:block/plunger_cannon/plunger",
         "x": 90
       }
     },
@@ -205,7 +205,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_z",
+        "model": "create_high_seas:block/plunger_cannon/body_z",
         "x": 90,
         "y": 180
       }
@@ -217,7 +217,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered_z",
+        "model": "create_high_seas:block/plunger_cannon/body_powered_z",
         "x": 90,
         "y": 180
       }
@@ -229,7 +229,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger_z",
+        "model": "create_high_seas:block/plunger_cannon/plunger_z",
         "x": 90,
         "y": 180
       }
@@ -241,7 +241,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body",
+        "model": "create_high_seas:block/plunger_cannon/body",
         "x": 90,
         "y": 180
       }
@@ -253,7 +253,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered",
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
         "x": 90,
         "y": 180
       }
@@ -265,7 +265,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger",
+        "model": "create_high_seas:block/plunger_cannon/plunger",
         "x": 90,
         "y": 180
       }
@@ -277,7 +277,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body",
+        "model": "create_high_seas:block/plunger_cannon/body",
         "x": 90,
         "y": 270
       }
@@ -289,7 +289,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered",
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
         "x": 90,
         "y": 270
       }
@@ -301,7 +301,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger",
+        "model": "create_high_seas:block/plunger_cannon/plunger",
         "x": 90,
         "y": 270
       }
@@ -313,7 +313,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_z",
+        "model": "create_high_seas:block/plunger_cannon/body_z",
         "x": 90,
         "y": 270
       }
@@ -325,7 +325,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered_z",
+        "model": "create_high_seas:block/plunger_cannon/body_powered_z",
         "x": 90,
         "y": 270
       }
@@ -337,7 +337,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger_z",
+        "model": "create_high_seas:block/plunger_cannon/plunger_z",
         "x": 90,
         "y": 270
       }
@@ -349,7 +349,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body",
+        "model": "create_high_seas:block/plunger_cannon/body",
         "x": 90,
         "y": 90
       }
@@ -361,7 +361,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered",
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
         "x": 90,
         "y": 90
       }
@@ -373,7 +373,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger",
+        "model": "create_high_seas:block/plunger_cannon/plunger",
         "x": 90,
         "y": 90
       }
@@ -385,7 +385,7 @@
         "powered": "false"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_z",
+        "model": "create_high_seas:block/plunger_cannon/body_z",
         "x": 90,
         "y": 90
       }
@@ -397,7 +397,7 @@
         "powered": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/body_powered_z",
+        "model": "create_high_seas:block/plunger_cannon/body_powered_z",
         "x": 90,
         "y": 90
       }
@@ -409,7 +409,7 @@
         "loaded": "true"
       },
       "apply": {
-        "model": "create_high_seas:block/harpoon_launcher/plunger_z",
+        "model": "create_high_seas:block/plunger_cannon/plunger_z",
         "x": 90,
         "y": 90
       }

@@ -2,9 +2,9 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": false,
   "textures": {
-    "1": "create_high_seas:block/harpoon_launcher/rim",
-    "2": "create_high_seas:block/harpoon_launcher/frame",
-    "3": "create_high_seas:block/harpoon_launcher/slat",
+    "1": "create_high_seas:block/plunger_cannon/rim",
+    "2": "create_high_seas:block/plunger_cannon/frame",
+    "3": "create_high_seas:block/plunger_cannon/slat",
     "4": "aeronautics:block/mounted_potato_cannon/mounted_potato_cannon_1",
     "5": "aeronautics:block/mounted_potato_cannon/mounted_potato_cannon_2",
     "particle": "aeronautics:block/mounted_potato_cannon/mounted_potato_cannon_1"

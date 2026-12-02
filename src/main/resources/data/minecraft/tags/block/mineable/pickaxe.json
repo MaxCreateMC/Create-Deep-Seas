@@ -25,7 +25,7 @@
     "create_high_seas:anchor",
     "create_high_seas:boat_engine",
     "create_high_seas:buoy",
-    "create_high_seas:harpoon_launcher",
+    "create_high_seas:plunger_cannon",
     {
       "id": "create_abyss:geothermal_vent",
       "required": false

@@ -25,9 +25,9 @@
       }
     ]
   },
-  "harpoon_launcher_wind": {
+  "plunger_cannon_wind": {
     "category": "block",
-    "subtitle": "subtitles.create_high_seas.harpoon_launcher_wind",
+    "subtitle": "subtitles.create_high_seas.plunger_cannon_wind",
     "sounds": [
       {
         "name": "minecraft:item/crossbow/loading_middle1"

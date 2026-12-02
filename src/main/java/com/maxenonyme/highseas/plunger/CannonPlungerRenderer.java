@@ -1,4 +1,4 @@
-package com.maxenonyme.highseas.harpoon;
+package com.maxenonyme.highseas.plunger;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -27,16 +27,16 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HarpoonPlungerRenderer extends EntityRenderer<HarpoonPlunger> {
+public class CannonPlungerRenderer extends EntityRenderer<CannonPlunger> {
 
     private static final float ROPE_OFFSET = 0.6f;
 
-    public HarpoonPlungerRenderer(EntityRendererProvider.Context context) {
+    public CannonPlungerRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    public void render(HarpoonPlunger entity, float yaw, float partialTicks, PoseStack poseStack,
+    public void render(CannonPlunger entity, float yaw, float partialTicks, PoseStack poseStack,
             MultiBufferSource buffers, int light) {
         super.render(entity, yaw, partialTicks, poseStack, buffers, light);
 
@@ -56,30 +56,30 @@ public class HarpoonPlungerRenderer extends EntityRenderer<HarpoonPlunger> {
         renderPlunger(entity, partialTicks, poseStack, buffers, light);
     }
 
-    private static Vec3 mouth(HarpoonPlunger entity, float partialTicks) {
+    private static Vec3 mouth(CannonPlunger entity, float partialTicks) {
         BlockPos pos = entity.launcherPos();
         BlockState state = entity.level().getBlockState(pos);
-        if (!(state.getBlock() instanceof HarpoonLauncherBlock))
+        if (!(state.getBlock() instanceof PlungerCannonBlock))
             return null;
 
-        Vec3 mouth = HarpoonLauncherBlockEntity.mouthOf(pos, state);
+        Vec3 mouth = PlungerCannonBlockEntity.mouthOf(pos, state);
         if (Sable.HELPER.getContainingClient(mouth) instanceof ClientSubLevel ship)
             mouth = ship.renderPose(partialTicks).transformPosition(mouth);
         return mouth;
     }
 
-    private static void renderRope(HarpoonPlunger entity, Vec3 start, Vec3 end, MultiBufferSource buffers,
+    private static void renderRope(CannonPlunger entity, Vec3 start, Vec3 end, MultiBufferSource buffers,
             PoseStack poseStack) {
         double length = start.distanceTo(end);
         if (length < 1.0e-3 || length > 1000)
             return;
 
-        List<Vec3> points = new ArrayList<>(HarpoonRope.path(start, end, HarpoonRope.sag(entity, length)));
+        List<Vec3> points = new ArrayList<>(PlungerRope.path(start, end, PlungerRope.sag(entity, length)));
         points.add(end);
         LaunchedPlungerEntityRenderer.renderRope(points, buffers, Minecraft.getInstance().level, poseStack);
     }
 
-    private static void renderPlunger(HarpoonPlunger entity, float partialTicks, PoseStack poseStack,
+    private static void renderPlunger(CannonPlunger entity, float partialTicks, PoseStack poseStack,
             MultiBufferSource buffers, int light) {
         PoseTransformStack stack = TransformStack.of(poseStack);
         poseStack.pushPose();
@@ -108,12 +108,12 @@ public class HarpoonPlungerRenderer extends EntityRenderer<HarpoonPlunger> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(HarpoonPlunger entity) {
+    public ResourceLocation getTextureLocation(CannonPlunger entity) {
         return ResourceLocation.withDefaultNamespace("missing");
     }
 
     @Override
-    public boolean shouldRender(HarpoonPlunger entity, Frustum frustum, double x, double y, double z) {
+    public boolean shouldRender(CannonPlunger entity, Frustum frustum, double x, double y, double z) {
         return true;
     }
 }

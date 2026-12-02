@@ -1,4 +1,4 @@
-package com.maxenonyme.highseas.harpoon;
+package com.maxenonyme.highseas.plunger;
 
 import com.maxenonyme.createsubmarine.submarine.network.CameraShakePayload;
 import com.maxenonyme.highseas.CreateHighSeas;
@@ -22,7 +22,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.UUID;
 
-public class HarpoonLauncherBlockEntity extends KineticBlockEntity {
+public class PlungerCannonBlockEntity extends KineticBlockEntity {
 
     public static final int WIND_TICKS = 60;
 
@@ -48,12 +48,12 @@ public class HarpoonLauncherBlockEntity extends KineticBlockEntity {
     private double lastRopeOut = -1;
     private boolean spooled;
 
-    public HarpoonLauncherBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public PlungerCannonBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 
     public static Vec3 mouthOf(BlockPos pos, BlockState state) {
-        Direction facing = state.getValue(HarpoonLauncherBlock.FACING);
+        Direction facing = state.getValue(PlungerCannonBlock.FACING);
         return Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(facing.getNormal()).scale(MOUTH_OFFSET));
     }
 
@@ -62,10 +62,10 @@ public class HarpoonLauncherBlockEntity extends KineticBlockEntity {
     }
 
     public boolean isLoaded() {
-        return getBlockState().getValue(HarpoonLauncherBlock.LOADED);
+        return getBlockState().getValue(PlungerCannonBlock.LOADED);
     }
 
-    public boolean owns(HarpoonPlunger entity) {
+    public boolean owns(CannonPlunger entity) {
         return entity.getUUID().equals(plunger);
     }
 
@@ -117,7 +117,7 @@ public class HarpoonLauncherBlockEntity extends KineticBlockEntity {
         }
 
         if (!winding)
-            level.playSound(null, worldPosition, CreateHighSeas.HARPOON_LAUNCHER_WIND_SOUND.get(), SoundSource.BLOCKS,
+            level.playSound(null, worldPosition, CreateHighSeas.PLUNGER_CANNON_WIND_SOUND.get(), SoundSource.BLOCKS,
                     1.0f, 1.0f);
 
         winding = true;
@@ -136,7 +136,7 @@ public class HarpoonLauncherBlockEntity extends KineticBlockEntity {
     }
 
     private void reel() {
-        HarpoonPlunger entity = plungerEntity();
+        CannonPlunger entity = plungerEntity();
         if (entity == null) {
             if (++missingTicks < LOST_TICKS)
                 return;
@@ -154,7 +154,7 @@ public class HarpoonLauncherBlockEntity extends KineticBlockEntity {
         double span = entity.ropeSpan();
         double before = ropeLength;
         float speed = getSpeed();
-        boolean reeling = getBlockState().getValue(HarpoonLauncherBlock.POWERED) && speed != 0
+        boolean reeling = getBlockState().getValue(PlungerCannonBlock.POWERED) && speed != 0
                 && (speed > 0 ? 1 : -1) == -windDirection;
         if (reeling)
             ropeLength = Math.max(SHORTEST_ROPE, Math.min(ropeLength, span) - Math.abs(speed) * REEL_PER_RPM);
@@ -177,14 +177,14 @@ public class HarpoonLauncherBlockEntity extends KineticBlockEntity {
         if (!isLoaded())
             return;
 
-        Direction facing = getBlockState().getValue(HarpoonLauncherBlock.FACING);
+        Direction facing = getBlockState().getValue(PlungerCannonBlock.FACING);
         Vec3 mouth = mouth();
         Vec3 start = Sable.HELPER.projectOutOfSubLevel(level, mouth);
         Vec3 aim = Sable.HELPER.projectOutOfSubLevel(level, mouth.add(Vec3.atLowerCornerOf(facing.getNormal())))
                 .subtract(start)
                 .normalize();
 
-        HarpoonPlunger entity = new HarpoonPlunger(CreateHighSeas.HARPOON_PLUNGER.get(), level);
+        CannonPlunger entity = new CannonPlunger(CreateHighSeas.CANNON_PLUNGER.get(), level);
         entity.launch(start, aim.scale(LAUNCH_SPEED), worldPosition);
         level.addFreshEntity(entity);
 
@@ -212,7 +212,7 @@ public class HarpoonLauncherBlockEntity extends KineticBlockEntity {
     }
 
     private void release() {
-        HarpoonPlunger entity = plungerEntity();
+        CannonPlunger entity = plungerEntity();
         if (entity != null)
             entity.discard();
 
@@ -225,15 +225,15 @@ public class HarpoonLauncherBlockEntity extends KineticBlockEntity {
         setChanged();
     }
 
-    private HarpoonPlunger plungerEntity() {
+    private CannonPlunger plungerEntity() {
         if (plunger == null || !(level instanceof ServerLevel server))
             return null;
 
-        return server.getEntity(plunger) instanceof HarpoonPlunger entity ? entity : null;
+        return server.getEntity(plunger) instanceof CannonPlunger entity ? entity : null;
     }
 
     private void setLoaded(boolean loaded) {
-        level.setBlock(worldPosition, getBlockState().setValue(HarpoonLauncherBlock.LOADED, loaded), 3);
+        level.setBlock(worldPosition, getBlockState().setValue(PlungerCannonBlock.LOADED, loaded), 3);
 
         if (hasNetwork())
             getOrCreateNetwork().updateStressFor(this, calculateStressApplied());

@@ -1,4 +1,4 @@
-package com.maxenonyme.highseas.harpoon;
+package com.maxenonyme.highseas.plunger;
 
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.entity.EntitySubLevelUtil;
@@ -27,17 +27,17 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class HarpoonPlunger extends ThrowableProjectile {
+public class CannonPlunger extends ThrowableProjectile {
 
-    private static final EntityDataAccessor<Boolean> PLUNGED = SynchedEntityData.defineId(HarpoonPlunger.class,
+    private static final EntityDataAccessor<Boolean> PLUNGED = SynchedEntityData.defineId(CannonPlunger.class,
             EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Direction> PLUNGED_FACE = SynchedEntityData.defineId(HarpoonPlunger.class,
+    private static final EntityDataAccessor<Direction> PLUNGED_FACE = SynchedEntityData.defineId(CannonPlunger.class,
             EntityDataSerializers.DIRECTION);
-    private static final EntityDataAccessor<BlockPos> PLUNGED_POS = SynchedEntityData.defineId(HarpoonPlunger.class,
+    private static final EntityDataAccessor<BlockPos> PLUNGED_POS = SynchedEntityData.defineId(CannonPlunger.class,
             EntityDataSerializers.BLOCK_POS);
-    private static final EntityDataAccessor<BlockPos> LAUNCHER = SynchedEntityData.defineId(HarpoonPlunger.class,
+    private static final EntityDataAccessor<BlockPos> LAUNCHER = SynchedEntityData.defineId(CannonPlunger.class,
             EntityDataSerializers.BLOCK_POS);
-    private static final EntityDataAccessor<Float> ROPE_LENGTH = SynchedEntityData.defineId(HarpoonPlunger.class,
+    private static final EntityDataAccessor<Float> ROPE_LENGTH = SynchedEntityData.defineId(CannonPlunger.class,
             EntityDataSerializers.FLOAT);
 
     private static final double MAX_RANGE = 96;
@@ -47,7 +47,7 @@ public class HarpoonPlunger extends ThrowableProjectile {
     private boolean tracked;
     private int orphanTicks;
 
-    public HarpoonPlunger(EntityType<? extends HarpoonPlunger> type, Level level) {
+    public CannonPlunger(EntityType<? extends CannonPlunger> type, Level level) {
         super(type, level);
     }
 
@@ -75,13 +75,13 @@ public class HarpoonPlunger extends ThrowableProjectile {
     public void tick() {
         Level level = level();
         if (!tracked) {
-            HarpoonRope.track(this);
+            PlungerRope.track(this);
             tracked = true;
         }
 
         super.tick();
 
-        HarpoonLauncherBlockEntity launcher = launcher();
+        PlungerCannonBlockEntity launcher = launcher();
         if (level.isClientSide) {
             if (launcher != null)
                 launcher.unspool(isPlunged() ? ropeLength() : ropeSpan());
@@ -138,7 +138,7 @@ public class HarpoonPlunger extends ThrowableProjectile {
         level().playSound(null, getX(), getY(), getZ(), SimSoundEvents.PLUNGER_PLACE.event(), SoundSource.BLOCKS,
                 1.0f, 1.0f);
 
-        HarpoonLauncherBlockEntity launcher = launcher();
+        PlungerCannonBlockEntity launcher = launcher();
         if (launcher != null)
             launcher.onPlunged(ropeSpan());
     }
@@ -151,12 +151,12 @@ public class HarpoonPlunger extends ThrowableProjectile {
     }
 
     @Nullable
-    public HarpoonLauncherBlockEntity launcher() {
+    public PlungerCannonBlockEntity launcher() {
         BlockPos pos = entityData.get(LAUNCHER);
         if (!level().isLoaded(pos))
             return null;
 
-        return level().getBlockEntity(pos) instanceof HarpoonLauncherBlockEntity launcher ? launcher : null;
+        return level().getBlockEntity(pos) instanceof PlungerCannonBlockEntity launcher ? launcher : null;
     }
 
     public BlockPos launcherPos() {
@@ -189,10 +189,10 @@ public class HarpoonPlunger extends ThrowableProjectile {
     public double ropeSpan() {
         BlockPos pos = launcherPos();
         BlockState state = level().getBlockState(pos);
-        if (!(state.getBlock() instanceof HarpoonLauncherBlock))
+        if (!(state.getBlock() instanceof PlungerCannonBlock))
             return 0;
 
-        Vec3 mouth = Sable.HELPER.projectOutOfSubLevel(level(), HarpoonLauncherBlockEntity.mouthOf(pos, state));
+        Vec3 mouth = Sable.HELPER.projectOutOfSubLevel(level(), PlungerCannonBlockEntity.mouthOf(pos, state));
         Vec3 anchor = Sable.HELPER.projectOutOfSubLevel(level(), attachment());
         return mouth.distanceTo(anchor);
     }
@@ -200,12 +200,12 @@ public class HarpoonPlunger extends ThrowableProjectile {
     public List<Vec3> ropePath() {
         BlockPos pos = launcherPos();
         BlockState state = level().getBlockState(pos);
-        if (!(state.getBlock() instanceof HarpoonLauncherBlock))
+        if (!(state.getBlock() instanceof PlungerCannonBlock))
             return List.of();
 
-        Vec3 mouth = Sable.HELPER.projectOutOfSubLevel(level(), HarpoonLauncherBlockEntity.mouthOf(pos, state));
+        Vec3 mouth = Sable.HELPER.projectOutOfSubLevel(level(), PlungerCannonBlockEntity.mouthOf(pos, state));
         Vec3 anchor = Sable.HELPER.projectOutOfSubLevel(level(), attachment());
-        return HarpoonRope.path(anchor, mouth, HarpoonRope.sag(this, mouth.distanceTo(anchor)));
+        return PlungerRope.path(anchor, mouth, PlungerRope.sag(this, mouth.distanceTo(anchor)));
     }
 
     @Override
@@ -244,7 +244,7 @@ public class HarpoonPlunger extends ThrowableProjectile {
     @Override
     public void remove(RemovalReason reason) {
         if (!level().isClientSide) {
-            HarpoonRope.untrack(this);
+            PlungerRope.untrack(this);
             playSound(SimSoundEvents.PLUNGER_RELEASE.event(), 1.0f, 0.9f + 0.2f * level().random.nextFloat());
         }
 
@@ -253,7 +253,7 @@ public class HarpoonPlunger extends ThrowableProjectile {
 
     @Override
     public void onClientRemoval() {
-        HarpoonRope.untrack(this);
+        PlungerRope.untrack(this);
         super.onClientRemoval();
     }
 

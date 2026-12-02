@@ -1,4 +1,4 @@
-package com.maxenonyme.highseas.harpoon;
+package com.maxenonyme.highseas.plunger;
 
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
@@ -16,7 +16,7 @@ import org.joml.Quaternionf;
 
 import java.util.function.Consumer;
 
-public class HarpoonLauncherVisual extends SingleAxisRotatingVisual<HarpoonLauncherBlockEntity>
+public class PlungerCannonVisual extends SingleAxisRotatingVisual<PlungerCannonBlockEntity>
         implements SimpleDynamicVisual {
 
     private final Quaternionf orientation;
@@ -24,15 +24,15 @@ public class HarpoonLauncherVisual extends SingleAxisRotatingVisual<HarpoonLaunc
     private final ScrollTransformedInstance coil;
     private float shownSpool = Float.NaN;
 
-    public HarpoonLauncherVisual(VisualizationContext context, HarpoonLauncherBlockEntity launcher,
+    public PlungerCannonVisual(VisualizationContext context, PlungerCannonBlockEntity launcher,
             float partialTick) {
         super(context, launcher, partialTick, Models.partial(AllPartialModels.SHAFT));
-        orientation = HarpoonLauncherBlock.orientation(blockState);
+        orientation = PlungerCannonBlock.orientation(blockState);
 
-        gear = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(HarpoonClient.GEAR))
+        gear = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(PlungerCannonClient.GEAR))
                 .createInstance();
         coil = instancerProvider()
-                .instancer(AllInstanceTypes.SCROLLING_TRANSFORMED, Models.partial(HarpoonClient.ROPE_COIL))
+                .instancer(AllInstanceTypes.SCROLLING_TRANSFORMED, Models.partial(PlungerCannonClient.ROPE_COIL))
                 .createInstance();
         coil.setSpriteShift(SimSpriteShifts.ROPE_WINCH_COIL);
         coil.setIdentityTransform()
@@ -60,11 +60,11 @@ public class HarpoonLauncherVisual extends SingleAxisRotatingVisual<HarpoonLaunc
                 .translate(getVisualPosition())
                 .center()
                 .rotate(orientation)
-                .rotateY(spool * HarpoonLauncherRenderer.GEAR_TURN)
+                .rotateY(spool * PlungerCannonRenderer.GEAR_TURN)
                 .uncenter()
                 .setChanged();
 
-        coil.offsetV = spool * HarpoonLauncherRenderer.COIL_SCROLL;
+        coil.offsetV = spool * PlungerCannonRenderer.COIL_SCROLL;
         coil.setChanged();
     }
 

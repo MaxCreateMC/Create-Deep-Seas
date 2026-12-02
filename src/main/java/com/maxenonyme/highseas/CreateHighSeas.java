@@ -62,14 +62,20 @@ import com.maxenonyme.highseas.client.SeaglideClientHandler;
 import com.maxenonyme.highseas.client.SeaglideRushEffects;
 import com.maxenonyme.highseas.client.WindVaneClient;
 import com.maxenonyme.highseas.config.HighSeasConfig;
-import com.maxenonyme.highseas.harpoon.HarpoonClient;
-import com.maxenonyme.highseas.harpoon.HarpoonLauncherBlock;
-import com.maxenonyme.highseas.harpoon.HarpoonLauncherBlockEntity;
-import com.maxenonyme.highseas.harpoon.HarpoonLauncherItem;
-import com.maxenonyme.highseas.harpoon.HarpoonPlunger;
-import com.maxenonyme.highseas.harpoon.HarpoonRope;
+import com.maxenonyme.highseas.plunger.CannonPlunger;
+import com.maxenonyme.highseas.plunger.PlungerCannonBlock;
+import com.maxenonyme.highseas.plunger.PlungerCannonBlockEntity;
+import com.maxenonyme.highseas.plunger.PlungerCannonClient;
+import com.maxenonyme.highseas.plunger.PlungerCannonItem;
+import com.maxenonyme.highseas.plunger.PlungerRope;
 import com.maxenonyme.highseas.gui.BoatEngineMenu;
 import com.maxenonyme.highseas.gui.EngineTogglePayload;
+import com.maxenonyme.highseas.harpoon.HarpoonClient;
+import com.maxenonyme.highseas.harpoon.HarpoonEntity;
+import com.maxenonyme.highseas.harpoon.HarpoonFirePayload;
+import com.maxenonyme.highseas.harpoon.HarpoonItem;
+import com.maxenonyme.highseas.harpoon.HarpoonReloadPayload;
+import com.maxenonyme.highseas.harpoon.HarpoonStrugglePayload;
 import com.maxenonyme.highseas.helm.EngineStatePayload;
 import com.maxenonyme.highseas.helm.HelmClientHandler;
 import com.maxenonyme.highseas.helm.HelmInputPayload;
@@ -158,22 +164,34 @@ public class CreateHighSeas {
             "boat_engine_running",
             () -> SoundEvent.createVariableRangeEvent(
                     ResourceLocation.fromNamespaceAndPath(MOD_ID, "boat_engine_running")));
-    public static final Supplier<SoundEvent> HARPOON_LAUNCHER_WIND_SOUND = SOUND_EVENTS.register(
-            "harpoon_launcher_wind",
+    public static final Supplier<SoundEvent> PLUNGER_CANNON_WIND_SOUND = SOUND_EVENTS.register(
+            "plunger_cannon_wind",
             () -> SoundEvent.createVariableRangeEvent(
-                    ResourceLocation.fromNamespaceAndPath(MOD_ID, "harpoon_launcher_wind")));
+                    ResourceLocation.fromNamespaceAndPath(MOD_ID, "plunger_cannon_wind")));
 
-    public static final Supplier<EntityType<HarpoonPlunger>> HARPOON_PLUNGER =
-            ENTITY_TYPES.register("harpoon_plunger",
+    public static final Supplier<EntityType<CannonPlunger>> CANNON_PLUNGER =
+            ENTITY_TYPES.register("cannon_plunger",
                     () -> EntityType.Builder
-                            .<HarpoonPlunger>of(
-                                    HarpoonPlunger::new,
+                            .<CannonPlunger>of(
+                                    CannonPlunger::new,
                                     MobCategory.MISC)
                             .sized(0.5f, 0.5f)
                             .noSummon()
                             .clientTrackingRange(10)
                             .updateInterval(5)
-                            .build("harpoon_plunger"));
+                            .build("cannon_plunger"));
+
+    public static final Supplier<EntityType<HarpoonEntity>> HARPOON =
+            ENTITY_TYPES.register("harpoon",
+                    () -> EntityType.Builder
+                            .<HarpoonEntity>of(
+                                    HarpoonEntity::new,
+                                    MobCategory.MISC)
+                            .sized(0.5f, 0.5f)
+                            .noSummon()
+                            .clientTrackingRange(8)
+                            .updateInterval(2)
+                            .build("harpoon"));
 
     public static final Supplier<Block> WIND_VANE = BLOCKS.register("wind_vane",
             () -> new WindVaneBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
@@ -238,18 +256,21 @@ public class CreateHighSeas {
                     () -> BlockEntityType.Builder
                             .of(BuoyBlockEntity::new, BUOY.get()).build(null));
 
-    public static final Supplier<Block> HARPOON_LAUNCHER = BLOCKS.register("harpoon_launcher",
-            () -> new HarpoonLauncherBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
+    public static final Supplier<Block> PLUNGER_CANNON = BLOCKS.register("plunger_cannon",
+            () -> new PlungerCannonBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
                     .requiresCorrectToolForDrops()
                     .noOcclusion()));
-    public static final Supplier<Item> HARPOON_LAUNCHER_ITEM = ITEMS.register("harpoon_launcher",
-            () -> new HarpoonLauncherItem(HARPOON_LAUNCHER.get(), new Item.Properties()));
-    public static final Supplier<BlockEntityType<HarpoonLauncherBlockEntity>> HARPOON_LAUNCHER_BE = BLOCK_ENTITIES
-            .register("harpoon_launcher",
+    public static final Supplier<Item> PLUNGER_CANNON_ITEM = ITEMS.register("plunger_cannon",
+            () -> new PlungerCannonItem(PLUNGER_CANNON.get(), new Item.Properties()));
+    public static final Supplier<BlockEntityType<PlungerCannonBlockEntity>> PLUNGER_CANNON_BE = BLOCK_ENTITIES
+            .register("plunger_cannon",
                     () -> BlockEntityType.Builder
-                            .of((pos, state) -> new HarpoonLauncherBlockEntity(CreateHighSeas.HARPOON_LAUNCHER_BE.get(),
-                                    pos, state), HARPOON_LAUNCHER.get())
+                            .of((pos, state) -> new PlungerCannonBlockEntity(CreateHighSeas.PLUNGER_CANNON_BE.get(),
+                                    pos, state), PLUNGER_CANNON.get())
                             .build(null));
+
+    public static final Supplier<Item> HARPOON_ITEM = ITEMS.register("harpoon",
+            () -> new HarpoonItem(new Item.Properties().stacksTo(1)));
 
     public static final Map<DyeColor, Supplier<Block>> SAILS = new EnumMap<>(DyeColor.class);
 
@@ -289,8 +310,8 @@ public class CreateHighSeas {
         NeoForge.EVENT_BUS.addListener(BoatBuoyancySystem::onServerTick);
         NeoForge.EVENT_BUS.addListener(BoatBuoyancySystem::onPhysicsTick);
         NeoForge.EVENT_BUS.addListener(BuoyFloatSystem::onPostPhysicsTick);
-        NeoForge.EVENT_BUS.addListener(HarpoonRope::onPhysicsTick);
-        NeoForge.EVENT_BUS.addListener(HarpoonRope::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(PlungerRope::onPhysicsTick);
+        NeoForge.EVENT_BUS.addListener(PlungerRope::onLevelTick);
         NeoForge.EVENT_BUS.addListener(HelmServer::onServerTick);
         NeoForge.EVENT_BUS.addListener(OarPropulsionSystem::onServerTick);
         NeoForge.EVENT_BUS.addListener(SailCollisionSystem::onServerTick);
@@ -309,6 +330,7 @@ public class CreateHighSeas {
             SailRenderClient.init(modEventBus);
             WindVaneClient.init(modEventBus);
             BoatEngineClient.init(modEventBus);
+            PlungerCannonClient.init(modEventBus);
             HarpoonClient.init(modEventBus);
             NeoForge.EVENT_BUS.addListener(OarClientHandler::onClientTick);
             NeoForge.EVENT_BUS.addListener(OarClientHandler::onRenderHand);
@@ -335,7 +357,7 @@ public class CreateHighSeas {
     private void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(this::registerToSimulatedTab);
         event.enqueueWork(BoatSailBlock::registerMovementCheck);
-        event.enqueueWork(() -> BlockStressValues.IMPACTS.register(HARPOON_LAUNCHER.get(), () -> 4.0));
+        event.enqueueWork(() -> BlockStressValues.IMPACTS.register(PLUNGER_CANNON.get(), () -> 4.0));
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
@@ -376,6 +398,18 @@ public class CreateHighSeas {
                 SeaglideImpactPayload.TYPE,
                 SeaglideImpactPayload.CODEC,
                 SeaglideImpactPayload::handle);
+        registrar.playToServer(
+                HarpoonFirePayload.TYPE,
+                HarpoonFirePayload.CODEC,
+                HarpoonFirePayload::handle);
+        registrar.playToServer(
+                HarpoonStrugglePayload.TYPE,
+                HarpoonStrugglePayload.CODEC,
+                HarpoonStrugglePayload::handle);
+        registrar.playToClient(
+                HarpoonReloadPayload.TYPE,
+                HarpoonReloadPayload.CODEC,
+                HarpoonReloadPayload::handle);
         registrar.playToClient(
                 EngineStatePayload.TYPE,
                 EngineStatePayload.CODEC,
@@ -405,8 +439,10 @@ public class CreateHighSeas {
             itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "seaglide"), highSeasSection);
             tabItems.add(BUOY_ITEM::get);
             itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "buoy"), highSeasSection);
-            tabItems.add(HARPOON_LAUNCHER_ITEM::get);
-            itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "harpoon_launcher"), highSeasSection);
+            tabItems.add(PLUNGER_CANNON_ITEM::get);
+            itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "plunger_cannon"), highSeasSection);
+            tabItems.add(HARPOON_ITEM::get);
+            itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "harpoon"), highSeasSection);
             tabItems.add(SAIL_ITEM::get);
             itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "white_sail"), highSeasSection);
             tabItems.add(CreateSubmarine.FLOATER_ITEM::get);

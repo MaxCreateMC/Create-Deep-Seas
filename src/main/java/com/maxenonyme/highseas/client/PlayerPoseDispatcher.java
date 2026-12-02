@@ -1,5 +1,6 @@
 package com.maxenonyme.highseas.client;
 
+import com.maxenonyme.highseas.harpoon.HarpoonPoseAnimator;
 import com.maxenonyme.highseas.helm.HelmSeatEntity;
 import com.maxenonyme.highseas.oar.OarRowAnimator;
 import net.minecraft.client.model.HumanoidModel;
@@ -20,6 +21,8 @@ public class PlayerPoseDispatcher {
     }
 
     public static void after(AbstractClientPlayer player, HumanoidModel<?> model, float ageInTicks) {
+        if (HarpoonPoseAnimator.apply(player, model, ageInTicks))
+            return;
         if (isAtHelm(player)) {
             HelmPoseAnimator.apply(player, model);
             return;

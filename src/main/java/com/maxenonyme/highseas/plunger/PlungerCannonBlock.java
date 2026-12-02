@@ -1,4 +1,4 @@
-package com.maxenonyme.highseas.harpoon;
+package com.maxenonyme.highseas.plunger;
 
 import com.maxenonyme.highseas.CreateHighSeas;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
@@ -21,7 +21,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Quaternionf;
 
-public class HarpoonLauncherBlock extends DirectionalAxisKineticBlock implements IBE<HarpoonLauncherBlockEntity> {
+public class PlungerCannonBlock extends DirectionalAxisKineticBlock implements IBE<PlungerCannonBlockEntity> {
 
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty LOADED = BooleanProperty.create("loaded");
@@ -29,7 +29,7 @@ public class HarpoonLauncherBlock extends DirectionalAxisKineticBlock implements
     private static final VoxelShaper SHAPE = VoxelShaper.forDirectional(
             Shapes.or(Block.box(0, 0, 0, 16, 12, 16), Block.box(3.5, 12, 3.5, 12.5, 16, 12.5)), Direction.UP);
 
-    public HarpoonLauncherBlock(Properties properties) {
+    public PlungerCannonBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(POWERED, false).setValue(LOADED, false));
     }
@@ -89,12 +89,12 @@ public class HarpoonLauncherBlock extends DirectionalAxisKineticBlock implements
     }
 
     @Override
-    public Class<HarpoonLauncherBlockEntity> getBlockEntityClass() {
-        return HarpoonLauncherBlockEntity.class;
+    public Class<PlungerCannonBlockEntity> getBlockEntityClass() {
+        return PlungerCannonBlockEntity.class;
     }
 
     @Override
-    public BlockEntityType<? extends HarpoonLauncherBlockEntity> getBlockEntityType() {
-        return CreateHighSeas.HARPOON_LAUNCHER_BE.get();
+    public BlockEntityType<? extends PlungerCannonBlockEntity> getBlockEntityType() {
+        return CreateHighSeas.PLUNGER_CANNON_BE.get();
     }
 }

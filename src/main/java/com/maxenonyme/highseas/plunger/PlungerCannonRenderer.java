@@ -1,4 +1,4 @@
-package com.maxenonyme.highseas.harpoon;
+package com.maxenonyme.highseas.plunger;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -14,17 +14,17 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Quaternionf;
 
-public class HarpoonLauncherRenderer extends ShaftRenderer<HarpoonLauncherBlockEntity> {
+public class PlungerCannonRenderer extends ShaftRenderer<PlungerCannonBlockEntity> {
 
     static final float GEAR_TURN = 1.5f;
     static final float COIL_SCROLL = 0.25f;
 
-    public HarpoonLauncherRenderer(BlockEntityRendererProvider.Context context) {
+    public PlungerCannonRenderer(BlockEntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    protected void renderSafe(HarpoonLauncherBlockEntity launcher, float partialTicks, PoseStack poseStack,
+    protected void renderSafe(PlungerCannonBlockEntity launcher, float partialTicks, PoseStack poseStack,
             MultiBufferSource buffers, int light, int overlay) {
         super.renderSafe(launcher, partialTicks, poseStack, buffers, light, overlay);
 
@@ -32,11 +32,11 @@ public class HarpoonLauncherRenderer extends ShaftRenderer<HarpoonLauncherBlockE
             return;
 
         BlockState state = launcher.getBlockState();
-        Quaternionf orientation = HarpoonLauncherBlock.orientation(state);
+        Quaternionf orientation = PlungerCannonBlock.orientation(state);
         float spool = launcher.spool(partialTicks);
         VertexConsumer buffer = buffers.getBuffer(RenderType.solid());
 
-        CachedBuffers.partial(HarpoonClient.GEAR, state)
+        CachedBuffers.partial(PlungerCannonClient.GEAR, state)
                 .center()
                 .rotate(orientation)
                 .rotateY(spool * GEAR_TURN)
@@ -44,7 +44,7 @@ public class HarpoonLauncherRenderer extends ShaftRenderer<HarpoonLauncherBlockE
                 .light(light)
                 .renderInto(poseStack, buffer);
 
-        SuperByteBuffer coil = CachedBuffers.partial(HarpoonClient.ROPE_COIL, state)
+        SuperByteBuffer coil = CachedBuffers.partial(PlungerCannonClient.ROPE_COIL, state)
                 .center()
                 .rotate(orientation)
                 .uncenter();
