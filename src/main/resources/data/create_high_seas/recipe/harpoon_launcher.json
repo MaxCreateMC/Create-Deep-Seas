@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "SCS",
+    " R "
+  ],
+  "key": {
+    "P": {
+      "item": "simulated:plunger_launcher"
+    },
+    "S": {
+      "item": "create:copper_sheet"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "create_high_seas:harpoon_launcher",
+    "count": 1
+  }
+}

@@ -6,7 +6,8 @@
   "plugin": "com.maxenonyme.createsubmarine.submarine.CompatMixinPlugin",
   "mixins": [
     "RopeTrackingSubLevelMixin",
-    "RopeReloadMixin"
+    "RopeReloadMixin",
+    "HarpoonRopeCollisionMixin"
   ],
   "client": [
     "ChunkRenderTypeSetAccessor",

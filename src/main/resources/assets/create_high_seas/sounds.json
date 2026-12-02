@@ -24,5 +24,14 @@
         "stream": true
       }
     ]
+  },
+  "harpoon_launcher_wind": {
+    "category": "block",
+    "subtitle": "subtitles.create_high_seas.harpoon_launcher_wind",
+    "sounds": [
+      {
+        "name": "minecraft:item/crossbow/loading_middle1"
+      }
+    ]
   }
 }

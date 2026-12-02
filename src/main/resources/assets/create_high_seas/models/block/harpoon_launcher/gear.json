@@ -1,0 +1,387 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "4": "aeronautics:block/mounted_potato_cannon/mounted_potato_cannon_1",
+    "particle": "aeronautics:block/mounted_potato_cannon/mounted_potato_cannon_1"
+  },
+  "elements": [
+    {
+      "name": "Gear",
+      "from": [
+        1,
+        12,
+        6.5
+      ],
+      "to": [
+        15,
+        16,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            7,
+            16
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            12.5,
+            14,
+            14.5
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            7,
+            16
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            12.5,
+            14,
+            14.5
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            7,
+            14.5,
+            14,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            7,
+            14.5,
+            14,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "name": "Gear",
+      "from": [
+        6.5,
+        12,
+        1
+      ],
+      "to": [
+        9.5,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            12.5,
+            14,
+            14.5
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            7,
+            16
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            12.5,
+            14,
+            14.5
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            7,
+            16
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            7,
+            14.5,
+            14,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            7,
+            14.5,
+            14,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "name": "Gear",
+      "from": [
+        6.5,
+        12,
+        1
+      ],
+      "to": [
+        9.5,
+        16,
+        15
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          5.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            12.5,
+            14,
+            14.5
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            7,
+            16
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            12.5,
+            14,
+            14.5
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            7,
+            16
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            7,
+            14.5,
+            14,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            7,
+            14.5,
+            14,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "name": "Gear",
+      "from": [
+        6.5,
+        12,
+        1
+      ],
+      "to": [
+        9.5,
+        16,
+        15
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          8,
+          5.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            12.5,
+            14,
+            14.5
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            7,
+            16
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            12.5,
+            14,
+            14.5
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            7,
+            16
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            7,
+            14.5,
+            14,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            7,
+            14.5,
+            14,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "name": "GearCaseOuter",
+      "from": [
+        4,
+        12.01,
+        4
+      ],
+      "to": [
+        12,
+        15.99,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            12,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            14,
+            12,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            14,
+            12,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            14,
+            12,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            15.5,
+            15.5,
+            16,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            15.5,
+            15.5,
+            16,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#4"
+        }
+      }
+    }
+  ]
+}

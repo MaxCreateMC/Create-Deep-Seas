@@ -17,6 +17,7 @@
     "create_submarine:barometer",
     "create_submarine:command_sub",
     "create_submarine:sonar",
+    "create_submarine:headlight",
     "create_submarine:pump_controller",
     "create_high_seas:wind_vane",
     "create_high_seas:rudder",
@@ -24,6 +25,7 @@
     "create_high_seas:anchor",
     "create_high_seas:boat_engine",
     "create_high_seas:buoy",
+    "create_high_seas:harpoon_launcher",
     {
       "id": "create_abyss:geothermal_vent",
       "required": false

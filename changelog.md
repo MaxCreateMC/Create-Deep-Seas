@@ -6,6 +6,8 @@
 - Added draining and flooding sealed rooms outside of submarines with the Decompression Chamber (#154, thanks to Samhij)
 - Added server configs for the diver depth limit, the lethal margin and how deep each armor piece lets you go (#158, thanks to GDPulsar)
 - The diving suit now also draws air from a Netherite Backtank (#158)
+- Added the Headlight, a redstone-powered lamp that shines a beam where it faces. Right-click it to pick its light colour, brightness, beam angle and range
+- Added the Harpoon Launcher to High Seas. Wind its spring with rotation, fire a plunger on a rope with redstone, then turn it the other way to reel in what it caught. Its rope can be walked on to board another ship
 - New Anchor model and texture (thanks to nora)
 - New Buoy model and texture (thanks to Name)
 - A Steel Cable tied to an Anchor now shows a knot in its ring
