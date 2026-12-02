@@ -3,8 +3,8 @@
   "model": "create_submarine:models/block/underwater_mine.obj",
   "flip_v": true,
   "textures": {
-    "particle": "create_submarine:block/mine",
-    "m_f5f4bb94-f059-326a-a00a-b4bcb3dc0577": "create_submarine:block/mine"
+    "particle": "create_submarine:block/underwater_mine",
+    "m_f5f4bb94-f059-326a-a00a-b4bcb3dc0577": "create_submarine:block/underwater_mine"
   },
   "display": {
     "gui": {

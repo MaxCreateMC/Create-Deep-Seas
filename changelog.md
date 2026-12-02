@@ -6,6 +6,10 @@
 - Added draining and flooding sealed rooms outside of submarines with the Decompression Chamber (#154, thanks to Samhij)
 - Added server configs for the diver depth limit, the lethal margin and how deep each armor piece lets you go (#158, thanks to GDPulsar)
 - The diving suit now also draws air from a Netherite Backtank (#158)
+- New Anchor model and texture (thanks to nora)
+- New Buoy model and texture (thanks to Name)
+- A Steel Cable tied to an Anchor now shows a knot in its ring
+- Updated to NeoForge 21.1.268
 
 ### Bug Fixes
 - Fixed the Boat Engine pushing the bow into the water since 3.4.8
@@ -24,6 +28,7 @@
 - Fixed sun rays reaching water under a roof with the Vortex Engine
 - Fixed a door closing a hole in the hull still letting the sea in with progressive flooding
 - Fixed ships rolling over after coming back into render distance with ropes tied to their sails
+- Fixed boat holds flooding and drowning players and animals on an Open to LAN world when the host is far from the ship (#161)
 
 ## [3.4.8]
 

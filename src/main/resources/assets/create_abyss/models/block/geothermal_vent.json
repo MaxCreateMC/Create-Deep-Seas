@@ -1,8 +1,8 @@
 {
   "render_type": "minecraft:cutout",
   "textures": {
-    "vent": "create_abyss:block/geothermal/geothermal_vent",
-    "particle": "create_abyss:block/geothermal/geothermal_vent"
+    "vent": "create_abyss:block/geothermal_vent",
+    "particle": "create_abyss:block/geothermal_vent"
   },
   "elements": [
     {

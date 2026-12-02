@@ -1,0 +1,6 @@
+{
+  "parent": "create_submarine:block/ballast_vent/skin",
+  "textures": {
+    "tex": "create_submarine:block/ballast_vent/pipe"
+  }
+}

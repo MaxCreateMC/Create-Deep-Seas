@@ -73,8 +73,8 @@ public class SonarScreen extends Screen {
         followDrag((double) texWidth / Math.max(1, mapRight - mapLeft));
 
         graphics.fill(left, top, right, bottom, PAPER);
-        graphics.renderOutline(left, top, right - left, bottom - top, LINE);
-        graphics.drawString(font, title, left + 8, top + 6, INK, false);
+        BrassPanel.frame(graphics, left - 2, top - 2, right - left + 4, bottom - top + 4);
+        BrassPanel.plaque(graphics, font, title, left + 10, top - 7);
 
         boolean recenterHover = mouseX >= recenterLeft && mouseX <= recenterRight && mouseY >= top + 4 && mouseY <= top + 15;
         graphics.fill(recenterLeft, top + 4, recenterRight, top + 15, recenterHover ? INK : PAPER);

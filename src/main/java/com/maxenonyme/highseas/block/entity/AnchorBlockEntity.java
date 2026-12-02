@@ -21,8 +21,6 @@ import com.maxenonyme.createsubmarine.submarine.compartment.CompartmentTracker;
 import com.maxenonyme.createsubmarine.submarine.system.CableElectrificationSystem;
 import com.maxenonyme.createsubmarine.submarine.util.WinchAnchorSignal;
 import com.maxenonyme.highseas.config.HighSeasConfig;
-import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -49,20 +47,7 @@ public class AnchorBlockEntity extends SmartBlockEntity implements RopeStrandHol
 
     @Override
     public Vec3 getAttachmentPoint(BlockPos pos, BlockState state) {
-        Direction facing = Direction.NORTH;
-        if (state.hasProperty(HorizontalDirectionalBlock.FACING)) {
-            facing = state.getValue(HorizontalDirectionalBlock.FACING);
-        }
-
-        Vec3 offset = switch (facing) {
-            case NORTH -> new Vec3(0.4, 1.45, 0.9);
-            case SOUTH -> new Vec3(0.5, 1.45, 0.1);
-            case EAST -> new Vec3(0.0, 1.45, 0.5);
-            case WEST -> new Vec3(0.9, 1.45, 0.5);
-            default -> new Vec3(0.5, 1.45, 0.5);
-        };
-
-        return new Vec3(pos.getX() + offset.x, pos.getY() + offset.y, pos.getZ() + offset.z);
+        return new Vec3(pos.getX() + 0.5, pos.getY() + 27 / 16.0, pos.getZ() + 0.5);
     }
 
     @Override
@@ -74,6 +59,18 @@ public class AnchorBlockEntity extends SmartBlockEntity implements RopeStrandHol
     @Override
     public RopeStrandHolderBehavior getBehavior() {
         return ropeBehavior;
+    }
+
+    @Override
+    public void lazyTick() {
+        super.lazyTick();
+        BlockState state = getBlockState();
+        if (level == null || level.isClientSide || ropeBehavior == null || ropeBehavior.isAttached()
+                || !state.getValue(AnchorBlock.HAS_CABLE)) {
+            return;
+        }
+
+        level.setBlock(worldPosition, state.setValue(AnchorBlock.HAS_CABLE, false), 3);
     }
 
     @Override

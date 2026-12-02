@@ -1,0 +1,12 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "base": "create_submarine:block/pulley/base"
+  },
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "create_submarine:models/block/pulley/core.obj",
+  "transform": {
+    "translation": [0.3125, 0.40625, 0.46875]
+  }
+}

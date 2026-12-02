@@ -1,1 +1,1 @@
-{ "parent": "create_submarine:block/floater/base", "textures": { "all": "create_submarine:block/floats/float_black" } }
+{ "parent": "create_submarine:block/floater/base", "textures": { "all": "create_submarine:block/floater/black" } }

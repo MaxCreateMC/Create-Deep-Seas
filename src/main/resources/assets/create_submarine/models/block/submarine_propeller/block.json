@@ -3,8 +3,8 @@
 	"parent": "block/block",
 	"texture_size": [32, 32],
 	"textures": {
-		"5": "create_submarine:block/propeller",
-		"particle": "create_submarine:block/custom_break_particles/propeller"
+		"5": "create_submarine:block/submarine_propeller/propeller",
+		"particle": "create_submarine:block/submarine_propeller/particle"
 	},
 	"elements": [
 		{

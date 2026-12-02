@@ -29,11 +29,11 @@ public class ElectrolyzerScreen extends AbstractSimiContainerScreen<Electrolyzer
     private static final int H = 123;
 
     private static final ResourceLocation BG =
-        ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/electrolysator_gui.png");
-    private static final ResourceLocation OFF      = ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/off.png");
-    private static final ResourceLocation OFF_OVER = ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/off_over.png");
-    private static final ResourceLocation ON       = ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/on.png");
-    private static final ResourceLocation ON_OVER  = ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/on_over.png");
+        ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/electrolyzer.png");
+    private static final ResourceLocation OFF      = ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/switch_off.png");
+    private static final ResourceLocation OFF_OVER = ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/switch_off_hover.png");
+    private static final ResourceLocation ON       = ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/switch_on.png");
+    private static final ResourceLocation ON_OVER  = ResourceLocation.fromNamespaceAndPath("create_submarine", "textures/gui/switch_on_hover.png");
 
     private static final ResourceLocation SHAFT = ResourceLocation.fromNamespaceAndPath("create", "shaft");
 

@@ -1,23 +1,23 @@
 {
   "multipart": [
-    { "apply": { "model": "create_submarine:block/ballast_vent_core" } },
+    { "apply": { "model": "create_submarine:block/ballast_vent/core" } },
 
     { "when": { "down": "true" },
-      "apply": { "model": "create_submarine:block/ballast_vent_skin_pipe" } },
+      "apply": { "model": "create_submarine:block/ballast_vent/skin_pipe" } },
 
     { "when": { "up": "true" },
-      "apply": { "model": "create_submarine:block/ballast_vent_skin_pipe", "x": 180 } },
+      "apply": { "model": "create_submarine:block/ballast_vent/skin_pipe", "x": 180 } },
 
     { "when": { "north": "true" },
-      "apply": { "model": "create_submarine:block/ballast_vent_skin_pipe", "x": 90 } },
+      "apply": { "model": "create_submarine:block/ballast_vent/skin_pipe", "x": 90 } },
 
     { "when": { "south": "true" },
-      "apply": { "model": "create_submarine:block/ballast_vent_skin_pipe", "x": 270 } },
+      "apply": { "model": "create_submarine:block/ballast_vent/skin_pipe", "x": 270 } },
 
     { "when": { "east": "true" },
-      "apply": { "model": "create_submarine:block/ballast_vent_skin_pipe", "x": 90, "y": 270 } },
+      "apply": { "model": "create_submarine:block/ballast_vent/skin_pipe", "x": 90, "y": 270 } },
 
     { "when": { "west": "true" },
-      "apply": { "model": "create_submarine:block/ballast_vent_skin_pipe", "x": 90, "y": 90 } }
+      "apply": { "model": "create_submarine:block/ballast_vent/skin_pipe", "x": 90, "y": 90 } }
   ]
 }

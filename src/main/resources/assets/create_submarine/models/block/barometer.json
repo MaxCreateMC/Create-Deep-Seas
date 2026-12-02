@@ -4,10 +4,10 @@
 	"parent": "block/block",
 	"render_type": "minecraft:cutout",
 	"textures": {
-		"particle": "create_submarine:block/barometer/barometer_frame",
-		"0": "create_submarine:block/barometer/barometer_frame",
-		"1": "create_submarine:block/barometer/barometer_details",
-		"2": "create_submarine:block/barometer/barometer_horizontal"
+		"particle": "create_submarine:block/barometer/frame",
+		"0": "create_submarine:block/barometer/frame",
+		"1": "create_submarine:block/barometer/details",
+		"2": "create_submarine:block/barometer/horizontal"
 	},
 	"elements": [
 		{

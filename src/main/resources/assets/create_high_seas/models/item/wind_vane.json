@@ -1,5 +1,5 @@
 {
-  "parent": "create_high_seas:block/wind_vane/wind_vane",
+  "parent": "create_high_seas:block/wind_vane/item",
   "display": {
     "gui": {
       "rotation": [30, 225, 0],

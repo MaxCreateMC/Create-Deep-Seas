@@ -1,10 +1,10 @@
 {
   "parent": "block/block",
   "textures": {
-    "particle": "create_submarine:block/ballast/ballast_all",
-    "0": "create_submarine:block/ballast/below",
-    "1": "create_submarine:block/ballast/ballast_all",
-    "4": "create_submarine:block/ballast/above"
+    "particle": "create_submarine:block/ballast_tank/side",
+    "0": "create_submarine:block/ballast_tank/cap",
+    "1": "create_submarine:block/ballast_tank/side",
+    "4": "create_submarine:block/ballast_tank/inner"
   },
   "elements": [
     {

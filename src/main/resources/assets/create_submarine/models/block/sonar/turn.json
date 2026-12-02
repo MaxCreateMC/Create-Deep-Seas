@@ -7,8 +7,8 @@
 		32
 	],
 	"textures": {
-		"0": "create_submarine:block/sonar/sonar_a",
-		"particle": "create_submarine:block/sonar/sonar_a"
+		"0": "create_submarine:block/sonar/casing",
+		"particle": "create_submarine:block/sonar/casing"
 	},
 	"render_type": "minecraft:cutout",
 	"elements": [

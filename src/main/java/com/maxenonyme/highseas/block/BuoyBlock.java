@@ -55,41 +55,16 @@ public class BuoyBlock extends Block implements EntityBlock {
             BooleanProperty.create("roped");
 
     private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(7.5, 0.25, -9.75, 10.5, 10.25, -6.75),
-            Block.box(0.5, 0.25, -9.75, 3.5, 10.25, -6.75),
-            Block.box(0.5, 3.25, -13.75, 3.5, 7.25, -9.75),
-            Block.box(3.5, 3.25, -13.75, 7.5, 7.25, -9.75),
-            Block.box(7.5, 3.25, -13.75, 10.5, 7.25, -9.75),
-            Block.box(-0.5, 0, -6.7, 11.5, 11, 0),
-            Block.box(-0.5, 0, 15, 11.5, 11, 21.7),
-            Block.box(-7.4, 0, 0, -0.5, 11, 15),
-            Block.box(11.5, 0, 0, 18.4, 11, 15),
-            Block.box(8.289, 0.1, 16.929, 13.026, 10.9, 21.667),
-            Block.box(9.632, 0.1, 15.586, 14.37, 10.9, 20.323),
-            Block.box(10.976, 0.1, 14.242, 15.713, 10.9, 18.98),
-            Block.box(12.319, 0.1, 12.899, 17.057, 10.9, 17.636),
-            Block.box(13.663, 0.1, 11.555, 18.4, 10.9, 16.293),
-            Block.box(-7.382, 0.1, -1.331, -2.63, 10.9, 3.42),
-            Block.box(-6.024, 0.1, -2.689, -1.273, 10.9, 2.063),
-            Block.box(-4.667, 0.1, -4.047, 0.085, 10.9, 0.705),
-            Block.box(-3.309, 0.1, -5.404, 1.443, 10.9, -0.652),
-            Block.box(-1.951, 0.1, -6.762, 2.8, 10.9, -2.01),
-            Block.box(-7.337, 0.1, 11.619, -2.585, 10.9, 16.371),
-            Block.box(-5.979, 0.1, 12.976, -1.228, 10.9, 17.728),
-            Block.box(-4.622, 0.1, 14.334, 0.13, 10.9, 19.086),
-            Block.box(-3.264, 0.1, 15.692, 1.488, 10.9, 20.443),
-            Block.box(-1.907, 0.1, 17.049, 2.845, 10.9, 21.801),
-            Block.box(8.192, 0.1, -6.711, 12.944, 10.9, -1.959),
-            Block.box(9.55, 0.1, -5.353, 14.302, 10.9, -0.601),
-            Block.box(10.907, 0.1, -3.995, 15.659, 10.9, 0.757),
-            Block.box(12.265, 0.1, -2.638, 17.017, 10.9, 2.114),
-            Block.box(13.623, 0.1, -1.28, 18.374, 10.9, 3.472));
+            Block.box(0, 0, -6, 16, 5, 0),
+            Block.box(0, 0, 16, 16, 5, 22),
+            Block.box(-6, 0, -6, 0, 5, 22),
+            Block.box(16, 0, -6, 22, 5, 22));
 
-    private static final VoxelShape COLLISION = Block.box(0.0, 0.0, 0.0, 16.0, 11.0, 16.0);
+    private static final VoxelShape COLLISION = Block.box(0.0, 0.0, 0.0, 16.0, 5.0, 16.0);
 
-    private static final double SEAT_DROP = -0.35;
-    private static final double SEAT_X = 0.3375;
-    private static final double SEAT_Z = 0.46875;
+    private static final double SEAT_DROP = -0.5375;
+    private static final double SEAT_X = 0.5;
+    private static final double SEAT_Z = 0.5;
 
     public BuoyBlock(Properties properties) {
         super(properties);

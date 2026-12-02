@@ -2,9 +2,9 @@ package com.maxenonyme.createsubmarine.submarine.client;
 
 import com.maxenonyme.createsubmarine.submarine.config.HullStrengthConfig;
 import com.maxenonyme.createsubmarine.submarine.network.HullConfigEditPayload;
+import com.simibubi.create.foundation.gui.AllIcons;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.Screen;
@@ -36,7 +36,7 @@ public class HullStrengthConfigScreen extends Screen {
 
     private EditBox maxDepthBox;
     private EditBox implosionBox;
-    private Button btnApply;
+    private BrassButton btnApply;
 
     public HullStrengthConfigScreen(ModContainer modContainer, Screen parentScreen) {
         super(Component.translatable("create_submarine.screen.hull_strength_config.title"));
@@ -70,23 +70,24 @@ public class HullStrengthConfigScreen extends Screen {
         this.implosionBox.visible = false;
         this.addRenderableWidget(this.implosionBox);
 
-        this.btnApply = Button.builder(Component.translatable("create_submarine.ui.button.apply_changes"), this::onApply)
-                .bounds(rightX, 185, rightWidth, 20)
-                .build();
+        this.btnApply = new BrassButton(rightX, 185, rightWidth,
+                Component.translatable("create_submarine.ui.button.apply_changes"), this::onApply)
+                .withIcon(AllIcons.I_CONFIRM);
         this.btnApply.visible = false;
         this.addRenderableWidget(this.btnApply);
 
-        this.addRenderableWidget(Button.builder(Component.translatable("create_submarine.ui.button.global_settings"), btn -> this.minecraft.setScreen(new ConfigurationScreen(this.modContainer, this)))
-                .bounds(10, this.height - 30, leftWidth - 20, 20)
-                .build());
+        this.addRenderableWidget(new BrassButton(10, this.height - 29, leftWidth - 20,
+                Component.translatable("create_submarine.ui.button.global_settings"),
+                () -> this.minecraft.setScreen(new ConfigurationScreen(this.modContainer, this)))
+                .withIcon(AllIcons.I_CONFIG_OPEN));
 
-        this.addRenderableWidget(Button.builder(Component.translatable("create_submarine.ui.button.save_exit"), btn -> this.onSave())
-                .bounds(this.width - 210, this.height - 30, 95, 20)
-                .build());
+        this.addRenderableWidget(new BrassButton(this.width - 210, this.height - 29, 95,
+                Component.translatable("create_submarine.ui.button.save_exit"), this::onSave)
+                .withIcon(AllIcons.I_CONFIG_SAVE));
 
-        this.addRenderableWidget(Button.builder(Component.translatable("create_submarine.ui.button.cancel"), btn -> this.onCancel())
-                .bounds(this.width - 105, this.height - 30, 95, 20)
-                .build());
+        this.addRenderableWidget(new BrassButton(this.width - 105, this.height - 29, 95,
+                Component.translatable("create_submarine.ui.button.cancel"), this::onCancel)
+                .withIcon(AllIcons.I_CONFIG_DISCARD));
 
         this.populateList("");
     }
@@ -136,7 +137,7 @@ public class HullStrengthConfigScreen extends Screen {
         }
     }
 
-    private void onApply(Button button) {
+    private void onApply() {
         if (this.selectedBlock == null)
             return;
         try {
@@ -175,24 +176,31 @@ public class HullStrengthConfigScreen extends Screen {
     public void render(@NotNull GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
 
-        g.drawString(this.font, this.title, 10, 15, 0xFFFFFFFF, false);
-
         int leftWidth = (int) (this.width * 0.4);
-        g.fill(leftWidth, 30, leftWidth + 1, this.height - 40, 0x44FFFFFF);
-
         if (this.selectedBlock == null) {
             String text = Component.translatable("create_submarine.ui.text.select_block_tip").getString();
             int tw = this.font.width(text);
-            g.drawString(this.font, text, leftWidth + (this.width - leftWidth - tw) / 2, this.height / 2, 0x88888888, false);
+            g.drawString(this.font, text, leftWidth + (this.width - leftWidth - tw) / 2, this.height / 2, 0xFF8B7B66, false);
         } else {
             int rightX = leftWidth + 20;
             renderBlockIcon(g, this.selectedBlock.block, rightX, 40);
-            g.drawString(this.font, this.selectedBlock.name, rightX + 25, 44, 0xFFFFFFFF, false);
-            g.drawString(this.font, Component.literal(this.selectedBlock.key), rightX, 65, 0x88888888, false);
+            g.drawString(this.font, this.selectedBlock.name, rightX + 25, 44, BrassPanel.TEXT, false);
+            g.drawString(this.font, Component.literal(this.selectedBlock.key), rightX, 65, 0xFF8B7B66, false);
 
-            g.drawString(this.font, Component.translatable("create_submarine.ui.text.max_water_depth"), rightX, 85, 0xFFAAAAAA, false);
-            g.drawString(this.font, Component.translatable("create_submarine.ui.text.implosion_chance"), rightX, 135, 0xFFAAAAAA, false);
+            g.drawString(this.font, Component.translatable("create_submarine.ui.text.max_water_depth"), rightX, 85, BrassPanel.GOLD, false);
+            g.drawString(this.font, Component.translatable("create_submarine.ui.text.implosion_chance"), rightX, 135, BrassPanel.GOLD, false);
         }
+    }
+
+    @Override
+    public void renderBackground(@NotNull GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.renderBackground(g, mouseX, mouseY, partialTick);
+        BrassPanel.dim(g, this.width, this.height);
+
+        int leftWidth = (int) (this.width * 0.4);
+        BrassPanel.render(g, 4, 26, leftWidth - 8, this.height - 62);
+        BrassPanel.render(g, leftWidth + 8, 26, this.width - leftWidth - 12, this.height - 62);
+        BrassPanel.plaque(g, this.font, this.title, 12, 8);
     }
 
     private void renderBlockIcon(GuiGraphics g, Block block, int x, int y) {
@@ -224,6 +232,15 @@ public class HullStrengthConfigScreen extends Screen {
         protected int getScrollbarPosition() {
             return this.getX() + this.width - 6;
         }
+
+        @Override
+        protected void renderListBackground(GuiGraphics g) {
+            BrassPanel.inset(g, getX() - 4, getY() - 4, getWidth() + 8, getHeight() + 8);
+        }
+
+        @Override
+        protected void renderListSeparators(GuiGraphics g) {
+        }
     }
 
     public class BlockEntry extends ObjectSelectionList.Entry<BlockEntry> {
@@ -241,12 +258,12 @@ public class HullStrengthConfigScreen extends Screen {
         public void render(@NotNull GuiGraphics g, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean isMouseOver, float partialTick) {
             boolean selected = selectedBlock != null && selectedBlock.key.equals(this.key);
             if (selected) {
-                g.fill(left - 2, top - 2, left + width + 2, top + height + 2, 0x33FFFFFF);
+                g.fill(left - 2, top - 2, left + width + 2, top + height + 2, 0x40FBDC7D);
             } else if (isMouseOver) {
-                g.fill(left - 2, top - 2, left + width + 2, top + height + 2, 0x11FFFFFF);
+                g.fill(left - 2, top - 2, left + width + 2, top + height + 2, 0x18FBDC7D);
             }
             renderBlockIcon(g, this.block, left + 2, top + 2);
-            g.drawString(font, this.name, left + 24, top + 6, 0xFFFFFFFF, false);
+            g.drawString(font, this.name, left + 24, top + 6, BrassPanel.TEXT, false);
         }
 
         @Override
