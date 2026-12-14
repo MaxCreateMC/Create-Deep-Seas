@@ -15,6 +15,7 @@
 - Updated to NeoForge 21.1.268
 
 ### Bug Fixes
+- Fixed the water surface appearing inside a boat's hold when viewed from certain angles
 - Fixed the Boat Engine pushing the bow into the water since 3.4.8
 - Fixed a crash when taking the helm with Shoulder Surfing installed
 - Fixed a Steel Cable turning into a normal rope when placed on a holder that already had one
