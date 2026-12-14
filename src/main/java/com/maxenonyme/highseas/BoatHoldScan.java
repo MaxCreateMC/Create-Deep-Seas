@@ -37,7 +37,7 @@ import java.util.concurrent.Executors;
 class BoatHoldScan {
 
     private static final int WEST = 1, EAST = 2, NORTH = 4, SOUTH = 8, FLOOR = 16,
-            BOXED = WEST | EAST | NORTH | SOUTH | FLOOR;
+            SPAN_X = WEST | EAST, SPAN_Z = NORTH | SOUTH, BOXED = SPAN_X | SPAN_Z | FLOOR;
     private static final byte HULL = 1, CUT_X = 2, CUT_Y = 4, CUT_Z = 8, SOLID = HULL | CUT_X | CUT_Y | CUT_Z;
     private static final long MAX_VOLUME = 4_000_000L;
     private static final int MEND_PASSES = 3;
@@ -453,14 +453,13 @@ class BoatHoldScan {
                             continue;
 
                         int gained = 0;
-                        if (iz > 0)
-                            gained |= cover[i - dx] & (WEST | EAST);
-                        if (iz < dz - 1)
-                            gained |= cover[i + dx] & (WEST | EAST);
-                        if (ix > 0)
-                            gained |= cover[i - 1] & (NORTH | SOUTH);
-                        if (ix < dx - 1)
-                            gained |= cover[i + 1] & (NORTH | SOUTH);
+                        if ((iz > 0 && (cover[i - dx] & SPAN_X) == SPAN_X)
+                                || (iz < dz - 1 && (cover[i + dx] & SPAN_X) == SPAN_X))
+                            gained |= SPAN_X;
+                        if ((ix > 0 && (cover[i - 1] & SPAN_Z) == SPAN_Z)
+                                || (ix < dx - 1 && (cover[i + 1] & SPAN_Z) == SPAN_Z))
+                            gained |= SPAN_Z;
+
                         if ((gained & ~cover[i]) != 0) {
                             next[i] = (byte) (cover[i] | gained);
                             changed = true;
