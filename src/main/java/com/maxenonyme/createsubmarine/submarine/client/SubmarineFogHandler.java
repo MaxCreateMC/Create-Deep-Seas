@@ -4,7 +4,6 @@ import com.maxenonyme.createsubmarine.CreateSubmarine;
 import com.maxenonyme.createsubmarine.submarine.client.renderer.SubmarineWaterCullBuffer;
 import com.maxenonyme.createsubmarine.submarine.compartment.CompartmentTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
@@ -26,14 +25,13 @@ public class SubmarineFogHandler {
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        LocalPlayer player = mc.player;
-        if (mc.level == null || player == null) {
+        if (mc.level == null || mc.player == null) {
             cachedShouldFog = false;
             return;
         }
 
         SubmarineWaterCullBuffer.syncSubmarinePoses();
-        cachedShouldFog = computeShouldFog(mc.level, player.getEyePosition());
+        cachedShouldFog = computeShouldFog(mc.level, mc.gameRenderer.getMainCamera().getPosition());
     }
 
     public static boolean shouldFog() {

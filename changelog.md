@@ -33,6 +33,14 @@
 - Fixed a door closing a hole in the hull still letting the sea in with progressive flooding
 - Fixed ships rolling over after coming back into render distance with ropes tied to their sails
 - Fixed boat holds flooding and drowning players and animals on an Open to LAN world when the host is far from the ship (#161)
+- Fixed the name given to a Pressure Barometer's pufferfish only showing near the world origin (#165)
+- Fixed distant blocks shimmering across the whole world because some textures turned mipmaps off (#166)
+- Fixed the hull strength config screen breaking when scrolling to a block whose icon fails to render (#168)
+- Fixed beds and double chests glowing with daylight inside submarines (#163)
+- Fixed Encased Fans washing items instead of blasting or smoking them inside a submerged ship
+- Fixed rain splashing on hidden water inside a boat's hold
+- Fixed underwater fog showing above the surface in third person from inside a submerged submarine
+- Fixed the Diving Chestplate and Diving Leggings not being enchantable
 
 ## [3.4.8]
 

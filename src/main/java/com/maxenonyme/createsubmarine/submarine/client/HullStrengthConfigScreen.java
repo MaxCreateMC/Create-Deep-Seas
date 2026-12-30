@@ -2,6 +2,7 @@ package com.maxenonyme.createsubmarine.submarine.client;
 
 import com.maxenonyme.createsubmarine.submarine.config.HullStrengthConfig;
 import com.maxenonyme.createsubmarine.submarine.network.HullConfigEditPayload;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.foundation.gui.AllIcons;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -204,9 +205,13 @@ public class HullStrengthConfigScreen extends Screen {
     }
 
     private void renderBlockIcon(GuiGraphics g, Block block, int x, int y) {
+        PoseStack.Pose pose = g.pose().last();
+
         try {
             g.renderFakeItem(new ItemStack(block), x, y);
         } catch (RuntimeException e) {
+            while (g.pose().last() != pose)
+                g.pose().popPose();
         }
     }
 

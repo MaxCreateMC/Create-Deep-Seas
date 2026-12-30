@@ -20,7 +20,8 @@
     "FlowingFluidMixin",
     "compat.sable.SablePhysicsCrashFixMixin",
     "compat.sable.ServerSubLevelMixin",
-    "compat.copycat.CopycatWrenchMixin"
+    "compat.copycat.CopycatWrenchMixin",
+    "compat.create.SplashingTypeMixin"
   ],
   "client": [
     "vanilla.BlockRenderDispatcherFluidMixin",
@@ -65,6 +66,7 @@
     "compat.simulated.AltitudeSensorGlitchMixin",
     "compat.simulated.VelocitySensorGlitchMixin",
     "compat.sable.SingleBlockSubLevelLightMixin",
+    "compat.sable.BrightnessCombinerMixin",
     "compat.sable.VanillaSubLevelRenderDispatcherMixin",
     "compat.sable.SableWaterOcclusionPreProcessorMixin",
     "compat.sable.SableSnapshotPacketMixin",

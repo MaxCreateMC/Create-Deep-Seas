@@ -7,17 +7,20 @@ import net.minecraft.core.Direction;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import dev.ryanhcode.sable.Sable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.entity.animal.Pufferfish;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Matrix4f;
@@ -106,10 +109,16 @@ public class BarometerBlockEntityRenderer implements BlockEntityRenderer<Baromet
             ms.mulPose(Axis.YP.rotationDegrees(Mth.cos(time * 0.11f) * 25f));
             ms.mulPose(Axis.ZP.rotationDegrees(Mth.sin(time * 0.17f) * 25f));
 
+            pufferfish.setPos(Sable.HELPER.projectOutOfSubLevel(be.getLevel(), Vec3.atCenterOf(be.getBlockPos())));
+            EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
+            dispatcher.setRenderShadow(false);
+
             try {
-                Minecraft.getInstance().getEntityRenderDispatcher().render(pufferfish, 0, 0, 0, 0, partialTicks, ms, buffer, light);
+                dispatcher.render(pufferfish, 0, 0, 0, 0, partialTicks, ms, buffer, light);
             } catch (RuntimeException e) {
             }
+
+            dispatcher.setRenderShadow(true);
             ms.popPose();
         }
         
