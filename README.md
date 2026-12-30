@@ -32,7 +32,9 @@ Known issues:
 
 ## Contributing
 
-**You can propose anything you want**, as long as it fits the mod and I approve it. I really encourage you to add content; the ARR license doesn't stop you from doing so.
+**You can propose anything you want**, as long as it fits the mod and I approve it. I really encourage you to add content; the [license](LICENSE) doesn't stop you from doing so.
+
+**You are responsible for what you submit**, whether you wrote it by hand or with an AI. Understand it, test it and be able to explain it: slop is slop, whoever made it, and I will refuse it. Training AI models on the mod is not allowed.
 
 The code is split into three packages, one per part:
 
