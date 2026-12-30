@@ -29,7 +29,7 @@ import java.util.List;
 
 public class CannonPlungerRenderer extends EntityRenderer<CannonPlunger> {
 
-    private static final float ROPE_OFFSET = 0.6f;
+    public static final float ROPE_OFFSET = 0.6f;
 
     public CannonPlungerRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -92,6 +92,12 @@ public class CannonPlungerRenderer extends EntityRenderer<CannonPlunger> {
             stack.rotateZDegrees(90);
         }
 
+        renderModel(poseStack, buffers, light);
+        poseStack.popPose();
+    }
+
+    public static void renderModel(PoseStack poseStack, MultiBufferSource buffers, int light) {
+        PoseTransformStack stack = TransformStack.of(poseStack);
         stack.rotateXDegrees(-90);
         stack.scale(1.75f, 1.75f, 1.75f);
         stack.translate(0, 0, 2.5f / 16);
@@ -103,8 +109,6 @@ public class CannonPlungerRenderer extends EntityRenderer<CannonPlunger> {
         CachedBuffers.partial(SimPartialModels.LAUNCHED_PLUNGER_JOINT, air).light(light).renderInto(poseStack, buffer);
         stack.translate(0, 0, 3f / 16);
         CachedBuffers.partial(SimPartialModels.LAUNCHED_PLUNGER_SPOOL, air).light(light).renderInto(poseStack, buffer);
-
-        poseStack.popPose();
     }
 
     @Override

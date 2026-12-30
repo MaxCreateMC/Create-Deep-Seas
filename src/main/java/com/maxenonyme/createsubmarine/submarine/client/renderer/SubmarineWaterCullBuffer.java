@@ -400,7 +400,7 @@ public class SubmarineWaterCullBuffer {
                 continue;
             }
 
-            if (!full && !dry(level, pose, pos) && sealedByHull(state, pos, union))
+            if (!full && !dry(level, pose, pos) && sealedByHull(state, pos, solid, union))
                 out.add(pos);
         }
 
@@ -444,8 +444,10 @@ public class SubmarineWaterCullBuffer {
         return true;
     }
 
-    private static boolean sealedByHull(BlockState state, BlockPos pos, Set<BlockPos> union) {
+    private static boolean sealedByHull(BlockState state, BlockPos pos, Set<BlockPos> solid, Set<BlockPos> union) {
         HullSeal.Shape shape = HullSeal.of(state);
+        if (!shape.passable())
+            return facesInside(pos, solid, union);
 
         for (Direction dir : Direction.values()) {
             if (shape.opens(dir) && !union.contains(pos.relative(dir)))
@@ -453,5 +455,15 @@ public class SubmarineWaterCullBuffer {
         }
 
         return true;
+    }
+
+    private static boolean facesInside(BlockPos pos, Set<BlockPos> solid, Set<BlockPos> union) {
+        for (Direction dir : Direction.values()) {
+            BlockPos next = pos.relative(dir);
+            if (union.contains(next) && !solid.contains(next))
+                return true;
+        }
+
+        return false;
     }
 }

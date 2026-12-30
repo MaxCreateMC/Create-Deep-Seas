@@ -4,6 +4,7 @@ import com.maxenonyme.createsubmarine.CreateSubmarine;
 import com.maxenonyme.createsubmarine.submarine.compat.iris.ShaderpackSupport;
 import com.maxenonyme.createsubmarine.submarine.mixin.compat.sable.WaterOcclusionRendererAccessor;
 import com.maxenonyme.createsubmarine.submarine.client.renderer.SubmarineWaterCullBuffer;
+import com.maxenonyme.createsubmarine.submarine.client.renderer.WaterOcclusionLayers;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.ryanhcode.sable.SableClient;
 import dev.ryanhcode.sable.render.water_occlusion.WaterOcclusionRenderer;
@@ -191,9 +192,9 @@ public class SodiumWaterOcclusionBridge {
                 return false;
 
             RenderSystem.activeTexture(GL13.GL_TEXTURE0 + CLOSE_TEXTURE_UNIT);
-            RenderSystem.bindTexture(closeDepth.getId());
+            RenderSystem.bindTexture(WaterOcclusionLayers.ready() ? WaterOcclusionLayers.close() : closeDepth.getId());
             RenderSystem.activeTexture(GL13.GL_TEXTURE0 + FAR_TEXTURE_UNIT);
-            RenderSystem.bindTexture(farDepth.getId());
+            RenderSystem.bindTexture(WaterOcclusionLayers.ready() ? WaterOcclusionLayers.far() : farDepth.getId());
             RenderSystem.activeTexture(GL13.GL_TEXTURE0);
 
             if (u.closeSampler >= 0)

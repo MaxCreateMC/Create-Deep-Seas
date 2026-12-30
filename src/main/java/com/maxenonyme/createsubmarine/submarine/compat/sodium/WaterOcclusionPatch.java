@@ -12,10 +12,12 @@ public class WaterOcclusionPatch {
             "uniform float SableWaterOcclusionEnabled;\n";
 
     private static final String DISCARD_BLOCK = "    if (SableWaterOcclusionEnabled > 0.0) {\n" +
-            "        float _csubCloseDepth = texelFetch(SableCloseSampler, %1$s, 0).r;\n" +
-            "        float _csubFarDepth = texelFetch(SableFarSampler, %1$s, 0).r;\n" +
-            "        float _csubFragDepth = gl_FragCoord.z;\n" +
-            "        if (_csubCloseDepth < 1.0 && _csubFragDepth > _csubCloseDepth && _csubFragDepth < _csubFarDepth) {\n" +
+            "        vec4 _csubClose = texelFetch(SableCloseSampler, %1$s, 0);\n" +
+            "        vec4 _csubFar = texelFetch(SableFarSampler, %1$s, 0);\n" +
+            "        vec4 _csubFrag = vec4(gl_FragCoord.z);\n" +
+            "        bvec4 _csubPast = lessThan(_csubClose, min(_csubFrag, vec4(1.0)));\n" +
+            "        bvec4 _csubBefore = lessThan(_csubFrag, _csubFar);\n" +
+            "        if (any(equal(ivec4(_csubPast) + ivec4(_csubBefore), ivec4(2)))) {\n" +
             "            discard;\n" +
             "        }\n" +
             "    }\n";

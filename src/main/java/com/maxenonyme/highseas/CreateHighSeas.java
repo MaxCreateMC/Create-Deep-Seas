@@ -66,7 +66,6 @@ import com.maxenonyme.highseas.plunger.CannonPlunger;
 import com.maxenonyme.highseas.plunger.PlungerCannonBlock;
 import com.maxenonyme.highseas.plunger.PlungerCannonBlockEntity;
 import com.maxenonyme.highseas.plunger.PlungerCannonClient;
-import com.maxenonyme.highseas.plunger.PlungerCannonItem;
 import com.maxenonyme.highseas.plunger.PlungerRope;
 import com.maxenonyme.highseas.gui.BoatEngineMenu;
 import com.maxenonyme.highseas.gui.EngineTogglePayload;
@@ -262,7 +261,7 @@ public class CreateHighSeas {
                     .requiresCorrectToolForDrops()
                     .noOcclusion()));
     public static final Supplier<Item> PLUNGER_CANNON_ITEM = ITEMS.register("plunger_cannon",
-            () -> new PlungerCannonItem(PLUNGER_CANNON.get(), new Item.Properties()));
+            () -> new BlockItem(PLUNGER_CANNON.get(), new Item.Properties()));
     public static final Supplier<BlockEntityType<PlungerCannonBlockEntity>> PLUNGER_CANNON_BE = BLOCK_ENTITIES
             .register("plunger_cannon",
                     () -> BlockEntityType.Builder

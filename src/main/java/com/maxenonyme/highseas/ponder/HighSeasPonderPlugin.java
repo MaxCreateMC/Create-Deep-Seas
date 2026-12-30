@@ -29,6 +29,7 @@ public class HighSeasPonderPlugin implements PonderPlugin {
                 .register();
         helper.addToTag(tag)
                 .add(HighSeasPonderScenes.SAIL)
-                .add(HighSeasPonderScenes.RUDDER);
+                .add(HighSeasPonderScenes.RUDDER)
+                .add(HighSeasPonderScenes.PLUNGER_CANNON);
     }
 }

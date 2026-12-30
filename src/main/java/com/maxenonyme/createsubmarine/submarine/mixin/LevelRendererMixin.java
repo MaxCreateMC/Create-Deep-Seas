@@ -2,6 +2,7 @@ package com.maxenonyme.createsubmarine.submarine.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.maxenonyme.createsubmarine.submarine.client.renderer.WaterOcclusionLayers;
 import com.maxenonyme.createsubmarine.submarine.compartment.CompartmentTracker;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import dev.ryanhcode.sable.render.water_occlusion.WaterOcclusionRenderer;
@@ -28,6 +29,7 @@ public class LevelRendererMixin {
             GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f modelView, Matrix4f projection,
             CallbackInfo ci) {
 
+        WaterOcclusionLayers.reset();
         if (!WaterOcclusionRenderer.isEnabled())
             return;
 
@@ -39,6 +41,7 @@ public class LevelRendererMixin {
         WaterOcclusionRenderer renderer = SableClient.WATER_OCCLUSION_RENDERER;
 
         renderer.preRenderTranslucent(new Matrix4f(modelView), new Matrix4f(projection));
+        WaterOcclusionLayers.render(modelView, projection);
     }
 
     @WrapOperation(method = "tickRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
