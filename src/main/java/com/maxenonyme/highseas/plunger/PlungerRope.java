@@ -20,15 +20,13 @@ import org.joml.Vector3d;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class PlungerRope {
 
     private static final Set<CannonPlunger> PLUNGERS = ConcurrentHashMap.newKeySet();
-    private static final Map<CannonPlunger, List<Vec3>> LAST_PATHS = new ConcurrentHashMap<>();
-    private static final Map<CannonPlunger, AABB> ROPE_BOUNDS = new ConcurrentHashMap<>();
+    private static final Set<CannonPlunger> CLIENT_PLUNGERS = ConcurrentHashMap.newKeySet();
 
     private static final double CORRECTION_RATE = 4.0;
     private static final double MAX_CORRECTION = 8.0;
@@ -39,11 +37,15 @@ public class PlungerRope {
     private static final double KNOT_SPACING = 0.2;
 
     public static void track(CannonPlunger plunger) {
-        PLUNGERS.add(plunger);
+        plungers(plunger.level()).add(plunger);
     }
 
     public static void untrack(CannonPlunger plunger) {
-        PLUNGERS.remove(plunger);
+        plungers(plunger.level()).remove(plunger);
+    }
+
+    private static Set<CannonPlunger> plungers(Level level) {
+        return level.isClientSide ? CLIENT_PLUNGERS : PLUNGERS;
     }
 
     public static List<Vec3> path(Vec3 start, Vec3 end, double sag) {
@@ -70,29 +72,28 @@ public class PlungerRope {
 
     public static void onLevelTick(LevelTickEvent.Post event) {
         Level level = event.getLevel();
-        PLUNGERS.removeIf(plunger -> plunger.isRemoved()
-                || level.isClientSide && plunger.level().isClientSide && plunger.level() != level);
-        LAST_PATHS.keySet().retainAll(PLUNGERS);
-        ROPE_BOUNDS.keySet().retainAll(PLUNGERS);
+        Set<CannonPlunger> plungers = plungers(level);
+        plungers.removeIf(plunger -> plunger.isRemoved() || level.isClientSide && plunger.level() != level);
 
-        for (CannonPlunger plunger : PLUNGERS) {
+        for (CannonPlunger plunger : plungers) {
             if (plunger.level() != level)
                 continue;
 
             List<Vec3> path = plunger.isPlunged() ? plunger.ropePath() : List.of();
             if (path.size() < 2) {
-                LAST_PATHS.remove(plunger);
-                ROPE_BOUNDS.remove(plunger);
+                plunger.lastPath = null;
+                plunger.ropeBounds = null;
                 continue;
             }
 
             AABB bounds = new AABB(path.getFirst(), path.getLast());
             for (Vec3 point : path)
                 bounds = bounds.minmax(new AABB(point, point));
-            ROPE_BOUNDS.put(plunger, bounds.inflate(ROPE_RADIUS));
+            plunger.ropeBounds = bounds.inflate(ROPE_RADIUS);
 
-            List<Vec3> last = LAST_PATHS.put(plunger, path);
-            if (last == null || last.size() < 2)
+            List<Vec3> last = plunger.lastPath;
+            plunger.lastPath = path;
+            if (last == null)
                 continue;
 
             for (Vec3 point : last)
@@ -156,13 +157,14 @@ public class PlungerRope {
     }
 
     public static List<VoxelShape> withRope(Entity entity, AABB area, List<VoxelShape> shapes) {
-        if (PLUNGERS.isEmpty() || entity instanceof CannonPlunger)
+        Set<CannonPlunger> plungers = plungers(entity.level());
+        if (plungers.isEmpty() || entity instanceof CannonPlunger)
             return shapes;
 
         List<VoxelShape> collisions = shapes;
-        for (CannonPlunger plunger : PLUNGERS) {
-            AABB bounds = ROPE_BOUNDS.get(plunger);
-            List<Vec3> points = LAST_PATHS.get(plunger);
+        for (CannonPlunger plunger : plungers) {
+            AABB bounds = plunger.ropeBounds;
+            List<Vec3> points = plunger.lastPath;
             if (plunger.level() != entity.level() || bounds == null || points == null || !bounds.intersects(area))
                 continue;
 

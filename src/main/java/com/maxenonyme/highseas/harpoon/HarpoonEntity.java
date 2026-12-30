@@ -1,6 +1,7 @@
 package com.maxenonyme.highseas.harpoon;
 
 import com.maxenonyme.highseas.CreateHighSeas;
+import com.maxenonyme.highseas.mixin.FlyingTicksAccessor;
 import dev.ryanhcode.sable.Sable;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -30,6 +31,8 @@ public class HarpoonEntity extends ThrowableProjectile {
             EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> STUCK = SynchedEntityData.defineId(HarpoonEntity.class,
             EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> GRAPPLING = SynchedEntityData.defineId(HarpoonEntity.class,
+            EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> TWIST = SynchedEntityData.defineId(HarpoonEntity.class,
             EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> TILT = SynchedEntityData.defineId(HarpoonEntity.class,
@@ -41,11 +44,17 @@ public class HarpoonEntity extends ThrowableProjectile {
     public static final float SPEED = 2.5f;
 
     private static final Set<HarpoonEntity> ACTIVE = ConcurrentHashMap.newKeySet();
+    private static final Set<HarpoonEntity> CLIENT_ACTIVE = ConcurrentHashMap.newKeySet();
 
     private static final float DAMAGE = 8;
     private static final double MAX_RANGE = 48;
     private static final double PULL = 0.4;
     private static final double RETRACT = 1.5;
+    private static final double WINCH_SPEED = 0.4;
+    private static final double WINCH_ACCELERATION = 0.03;
+    private static final double SHORTEST_ROPE = 1.2;
+    private static final double ROPE_STRETCH = 0.8;
+    private static final double SWING = 0.985 / 0.91;
     private static final double CLOSE_ENOUGH = 2;
     private static final float ESCAPE_PRESSES = 15;
     private static final float ESCAPE_DECAY = 0.008f;
@@ -53,6 +62,8 @@ public class HarpoonEntity extends ThrowableProjectile {
     private static final double CHEST = 0.62;
 
     private boolean retracting;
+    private double ropeLength;
+    private double winch;
     private int reelTicks;
 
     public HarpoonEntity(EntityType<? extends HarpoonEntity> type, Level level) {
@@ -65,7 +76,7 @@ public class HarpoonEntity extends ThrowableProjectile {
 
     @Nullable
     public static HarpoonEntity of(Entity owner) {
-        for (HarpoonEntity harpoon : ACTIVE)
+        for (HarpoonEntity harpoon : active(owner.level()))
             if (harpoon.level() == owner.level() && !harpoon.isRemoved() && harpoon.getOwner() == owner)
                 return harpoon;
         return null;
@@ -73,14 +84,18 @@ public class HarpoonEntity extends ThrowableProjectile {
 
     @Nullable
     public static HarpoonEntity impaling(Entity target) {
-        for (HarpoonEntity harpoon : ACTIVE)
+        for (HarpoonEntity harpoon : active(target.level()))
             if (harpoon.level() == target.level() && !harpoon.isRemoved() && harpoon.impaledId() == target.getId())
                 return harpoon;
         return null;
     }
 
     public static void forgetOthers(Level level) {
-        ACTIVE.removeIf(harpoon -> harpoon.level().isClientSide && harpoon.level() != level);
+        CLIENT_ACTIVE.removeIf(harpoon -> harpoon.level() != level);
+    }
+
+    private static Set<HarpoonEntity> active(Level level) {
+        return level.isClientSide ? CLIENT_ACTIVE : ACTIVE;
     }
 
     public static void struggle(ServerPlayer player) {
@@ -104,6 +119,7 @@ public class HarpoonEntity extends ThrowableProjectile {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(IMPALED, -1);
         builder.define(STUCK, false);
+        builder.define(GRAPPLING, false);
         builder.define(TWIST, 0f);
         builder.define(TILT, 0f);
         builder.define(STRUGGLE, 0f);
@@ -112,7 +128,7 @@ public class HarpoonEntity extends ThrowableProjectile {
     @Override
     public void onAddedToLevel() {
         super.onAddedToLevel();
-        ACTIVE.add(this);
+        active(level()).add(this);
     }
 
     @Override
@@ -153,6 +169,9 @@ public class HarpoonEntity extends ThrowableProjectile {
                 setPos(Sable.HELPER.projectOutOfSubLevel(level(), position()));
                 entityData.set(STUCK, false);
                 retracting = true;
+            } else if (isGrappling() && getOwner() instanceof ServerPlayer owner) {
+                owner.resetFallDistance();
+                ((FlyingTicksAccessor) owner.connection).createhighseas$setAboveGroundTickCount(0);
             }
             return;
         }
@@ -212,6 +231,33 @@ public class HarpoonEntity extends ThrowableProjectile {
         reelTicks = 2;
     }
 
+    public void grapple(boolean pulling) {
+        entityData.set(GRAPPLING, pulling);
+    }
+
+    public void pullOwner(Player owner) {
+        Vec3 way = worldPosition().subtract(chest(owner));
+        double distance = way.length();
+        winch = Math.min(WINCH_SPEED, winch + WINCH_ACCELERATION);
+        ropeLength = Math.max(SHORTEST_ROPE, Math.max(ropeLength - winch, distance - ROPE_STRETCH));
+
+        Vec3 motion = owner.getDeltaMovement();
+        if (!owner.onGround() && !owner.isInWater() && !owner.getAbilities().flying && !owner.isFallFlying())
+            motion = motion.multiply(SWING, 1, SWING);
+
+        double stretch = distance - ropeLength;
+        if (stretch > 0) {
+            Vec3 rope = way.scale(1 / distance);
+            motion = motion.add(rope.scale(Math.max(0, stretch - motion.dot(rope))));
+        }
+        owner.setDeltaMovement(motion);
+    }
+
+    public void tighten(Player owner) {
+        ropeLength = worldPosition().distanceTo(chest(owner));
+        winch = 0;
+    }
+
     @Override
     protected void onHitEntity(EntityHitResult hit) {
         if (level().isClientSide)
@@ -269,6 +315,10 @@ public class HarpoonEntity extends ThrowableProjectile {
         return entityData.get(STUCK);
     }
 
+    public boolean isGrappling() {
+        return entityData.get(GRAPPLING);
+    }
+
     public float twist() {
         return entityData.get(TWIST);
     }
@@ -311,7 +361,7 @@ public class HarpoonEntity extends ThrowableProjectile {
 
     @Override
     public void onClientRemoval() {
-        ACTIVE.remove(this);
+        CLIENT_ACTIVE.remove(this);
         super.onClientRemoval();
     }
 

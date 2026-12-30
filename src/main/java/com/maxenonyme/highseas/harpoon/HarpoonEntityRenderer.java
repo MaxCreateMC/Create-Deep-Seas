@@ -87,7 +87,8 @@ public class HarpoonEntityRenderer extends EntityRenderer<HarpoonEntity> {
         if (length < 1.0e-3 || length > LONGEST_ROPE)
             return;
 
-        double sag = harpoon.isStuck() || harpoon.impaledId() >= 0 ? SAG : 0;
+        boolean slack = harpoon.isStuck() && !harpoon.isGrappling() || harpoon.impaledId() >= 0;
+        double sag = slack ? SAG : 0;
         List<Vec3> points = new ArrayList<>();
         points.add(hand);
         points.add(hand);

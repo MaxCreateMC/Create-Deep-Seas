@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.maxenonyme.createsubmarine.submarine.CompatMixinPlugin",
   "mixins": [
+    "FlyingTicksAccessor",
     "RopeTrackingSubLevelMixin",
     "RopeReloadMixin",
     "PlungerRopeCollisionMixin"

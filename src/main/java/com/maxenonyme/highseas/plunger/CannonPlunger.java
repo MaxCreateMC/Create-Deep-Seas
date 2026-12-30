@@ -44,6 +44,9 @@ public class CannonPlunger extends ThrowableProjectile {
     private static final double ATTACHMENT_OFFSET = 0.6;
     private static final int LOST_TICKS = 40;
 
+    List<Vec3> lastPath;
+    AABB ropeBounds;
+
     private boolean tracked;
     private int orphanTicks;
 

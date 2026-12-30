@@ -96,7 +96,7 @@ public class HarpoonItem extends Item {
         if (Screen.hasShiftDown()) {
             tooltip.add(Component.empty());
             addLines(tooltip, KEY + "summary", CREATE_YELLOW);
-            for (int i = 1; i <= 3; i++) {
+            for (int i = 1; i <= 4; i++) {
                 tooltip.add(Component.empty());
                 addLines(tooltip, KEY + "condition" + i, ChatFormatting.GRAY.getColor());
                 addLines(tooltip, KEY + "behaviour" + i, CREATE_YELLOW);

@@ -65,6 +65,8 @@ public class HarpoonClient {
 
     private static float tug;
     private static float tugO;
+    private static boolean canGrapple;
+    private static boolean grappling;
 
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(HarpoonClient::onClientSetup);
@@ -111,6 +113,7 @@ public class HarpoonClient {
     private static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         FIRED.clear();
         RELOADS.clear();
+        grappling = false;
     }
 
     public static void reloaded(int playerId, boolean fired) {
@@ -174,6 +177,28 @@ public class HarpoonClient {
             PacketDistributor.sendToServer(HarpoonStrugglePayload.INSTANCE);
             tug = 1;
         }
+
+        grapple(player);
+    }
+
+    private static void grapple(Player player) {
+        HarpoonEntity harpoon = HarpoonEntity.of(player);
+        boolean attacking = Minecraft.getInstance().options.keyAttack.isDown();
+        if (harpoon == null)
+            canGrapple = false;
+        else if (!attacking)
+            canGrapple = true;
+
+        boolean pulling = canGrapple && attacking && harpoon.isStuck() && holding(player) && !player.isPassenger();
+        if (pulling && !grappling)
+            harpoon.tighten(player);
+        if (pulling)
+            harpoon.pullOwner(player);
+        if (pulling == grappling)
+            return;
+
+        grappling = pulling;
+        PacketDistributor.sendToServer(new HarpoonGrapplePayload(pulling));
     }
 
     private static void renderPrompt(GuiGraphics graphics, DeltaTracker delta) {

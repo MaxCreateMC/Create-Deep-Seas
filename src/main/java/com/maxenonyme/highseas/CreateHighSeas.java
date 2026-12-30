@@ -73,6 +73,7 @@ import com.maxenonyme.highseas.gui.EngineTogglePayload;
 import com.maxenonyme.highseas.harpoon.HarpoonClient;
 import com.maxenonyme.highseas.harpoon.HarpoonEntity;
 import com.maxenonyme.highseas.harpoon.HarpoonFirePayload;
+import com.maxenonyme.highseas.harpoon.HarpoonGrapplePayload;
 import com.maxenonyme.highseas.harpoon.HarpoonItem;
 import com.maxenonyme.highseas.harpoon.HarpoonReloadPayload;
 import com.maxenonyme.highseas.harpoon.HarpoonStrugglePayload;
@@ -406,6 +407,10 @@ public class CreateHighSeas {
                 HarpoonStrugglePayload.TYPE,
                 HarpoonStrugglePayload.CODEC,
                 HarpoonStrugglePayload::handle);
+        registrar.playToServer(
+                HarpoonGrapplePayload.TYPE,
+                HarpoonGrapplePayload.CODEC,
+                HarpoonGrapplePayload::handle);
         registrar.playToClient(
                 HarpoonReloadPayload.TYPE,
                 HarpoonReloadPayload.CODEC,
