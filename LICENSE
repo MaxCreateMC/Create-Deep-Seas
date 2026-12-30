@@ -1,25 +1,163 @@
-Copyright (c) 2026 Maxenonyme
+CREATE DEEP SEAS LICENSE
+Version 1.0
 
-All Rights Reserved.
+Copyright (c) 2026 Maxenonyme. All Rights Reserved.
 
-This software and its source code, including all associated assets, textures,
-models, sounds, configuration files, and documentation (collectively, "the
-Software"), are the exclusive property of the copyright holder.
 
-No part of the Software may be reproduced, distributed, modified, redistributed,
-sublicensed, sold, rented, leased, decompiled, reverse-engineered, or used to
-create derivative works, in whole or in part, in any form or by any means,
-without the prior express written permission of the copyright holder.
+SUMMARY (for convenience only, the numbered sections below prevail)
 
-Personal, non-commercial use of compiled, unmodified releases of the Software
-within Minecraft is permitted, provided the Software is obtained from an
-official distribution channel approved by the copyright holder.
+  You may:      play the mod, put it in modpacks, modify it for yourself, share
+                your modified version with your friends, publish separate mods
+                that fix or extend it, send contributions.
+  You may not:  publish the mod or a modified version of it (CurseForge,
+                Modrinth or anywhere else), make money from it, or train AI
+                on it.
+
+
+1. DEFINITIONS
+
+"Software" means Create Deep Seas and the other mods and modules contained in
+its repository, in source or compiled form, including their code, textures,
+models, sounds, configuration files and documentation.
+
+"Copyright Holder" means Maxenonyme.
+
+"Official Release" means a compiled version of the Software published by the
+Copyright Holder, or with the Copyright Holder's permission.
+
+"Modified Version" means any work that contains all or part of the Software and
+changes it, adds to it, ports it or translates it.
+
+"AI Tool" means any large language model, AI coding assistant, AI agent or
+generative AI system, including but not limited to Claude, ChatGPT, GitHub
+Copilot, Gemini and Cursor.
+
+
+2. OWNERSHIP
+
+The Software is protected by copyright. It is not open source, even though its
+source code can be read publicly. Every right not expressly granted by this
+license is reserved by the Copyright Holder.
+
+
+3. PLAYING
+
+Permission is granted, free of charge, to any person who obtains an Official
+Release to install it, run it and play with it, alone or on a server, and to
+show it in videos, streams and screenshots, including monetized ones.
+
+
+4. MODPACKS
+
+Permission is granted to include Official Releases in modpacks, public or
+private, on any platform, under these conditions:
+
+  a. the Software is included unmodified;
+  b. the modpack can be downloaded free of charge.
+
+Rewards paid by the hosting platform to the modpack author are allowed.
+
+
+5. PERSONAL MODIFICATIONS
+
+As an exception to the reservation of rights, permission is granted to read and
+modify the Software for personal use, and to share the resulting Modified
+Version privately with friends, under these conditions:
+
+  a. it is shared directly with people you personally know, and not through a
+     public link, a public server or community, or any other public channel;
+  b. it is not used to earn money in any way;
+  c. this license and the copyright notice above are kept with every copy;
+  d. it is not presented as an Official Release.
+
+The people who receive a Modified Version are bound by this same license.
+
+
+6. FIXES, COMPATIBILITY MODS AND ADDONS
+
+Permission is granted to create and publish, on any platform, separate mods that
+fix, extend or add compatibility to the Software, under these conditions:
+
+  a. the separate mod requires the Software to be installed and does not replace
+     it;
+  b. it does not contain the Software, nor its assets, nor any part of its code
+     beyond the small excerpts strictly needed to apply the fix;
+  c. it can be downloaded free of charge;
+  d. it clearly states that it is not made or endorsed by the Copyright Holder.
+
+Such a mod may alter the behavior of the Software while the game is running, for
+example with mixins. Its own original code belongs to its author.
+
+
+7. CONTRIBUTIONS
+
+Permission is granted to fork the repository on its hosting platform and to
+modify the Software for the sole purpose of proposing changes to the Copyright
+Holder. Publishing builds of such a fork is not permitted.
+
+By submitting a contribution, you confirm that you have the right to do so. You
+keep the copyright on your contribution, and you grant the Copyright Holder a
+perpetual, worldwide, irrevocable, royalty-free right to use, modify, distribute
+and relicense it as part of the Software.
+
+
+8. AI
+
+Without the prior written permission of the Copyright Holder, it is prohibited to
+use the Software to train, fine-tune or evaluate any AI Tool, or to include it in
+a dataset intended for that purpose.
+
+Using an AI Tool as an assistant, to read or modify the Software within the
+limits of this license or to prepare a contribution, is not prohibited. The
+person who submits a contribution is fully responsible for it, whether it was
+written by hand or with an AI Tool: they must understand it, have tested it and
+be able to explain it. The Copyright Holder may refuse any contribution, in
+particular for its poor quality, however it was made.
+
+
+9. PROHIBITED USES
+
+Except as expressly permitted above, and without the prior written permission of
+the Copyright Holder, it is prohibited:
+
+  a. to publish, upload again or distribute at large the Software or a Modified
+     Version, on CurseForge, Modrinth or any other platform, website, launcher or
+     community;
+  b. to sell, rent or sublicense the Software or a Modified Version, to place it
+     behind a payment, a subscription or a donation, or to earn money from its
+     distribution;
+  c. to reuse the code, textures, models, sounds or other assets of the Software
+     in another project;
+  d. to remove or alter this license or the copyright notice, or to claim
+     authorship of the Software.
+
+
+10. THIRD-PARTY MATERIAL
+
+Libraries, code and assets belonging to other authors remain under their own
+licenses. Nothing in this license restricts the rights those licenses grant, nor
+any right that applicable law does not allow to be waived.
+
+
+11. TERMINATION
+
+The permissions granted by this license end automatically if you breach it. They
+are restored if you correct the breach within 14 days of becoming aware of it.
+After termination, you must stop distributing the Software and any Modified
+Version, and remove the copies you have made available.
+
+
+12. ADDITIONAL PERMISSION
+
+For any use not covered here, ask the Copyright Holder through the official
+repository or Discord server. Permission is valid only if given in writing.
+
+
+13. NO WARRANTY
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-All rights not expressly granted herein are reserved by the copyright holder.
