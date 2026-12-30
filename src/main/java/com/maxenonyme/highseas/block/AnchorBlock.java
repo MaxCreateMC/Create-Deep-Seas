@@ -57,22 +57,15 @@ public class AnchorBlock extends HorizontalDirectionalBlock implements EntityBlo
     public static final BooleanProperty GROUNDED = BooleanProperty.create("grounded");
 
     public static final VoxelShaper SHAPE = VoxelShaper.forHorizontal(Shapes.or(
-        Block.box(8.650, 22.334,  13.560,  9.150, 23.584,  16.010),
-        Block.box(6.900, 23.334,  13.560,  9.150, 23.834,  16.010),
-        Block.box(6.900, 21.834,  13.560,  9.150, 22.334,  16.010),
-        Block.box(6.900, 22.334,  13.560,  7.400, 23.584,  16.010),
-        Block.box(-0.927, 0.000,  13.762,  8.891, 5.997,  15.762),
-        Block.box(7.200, 0.000,  13.761,  17.018, 5.997,  15.763),
-        Block.box(-2.323, 7.832,  14.012,  -0.013, 9.694,  15.514),
-        Block.box(-3.224, 4.121,  14.011,  0.646, 9.692,  15.513),
-        Block.box(15.354, 4.121,  14.011,  19.224, 9.692,  15.513),
-        Block.box(16.013, 7.832,  14.012,  18.323, 9.694,  15.514),
-        Block.box(5.000, 18.834,  14.260,  7.450, 19.834,  15.210),
-        Block.box(11.000, 18.584,  14.010,  12.500, 20.084,  15.510),
-        Block.box(3.500, 18.584,  14.010,  5.000, 20.084,  15.510),
-        Block.box(8.650, 18.834,  14.260,  11.250, 19.834,  15.210),
-        Block.box(7.050, 1.834,  13.510,  9.050, 10.834,  16.010),
-        Block.box(7.450, 10.834,  13.760,  8.650, 21.834,  15.760)
+        Block.box(0, 0, 4, 16, 8, 12),
+        Block.box(16, 0, 4, 20, 16, 12),
+        Block.box(-4, 0, 4, 0, 16, 12),
+        Block.box(6, 8, 6, 10, 24, 10),
+        Block.box(0, 21, 7, 16, 23, 9),
+        Block.box(5, 24, 5, 11, 26, 11),
+        Block.box(9, 26, 6, 11, 29, 10),
+        Block.box(5, 26, 6, 7, 29, 10),
+        Block.box(6, 28, 7, 10, 30, 9)
     ), Direction.NORTH);
 
     public AnchorBlock(Properties properties) {

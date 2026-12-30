@@ -24,5 +24,14 @@
         "stream": true
       }
     ]
+  },
+  "plunger_cannon_wind": {
+    "category": "block",
+    "subtitle": "subtitles.create_high_seas.plunger_cannon_wind",
+    "sounds": [
+      {
+        "name": "minecraft:item/crossbow/loading_middle1"
+      }
+    ]
   }
 }

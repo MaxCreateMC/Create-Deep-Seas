@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "simulated:block/rope_winch/winch_coil",
+    "particle": "simulated:block/rope_winch/winch_coil"
+  },
+  "elements": [
+    {
+      "from": [
+        4.01,
+        1,
+        0
+      ],
+      "to": [
+        11.99,
+        8,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            2,
+            12,
+            9
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            12,
+            6
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            12,
+            6
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "from": [
+        4.01,
+        1,
+        10
+      ],
+      "to": [
+        11.99,
+        8,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            4,
+            2,
+            12,
+            9
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            12,
+            6
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            12,
+            6
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

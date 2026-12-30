@@ -17,11 +17,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -44,6 +43,7 @@ public class BoatManager {
     private static final int FAST_INTERVAL = 1;
     private static final int COVER_REFRESH = 200;
     private static final long AWAY_TICKS = 60;
+    private static final long HANDOFF_TICKS = 40;
 
     private static class Boat {
         long lastScan;
@@ -58,6 +58,7 @@ public class BoatManager {
         int version = -1;
         int glued;
         long awaySince = -1;
+        long handedAt;
         Map<BlockPos, Long> under = Map.of();
         List<Probe> probes = List.of();
     }
@@ -73,6 +74,9 @@ public class BoatManager {
 
     private static final Map<UUID, SubLevel> BOATS = new ConcurrentHashMap<>();
 
+    private static final Set<UUID> CLIENT_HELD = ConcurrentHashMap.newKeySet();
+    private static final Map<UUID, Boat> HANDOFF = new ConcurrentHashMap<>();
+
     public static Map<UUID, SubLevel> boatSubs() {
         return BOATS;
     }
@@ -87,9 +91,6 @@ public class BoatManager {
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
-        if (FMLEnvironment.dist == Dist.CLIENT)
-            return;
-
         if (!isEnabled()) {
             clearSide(false);
             return;
@@ -98,13 +99,14 @@ public class BoatManager {
         Set<UUID> seen = new HashSet<>();
         for (ServerLevel level : event.getServer().getAllLevels())
             tick(level, false, seen);
-        forgetMissing(SERVER, seen);
+        forgetMissing(SERVER, seen, false);
+        dropStale(seen, event.getServer().overworld().getGameTime());
     }
 
     public static void tick(Level level, boolean client) {
         Set<UUID> seen = new HashSet<>();
         tick(level, client, seen);
-        forgetMissing(client ? CLIENT : SERVER, seen);
+        forgetMissing(client ? CLIENT : SERVER, seen, client);
     }
 
     private static void tick(Level level, boolean client, Set<UUID> seen) {
@@ -132,7 +134,12 @@ public class BoatManager {
             if (CompartmentTracker.isSubmarineManaged(id, now) || sub.getPlot() != null && GirderFailure.loose(level, sub))
                 continue;
 
+            if (!client && CLIENT_HELD.contains(id))
+                continue;
+
             seen.add(id);
+            if (client)
+                CLIENT_HELD.add(id);
 
             int interval = id.equals(nearest) ? FAST_INTERVAL : RESCAN_INTERVAL;
             Boat boat = boats.get(id);
@@ -140,7 +147,7 @@ public class BoatManager {
                 continue;
 
             if (boat == null) {
-                boat = new Boat();
+                boat = adopt(id, client);
                 boats.put(id, boat);
             }
 
@@ -222,22 +229,70 @@ public class BoatManager {
         }
     }
 
-    private static void forgetMissing(Map<ResourceKey<Level>, Map<UUID, Boat>> sides, Set<UUID> seen) {
+    private static void forgetMissing(Map<ResourceKey<Level>, Map<UUID, Boat>> sides, Set<UUID> seen,
+            boolean client) {
+        boolean shared = client && ServerLifecycleHooks.getCurrentServer() != null;
+
         for (Iterator<Map<UUID, Boat>> dims = sides.values().iterator(); dims.hasNext(); ) {
             Map<UUID, Boat> boats = dims.next();
 
             for (Iterator<Map.Entry<UUID, Boat>> it = boats.entrySet().iterator(); it.hasNext(); ) {
                 Map.Entry<UUID, Boat> e = it.next();
-                if (!seen.contains(e.getKey())) {
-                    if (e.getValue().registered)
-                        CompartmentTracker.remove(e.getKey());
-                    BOATS.remove(e.getKey());
-                    it.remove();
+                UUID id = e.getKey();
+                Boat boat = e.getValue();
+                if (seen.contains(id))
+                    continue;
+
+                it.remove();
+
+                if (shared && boat.registered) {
+                    boat.handedAt = boat.lastScan;
+                    HANDOFF.put(id, boat);
+                    CLIENT_HELD.remove(id);
+                    continue;
                 }
+
+                if (client)
+                    CLIENT_HELD.remove(id);
+
+                if (!client && CLIENT_HELD.contains(id))
+                    continue;
+
+                if (boat.registered)
+                    CompartmentTracker.remove(id);
+                BOATS.remove(id);
             }
 
             if (boats.isEmpty())
                 dims.remove();
+        }
+    }
+
+    private static Boat adopt(UUID id, boolean client) {
+        Boat boat = client ? null : HANDOFF.remove(id);
+        if (boat == null)
+            return new Boat();
+
+        boat.pushed = null;
+        return boat;
+    }
+
+    private static void dropStale(Set<UUID> seen, long now) {
+        for (Iterator<Map.Entry<UUID, Boat>> it = HANDOFF.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<UUID, Boat> e = it.next();
+            UUID id = e.getKey();
+            if (seen.contains(id) || CLIENT_HELD.contains(id)) {
+                it.remove();
+                continue;
+            }
+
+            if (now - e.getValue().handedAt < HANDOFF_TICKS)
+                continue;
+
+            it.remove();
+            if (!CompartmentTracker.isSubmarineManaged(id, now))
+                CompartmentTracker.remove(id);
+            BOATS.remove(id);
         }
     }
 
@@ -434,6 +489,10 @@ public class BoatManager {
 
     public static void clearSide(boolean client) {
         Map<ResourceKey<Level>, Map<UUID, Boat>> sides = client ? CLIENT : SERVER;
+        if (client)
+            CLIENT_HELD.clear();
+        else
+            HANDOFF.clear();
 
         for (Map<UUID, Boat> boats : sides.values())
             for (Map.Entry<UUID, Boat> e : boats.entrySet())

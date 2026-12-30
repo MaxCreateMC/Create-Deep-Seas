@@ -56,15 +56,17 @@ public class BoatCullDebugRenderer {
             SubLevelAccess ship = e.getValue();
 
             List<CompartmentDetector.Component> comps = CompartmentTracker.getCompartments(id);
-            Set<BlockPos> union = new HashSet<>();
+            Set<BlockPos> union = CompartmentTracker.occlusionBlocks(id);
             Set<BlockPos> air = new HashSet<>();
+            Set<BlockPos> sunk = new HashSet<>();
             if (comps != null) {
                 for (CompartmentDetector.Component compartment : comps) {
                     if (!compartment.sealed())
                         continue;
-                    union.addAll(compartment.internal());
-                    union.addAll(compartment.hull());
-                    air.addAll(compartment.internal());
+                    if (CompartmentTracker.isSunken(id, compartment.anchor()))
+                        sunk.addAll(compartment.internal());
+                    else
+                        air.addAll(compartment.internal());
                 }
             }
 
@@ -76,7 +78,7 @@ public class BoatCullDebugRenderer {
                 poseStack.popPose();
             }
 
-            if (union.isEmpty())
+            if (union.isEmpty() && sunk.isEmpty())
                 continue;
 
             Pose3dc pose = (ship instanceof ClientSubLevel subLevel) ? subLevel.renderPose() : ship.logicalPose();
@@ -89,6 +91,8 @@ public class BoatCullDebugRenderer {
                 faces(lines, mat, union, p, 0.25f, 0.85f, 1.0f);
             for (BlockPos p : air)
                 marker(lines, mat, p, 1.0f, 0.35f, 0.7f);
+            for (BlockPos p : sunk)
+                marker(lines, mat, p, 1.0f, 0.1f, 0.1f);
             poseStack.popPose();
         }
 

@@ -1,0 +1,24 @@
+{
+	"ambientocclusion": false,
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"texture_size": [128, 128],
+	"textures": {
+		"0": "create_submarine:block/electrolyzer/casing"
+	},
+	"elements": [
+		{
+			"name": "body",
+			"from": [2.05, 13.05, 2.05],
+			"to": [13.95, 26.95, 13.95],
+			"faces": {
+				"north": {"uv": [4, 0, 5.5, 1.75], "texture": "#0"},
+				"east": {"uv": [4, 1.75, 5.5, 3.5], "texture": "#0"},
+				"south": {"uv": [4, 3.5, 5.5, 5.25], "texture": "#0"},
+				"west": {"uv": [2, 4.875, 3.5, 6.625], "texture": "#0"},
+				"up": {"uv": [5, 6.75, 3.5, 5.25], "texture": "#0"},
+				"down": {"uv": [6.5, 5.25, 5, 6.75], "texture": "#0"}
+			}
+		}
+	]
+}

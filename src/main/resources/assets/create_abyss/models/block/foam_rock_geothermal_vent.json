@@ -2,7 +2,7 @@
   "parent": "create_abyss:block/geothermal_vent",
   "render_type": "minecraft:cutout",
   "textures": {
-    "vent": "create_abyss:block/geothermal/foam_rock",
-    "particle": "create_abyss:block/geothermal/foam_rock"
+    "vent": "create_abyss:block/foam_rock_geothermal_vent",
+    "particle": "create_abyss:block/foam_rock_geothermal_vent"
   }
 }

@@ -7,8 +7,8 @@
 		64
 	],
 	"textures": {
-		"2": "create_high_seas:block/boat_engine/boatenginetexture",
-		"particle": "create_high_seas:block/boat_engine/boatenginetexture"
+		"2": "create_high_seas:block/boat_engine/unpowered",
+		"particle": "create_high_seas:block/boat_engine/unpowered"
 	},
 	"display": {
 		"gui": {

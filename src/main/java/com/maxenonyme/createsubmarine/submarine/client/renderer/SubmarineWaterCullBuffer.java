@@ -4,6 +4,7 @@ import dev.ryanhcode.sable.render.water_occlusion.WaterOcclusionRenderer;
 
 import com.maxenonyme.createsubmarine.CreateSubmarine;
 import com.maxenonyme.createsubmarine.submarine.compartment.CompartmentTracker;
+import com.maxenonyme.createsubmarine.submarine.compartment.HullSeal;
 import com.maxenonyme.createsubmarine.submarine.compartment.PlotSnapshot;
 import com.maxenonyme.createsubmarine.submarine.compat.sodium.SodiumWaterOcclusionBridge;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
@@ -35,9 +36,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.EmptyBlockGetter;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -401,7 +400,7 @@ public class SubmarineWaterCullBuffer {
                 continue;
             }
 
-            if (!full && !dry(level, pose, pos) && sealedByHull(state, pos, union))
+            if (!full && !dry(level, pose, pos) && sealedByHull(state, pos, solid, union))
                 out.add(pos);
         }
 
@@ -445,14 +444,26 @@ public class SubmarineWaterCullBuffer {
         return true;
     }
 
-    private static boolean sealedByHull(BlockState state, BlockPos pos, Set<BlockPos> union) {
-        VoxelShape shape = state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+    private static boolean sealedByHull(BlockState state, BlockPos pos, Set<BlockPos> solid, Set<BlockPos> union) {
+        HullSeal.Shape shape = HullSeal.of(state);
+        if (!shape.passable())
+            return facesInside(pos, solid, union);
 
         for (Direction dir : Direction.values()) {
-            if (!Block.isFaceFull(shape, dir) && !union.contains(pos.relative(dir)))
+            if (shape.opens(dir) && !union.contains(pos.relative(dir)))
                 return false;
         }
 
         return true;
+    }
+
+    private static boolean facesInside(BlockPos pos, Set<BlockPos> solid, Set<BlockPos> union) {
+        for (Direction dir : Direction.values()) {
+            BlockPos next = pos.relative(dir);
+            if (union.contains(next) && !solid.contains(next))
+                return true;
+        }
+
+        return false;
     }
 }

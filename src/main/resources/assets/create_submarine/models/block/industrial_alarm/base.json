@@ -1,9 +1,9 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"lamp": "create_submarine:block/industrial_alarm/light_redstone",
-		"cage": "create_submarine:block/industrial_alarm/iron_lamp",
-		"particle": "create_submarine:block/industrial_alarm/light_redstone"
+		"lamp": "create_submarine:block/industrial_alarm/lamp_on",
+		"cage": "create_submarine:block/industrial_alarm/cage",
+		"particle": "create_submarine:block/industrial_alarm/lamp_on"
 	},
 	"elements": [
 		{

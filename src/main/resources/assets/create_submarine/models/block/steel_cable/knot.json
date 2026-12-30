@@ -3,7 +3,7 @@
 	"parent": "minecraft:block/block",
 	"texture_size": [32, 32],
 	"textures": {
-		"1": "create_submarine:block/steel_cable"
+		"1": "create_submarine:block/steel_cable/cable"
 	},
 	"elements": [
 		{

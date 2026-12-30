@@ -26,9 +26,9 @@ import java.util.List;
 
 public class BuoyBlockEntity extends SmartBlockEntity implements RopeStrandHolderBlockEntity {
 
-    private static final double HITCH_X = 5.5 / 16.0;
-    private static final double HITCH_Y = 5.25 / 16.0;
-    private static final double HITCH_Z = -11.75 / 16.0;
+    private static final double HITCH_X = 8 / 16.0;
+    private static final double HITCH_Y = 2.5 / 16.0;
+    private static final double HITCH_Z = -6 / 16.0;
 
     private static final double RIDE_HEIGHT = -0.15;
     private static final double SNAP = 4.0;

@@ -5,12 +5,16 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.maxenonyme.createsubmarine.submarine.CompatMixinPlugin",
   "mixins": [
-    "RopeTrackingSubLevelMixin"
+    "FlyingTicksAccessor",
+    "RopeTrackingSubLevelMixin",
+    "RopeReloadMixin",
+    "PlungerRopeCollisionMixin"
   ],
   "client": [
     "ChunkRenderTypeSetAccessor",
     "ContraptionSailBakeMixin",
     "ContraptionVisualSailBakeMixin",
+    "HarpoonMuzzleMixin",
     "HumanoidModelPoseMixin",
     "compat.iris.IrisSailPhaseMixin",
     "compat.iris.IrisSailVanillaMixin",

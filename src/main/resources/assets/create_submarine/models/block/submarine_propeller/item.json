@@ -6,7 +6,7 @@
         32
     ],
     "textures": {
-        "2": "create_submarine:block/propeller"
+        "2": "create_submarine:block/submarine_propeller/propeller"
     },
     "elements": [
         {

@@ -4,8 +4,8 @@
 	"gui_light": "front",
 	"texture_size": [64, 64],
 	"textures": {
-		"0": "create_high_seas:block/oar",
-		"particle": "create_high_seas:block/oar"
+		"0": "create_high_seas:item/oar",
+		"particle": "create_high_seas:item/oar"
 	},
 	"elements": [
 		{

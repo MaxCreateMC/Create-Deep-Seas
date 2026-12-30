@@ -7,43 +7,43 @@ import net.minecraft.resources.ResourceLocation;
 public class AllHighSeasPartialModels {
 
     public static final PartialModel WIND_VANE_ARROW = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/wind_vane/wind_vane_arrow"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/wind_vane/arrow"));
 
     public static final PartialModel BOAT_ENGINE_EXHAUST_1 = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_exhaust_1"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/exhaust_1"));
 
     public static final PartialModel BOAT_ENGINE_EXHAUST_2 = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_exhaust_2"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/exhaust_2"));
 
     public static final PartialModel BOAT_ENGINE_PROP = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_prop"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/prop"));
 
     public static final PartialModel BOAT_ENGINE_BODY = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_body"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/body"));
 
     public static final PartialModel BOAT_ENGINE_BODY_OFF = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_body_off"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/body_off"));
 
     public static final PartialModel BOAT_ENGINE_LEVER = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_lever"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/lever"));
 
     public static final PartialModel BOAT_ENGINE_LEVER_OFF = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_lever_off"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/lever_off"));
 
     public static final PartialModel BOAT_ENGINE_LEG = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_leg"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/leg"));
 
     public static final PartialModel BOAT_ENGINE_LEG_OFF = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_leg_off"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/leg_off"));
 
     public static final PartialModel BOAT_ENGINE_BODY_GLOW = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_body_glow"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/body_glow"));
 
     public static final PartialModel BOAT_ENGINE_EXHAUST_1_GLOW = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_exhaust_1_glow"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/exhaust_1_glow"));
 
     public static final PartialModel BOAT_ENGINE_EXHAUST_2_GLOW = PartialModel.of(
-            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine_exhaust_2_glow"));
+            ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "block/boat_engine/exhaust_2_glow"));
 
     public static final PartialModel SEAGLIDE_FAN_1 = PartialModel.of(
             ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "item/seaglide/fan_1"));

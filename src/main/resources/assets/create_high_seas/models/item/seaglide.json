@@ -7,7 +7,7 @@
 		"1": "create_high_seas:item/seaglide/velocity_sensor",
 		"3": "create_high_seas:item/seaglide/water_thruster",
 		"4": "create_high_seas:item/seaglide/iron_handle",
-		"5": "create_high_seas:item/seaglide/texture",
+		"5": "create_high_seas:item/seaglide/body",
 		"particle": "create_high_seas:item/seaglide/water_thruster"
 	},
 	"elements": [

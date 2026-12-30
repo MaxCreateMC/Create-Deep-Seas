@@ -1,0 +1,418 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "up",
+        "axis_along_first": "false",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "axis_along_first": "false",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "axis_along_first": "false",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "axis_along_first": "true",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "axis_along_first": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "axis_along_first": "true",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger"
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "axis_along_first": "false",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "axis_along_first": "false",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "axis_along_first": "false",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "axis_along_first": "true",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "axis_along_first": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "axis_along_first": "true",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "axis_along_first": "false",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_z",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "axis_along_first": "false",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered_z",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "axis_along_first": "false",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger_z",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "axis_along_first": "true",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "axis_along_first": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "axis_along_first": "true",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "axis_along_first": "false",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_z",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "axis_along_first": "false",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered_z",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "axis_along_first": "false",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger_z",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "axis_along_first": "true",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "axis_along_first": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "axis_along_first": "true",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "axis_along_first": "false",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "axis_along_first": "false",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "axis_along_first": "false",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "axis_along_first": "true",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_z",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "axis_along_first": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered_z",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "axis_along_first": "true",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger_z",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "axis_along_first": "false",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "axis_along_first": "false",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "axis_along_first": "false",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "axis_along_first": "true",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_z",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "axis_along_first": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/body_powered_z",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "axis_along_first": "true",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "create_high_seas:block/plunger_cannon/plunger_z",
+        "x": 90,
+        "y": 90
+      }
+    }
+  ]
+}

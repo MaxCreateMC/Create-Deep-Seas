@@ -3,9 +3,9 @@
 	"credit": "Made with Blockbench",
 	"ambientocclusion": false,
 	"textures": {
-		"0": "create_submarine:block/pump_controller/pump_base",
-		"2": "create_submarine:block/pump_controller/pump_underside",
-		"particle": "create_submarine:block/pump_controller/pump_base"
+		"0": "create_submarine:block/pump_controller/base",
+		"2": "create_submarine:block/pump_controller/underside",
+		"particle": "create_submarine:block/pump_controller/base"
 	},
 	"elements": [
 		{

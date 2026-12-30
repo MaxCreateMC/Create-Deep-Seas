@@ -26,15 +26,15 @@ public class BallastTankCT {
     private static final int SCAN_LIMIT = 512;
     private static final int REACH = 16;
 
-    private static final CTSpriteShiftEntry SIDE = shift("ballast_all");
-    private static final CTSpriteShiftEntry CAP = shift("below");
-    private static final CTSpriteShiftEntry INNER = shift("above");
+    private static final CTSpriteShiftEntry SIDE = shift("side");
+    private static final CTSpriteShiftEntry CAP = shift("cap");
+    private static final CTSpriteShiftEntry INNER = shift("inner");
 
     private static CTSpriteShiftEntry shift(String name) {
         return CTSpriteShifter.getCT(AllCTTypes.RECTANGLE,
-                ResourceLocation.fromNamespaceAndPath(CreateSubmarine.MOD_ID, "block/ballast/" + name),
+                ResourceLocation.fromNamespaceAndPath(CreateSubmarine.MOD_ID, "block/ballast_tank/" + name),
                 ResourceLocation.fromNamespaceAndPath(CreateSubmarine.MOD_ID,
-                        "block/ballast/" + name + "_connected"));
+                        "block/ballast_tank/" + name + "_connected"));
     }
 
     private static class Behaviour extends ConnectedTextureBehaviour.Base {

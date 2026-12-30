@@ -7,7 +7,7 @@
         32
     ],
     "textures": {
-        "5": "create_submarine:block/propeller",
+        "5": "create_submarine:block/submarine_propeller/propeller",
         "particle": "create:block/andesite_casing"
     },
     "elements": [

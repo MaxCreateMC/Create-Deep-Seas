@@ -42,6 +42,7 @@ import com.maxenonyme.createsubmarine.submarine.item.OxygenBucketItem;
 import com.maxenonyme.createsubmarine.submarine.item.PressureGogglesItem;
 import com.maxenonyme.createsubmarine.submarine.item.SubmarineStaffItem;
 import com.maxenonyme.createsubmarine.submarine.network.AlarmConfigurePayload;
+import com.maxenonyme.createsubmarine.submarine.network.HeadlightConfigurePayload;
 import com.maxenonyme.createsubmarine.submarine.network.AlarmOpenPayload;
 import com.maxenonyme.createsubmarine.submarine.network.AlarmSoundChunkPayload;
 import com.maxenonyme.createsubmarine.submarine.network.AlarmSoundRequestPayload;
@@ -267,6 +268,15 @@ public class CreateSubmarine {
                         () -> new BlockItem(SONAR.get(), new Item.Properties()));
         public static final Supplier<BlockEntityType<SonarBlockEntity>> SONAR_BE = BLOCK_ENTITIES.register("sonar",
                         () -> BlockEntityType.Builder.of(SonarBlockEntity::new, SONAR.get()).build(null));
+        public static final Supplier<Block> HEADLIGHT = BLOCKS.register("headlight",
+                        () -> new HeadlightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                                        .strength(2.0f).noOcclusion().requiresCorrectToolForDrops()
+                                        .lightLevel(state -> state.getValue(BlockStateProperties.POWERED) ? 12 : 0)));
+        public static final Supplier<Item> HEADLIGHT_ITEM = ITEMS.register("headlight",
+                        () -> new HeadlightItem(HEADLIGHT.get(), new Item.Properties()));
+        public static final Supplier<BlockEntityType<HeadlightBlockEntity>> HEADLIGHT_BE = BLOCK_ENTITIES
+                        .register("headlight", () -> BlockEntityType.Builder.of(HeadlightBlockEntity::new,
+                                        HEADLIGHT.get()).build(null));
         public static final Supplier<Block> PUMP_CONTROLLER = BLOCKS.register("pump_controller",
                         () -> new PumpControllerBlock(
                                         BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
@@ -606,6 +616,10 @@ public class CreateSubmarine {
                                 AlarmConfigurePayload.CODEC,
                                 AlarmConfigurePayload::handle);
                 registrar.playToServer(
+                                HeadlightConfigurePayload.TYPE,
+                                HeadlightConfigurePayload.CODEC,
+                                HeadlightConfigurePayload::handle);
+                registrar.playToServer(
                                 AlarmSoundRequestPayload.TYPE,
                                 AlarmSoundRequestPayload.CODEC,
                                 AlarmSoundRequestPayload::handle);
@@ -819,6 +833,8 @@ public class CreateSubmarine {
                         itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "sonar"), subSection);
                         tabItems.add(INDUSTRIAL_ALARM_ITEM::get);
                         itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "industrial_alarm"), subSection);
+                        tabItems.add(HEADLIGHT_ITEM::get);
+                        itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "headlight"), subSection);
                         tabItems.add(PUMP_CONTROLLER_ITEM::get);
                         itemToSection.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "pump_controller"), subSection);
                         tabItems.add(ARRESTING_HOOK_ITEM::get);

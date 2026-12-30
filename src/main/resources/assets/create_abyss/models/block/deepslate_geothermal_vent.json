@@ -2,7 +2,7 @@
   "parent": "create_abyss:block/geothermal_vent",
   "render_type": "minecraft:cutout",
   "textures": {
-    "vent": "create_abyss:block/geothermal/geothermal_deepslate",
-    "particle": "create_abyss:block/geothermal/geothermal_deepslate"
+    "vent": "create_abyss:block/deepslate_geothermal_vent",
+    "particle": "create_abyss:block/deepslate_geothermal_vent"
   }
 }

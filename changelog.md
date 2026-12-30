@@ -6,8 +6,18 @@
 - Added draining and flooding sealed rooms outside of submarines with the Decompression Chamber (#154, thanks to Samhij)
 - Added server configs for the diver depth limit, the lethal margin and how deep each armor piece lets you go (#158, thanks to GDPulsar)
 - The diving suit now also draws air from a Netherite Backtank (#158)
+- Added the Headlight, a redstone-powered lamp that shines a beam where it faces. Right-click it to pick its light colour, brightness, beam angle and range
+- Added the Plunger Cannon to High Seas. Wind its spring with rotation, fire a plunger on a rope with redstone, then turn it the other way to reel in what it caught. Its rope can be walked on to board another ship
+- Added the Harpoon to High Seas: left-click fires it through mobs and players, hold right-click to drag them in, hold left-click once it is stuck in a block to swing on its rope and be hauled up to it, sneak and right-click to let go. A harpooned player spams R to pull it out
+- New Anchor model and texture (thanks to nora)
+- New Buoy model and texture (thanks to Name)
+- A Steel Cable tied to an Anchor now shows a knot in its ring
+- Updated to NeoForge 21.1.268
 
 ### Bug Fixes
+- Fixed the water surface appearing inside a boat's hold when viewed from certain angles or through a block on its edge
+- Fixed the sea vanishing inside the space of some blocks attached outside a hull
+- Fixed a low hold next to a taller one staying dry with its rim already under water
 - Fixed the Boat Engine pushing the bow into the water since 3.4.8
 - Fixed a crash when taking the helm with Shoulder Surfing installed
 - Fixed a Steel Cable turning into a normal rope when placed on a holder that already had one
@@ -22,6 +32,17 @@
 - Fixed the Decompression Chamber deleting water when it drained a waterlogged block
 - Fixed light from the Vortex Engine going through a slab when a mob or player stood on it
 - Fixed sun rays reaching water under a roof with the Vortex Engine
+- Fixed a door closing a hole in the hull still letting the sea in with progressive flooding
+- Fixed ships rolling over after coming back into render distance with ropes tied to their sails
+- Fixed boat holds flooding and drowning players and animals on an Open to LAN world when the host is far from the ship (#161)
+- Fixed the name given to a Pressure Barometer's pufferfish only showing near the world origin (#165)
+- Fixed distant blocks shimmering across the whole world because some textures turned mipmaps off (#166)
+- Fixed the hull strength config screen breaking when scrolling to a block whose icon fails to render (#168)
+- Fixed beds and double chests glowing with daylight inside submarines (#163)
+- Fixed Encased Fans washing items instead of blasting or smoking them inside a submerged ship
+- Fixed rain splashing on hidden water inside a boat's hold
+- Fixed underwater fog showing above the surface in third person from inside a submerged submarine
+- Fixed the Diving Chestplate and Diving Leggings not being enchantable
 
 ## [3.4.8]
 

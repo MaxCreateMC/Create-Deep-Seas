@@ -15,15 +15,15 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public class BoatEngineScreen extends AbstractContainerScreen<BoatEngineMenu> {
 
     private static final ResourceLocation TEXTURE = ResourceLocation
-            .fromNamespaceAndPath(CreateHighSeas.MOD_ID, "textures/gui/boat_engine_gui.png");
+            .fromNamespaceAndPath(CreateHighSeas.MOD_ID, "textures/gui/boat_engine.png");
     private static final ResourceLocation OFF = ResourceLocation
             .fromNamespaceAndPath(CreateHighSeas.MOD_ID, "textures/gui/engine_off.png");
     private static final ResourceLocation OFF_OVER = ResourceLocation
-            .fromNamespaceAndPath(CreateHighSeas.MOD_ID, "textures/gui/engine_off_over.png");
+            .fromNamespaceAndPath(CreateHighSeas.MOD_ID, "textures/gui/engine_off_hover.png");
     private static final ResourceLocation ON = ResourceLocation
             .fromNamespaceAndPath(CreateHighSeas.MOD_ID, "textures/gui/engine_on.png");
     private static final ResourceLocation ON_OVER = ResourceLocation
-            .fromNamespaceAndPath(CreateHighSeas.MOD_ID, "textures/gui/engine_on_over.png");
+            .fromNamespaceAndPath(CreateHighSeas.MOD_ID, "textures/gui/engine_on_hover.png");
 
     private static final int W = 192;
     private static final int H = 216;

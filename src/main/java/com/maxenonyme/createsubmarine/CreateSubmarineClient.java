@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import com.maxenonyme.createsubmarine.submarine.client.renderer.PressureGogglesModel;
+import com.maxenonyme.createsubmarine.submarine.client.renderer.WaterOcclusionLayers;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -125,6 +126,7 @@ public class CreateSubmarineClient {
         };
 
         modEventBus.addListener(WatermarkOverlay::register);
+        modEventBus.addListener(WaterOcclusionLayers::onRegisterShaders);
 
         NeoForge.EVENT_BUS.addListener(
                 DeepSeasSafetyScreen::onScreenOpening);
@@ -240,6 +242,7 @@ public class CreateSubmarineClient {
             ItemBlockRenderTypes.setRenderLayer(CreateSubmarine.SUBMARINE_PROPELLER.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(CreateSubmarine.ARRESTING_HOOK.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(CreateSubmarine.BAROMETER.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(CreateSubmarine.HEADLIGHT.get(), RenderType.cutout());
         });
 
         PonderIndex.addPlugin(new SubmarinePonderPlugin());

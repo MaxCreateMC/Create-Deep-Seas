@@ -4,9 +4,9 @@
 	"parent": "block/block",
 	"ambientocclusion": false,
 	"textures": {
-		"0": "create_submarine:block/arresting_hook/arresting_hook_1",
-		"1": "create_submarine:block/arresting_hook/arresting_hook_0",
-		"particle": "create_submarine:block/arresting_hook/arresting_hook_1"
+		"0": "create_submarine:block/arresting_hook/frame",
+		"1": "create_submarine:block/arresting_hook/detail",
+		"particle": "create_submarine:block/arresting_hook/frame"
 	},
 	"elements": [
 		{

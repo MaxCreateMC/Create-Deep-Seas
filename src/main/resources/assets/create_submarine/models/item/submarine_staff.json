@@ -2,7 +2,7 @@
 	"parent": "builtin/entity",
 	"gui_light": "front",
 	"textures": {
-		"particle": "create_submarine:item/submarine_staff/submarine_main_staff"
+		"particle": "create_submarine:item/submarine_staff/staff"
 	},
 	"display": {
 		"thirdperson_righthand": {

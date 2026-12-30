@@ -1,11 +1,17 @@
 package com.maxenonyme.highseas.ponder;
 
 import com.maxenonyme.highseas.CreateHighSeas;
+import com.maxenonyme.highseas.plunger.PlungerCannonBlock;
+import com.maxenonyme.highseas.plunger.PlungerCannonBlockEntity;
 import com.simibubi.create.content.decoration.copycat.CopycatBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import dev.simulated_team.simulated.ponder.instructions.CreateRopeStrandInstruction;
+import dev.simulated_team.simulated.ponder.instructions.RemoveRopeStrandInstruction;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.ParrotElement;
+import net.createmod.ponder.api.element.ParrotPose;
 import net.createmod.ponder.api.element.WorldSectionElement;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.scene.SceneBuilder;
@@ -28,6 +34,7 @@ public class HighSeasPonderScenes {
 
     public static final ResourceLocation SAIL = ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "white_sail");
     public static final ResourceLocation RUDDER = ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "rudder");
+    public static final ResourceLocation PLUNGER_CANNON = ResourceLocation.fromNamespaceAndPath(CreateHighSeas.MOD_ID, "plunger_cannon");
 
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         helper.forComponents(SAIL)
@@ -36,6 +43,9 @@ public class HighSeasPonderScenes {
 
         helper.forComponents(RUDDER)
                 .addStoryBoard("rudder", HighSeasPonderScenes::rudder);
+
+        helper.forComponents(PLUNGER_CANNON)
+                .addStoryBoard("plunger_cannon", HighSeasPonderScenes::plungerCannon);
     }
 
     public static void sail(SceneBuilder builder, SceneBuildingUtil util) {
@@ -305,6 +315,129 @@ public class HighSeasPonderScenes {
         scene.idle(45);
         scene.world().rotateSection(blade, 0, 30, 0, 20);
         scene.idle(30);
+
+        scene.markAsFinished();
+    }
+
+    public static void plungerCannon(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+
+        scene.title("plunger_cannon", "Using the Plunger Cannon");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(0.75f);
+        scene.setSceneOffsetY(-1);
+
+        BlockPos cannon = util.grid().at(7, 2, 4);
+        BlockPos lever = util.grid().at(7, 2, 3);
+        BlockPos cog = util.grid().at(7, 3, 4);
+        Selection drive = util.select().fromTo(7, 2, 4, 7, 4, 4);
+        Selection redstone = util.select().fromTo(7, 2, 3, 7, 2, 4);
+        Vec3 mouth = util.vector().of(6.875, 2.5, 4.5);
+        Vec3 mast = util.vector().of(3, 2.5, 4.5);
+        Vec3 haul = util.vector().of(3, 0, 0);
+
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().layer(1), Direction.DOWN);
+        scene.idle(10);
+        ElementLink<WorldSectionElement> boat = scene.world()
+                .showIndependentSection(util.select().layersFrom(7), Direction.DOWN);
+        scene.world().moveSection(boat, util.vector().of(0, -6, 0), 0);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(cannon), Direction.DOWN);
+        scene.idle(20);
+
+        scene.overlay().showText(80)
+                .text("create_high_seas.ponder.plunger_cannon.text_1")
+                .pointAt(util.vector().blockSurface(cannon, Direction.WEST))
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(90);
+
+        scene.world().showSection(util.select().fromTo(7, 3, 4, 7, 4, 4), Direction.DOWN);
+        scene.idle(15);
+        scene.world().setKineticSpeed(drive, 32);
+        scene.effects().rotationSpeedIndicator(cog);
+        scene.overlay().showText(70)
+                .text("create_high_seas.ponder.plunger_cannon.text_2")
+                .pointAt(util.vector().blockSurface(cog, Direction.WEST))
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(PlungerCannonBlockEntity.WIND_TICKS);
+
+        scene.world().modifyBlock(cannon, state -> state.setValue(PlungerCannonBlock.LOADED, true), false);
+        scene.world().setKineticSpeed(drive, 0);
+        scene.effects().indicateSuccess(cannon);
+        scene.idle(20);
+        scene.overlay().showText(80)
+                .text("create_high_seas.ponder.plunger_cannon.text_3")
+                .colored(PonderPalette.RED)
+                .pointAt(util.vector().blockSurface(cog, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(90);
+
+        scene.world().showSection(util.select().position(lever), Direction.DOWN);
+        scene.idle(15);
+        scene.world().toggleRedstonePower(redstone);
+        scene.effects().indicateRedstone(lever);
+        scene.world().modifyBlock(cannon, state -> state.setValue(PlungerCannonBlock.LOADED, false), false);
+        scene.world().setKineticSpeed(drive, 32);
+        PlungerPonderElement plunger = new PlungerPonderElement(cannon, mouth, mouth, Direction.EAST);
+        scene.addInstruction(new CreateRopeStrandInstruction(plunger));
+        plunger.fly(scene, mast, 6);
+        scene.idle(15);
+        scene.overlay().showText(80)
+                .text("create_high_seas.ponder.plunger_cannon.text_4")
+                .pointAt(mast)
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(90);
+
+        ElementLink<ParrotElement> birb = scene.special()
+                .createBirb(util.vector().of(7.5, 2, 5.5), ParrotPose.FacePointOfInterestPose::new);
+        scene.special().movePointOfInterest(util.vector().of(0, 3, 4.5));
+        scene.idle(15);
+        scene.overlay().showText(80)
+                .text("create_high_seas.ponder.plunger_cannon.text_5")
+                .pointAt(util.vector().of(5, 2.5, 4.5))
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.special().moveParrot(birb, util.vector().of(-1, 0.55, -1), 8);
+        scene.idle(8);
+        scene.special().moveParrot(birb, util.vector().of(-2.8, 0, 0), 40);
+        scene.idle(40);
+        scene.special().moveParrot(birb, util.vector().of(-0.2, -0.55, -1), 8);
+        scene.idle(40);
+
+        scene.world().setKineticSpeed(drive, -32);
+        scene.effects().rotationDirectionIndicator(cog);
+        scene.overlay().showText(100)
+                .text("create_high_seas.ponder.plunger_cannon.text_6")
+                .colored(PonderPalette.GREEN)
+                .pointAt(util.vector().blockSurface(cog, Direction.WEST))
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(20);
+        plunger.fly(scene, mast.add(haul), 70);
+        scene.world().moveSection(boat, haul, 70);
+        scene.special().moveParrot(birb, haul, 70);
+        scene.idle(90);
+
+        scene.world().toggleRedstonePower(redstone);
+        scene.effects().indicateRedstone(lever);
+        scene.addInstruction(new RemoveRopeStrandInstruction(plunger, scene));
+        scene.world().setKineticSpeed(drive, 32);
+        scene.idle(10);
+        scene.overlay().showText(80)
+                .text("create_high_seas.ponder.plunger_cannon.text_7")
+                .pointAt(util.vector().centerOf(lever))
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(50);
+        scene.world().modifyBlock(cannon, state -> state.setValue(PlungerCannonBlock.LOADED, true), false);
+        scene.world().setKineticSpeed(drive, 0);
+        scene.effects().indicateSuccess(cannon);
+        scene.idle(40);
 
         scene.markAsFinished();
     }

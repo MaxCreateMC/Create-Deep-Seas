@@ -1,10 +1,10 @@
 {
 	"parent": "block/block",
 	"textures": {
-		"0": "create_submarine:item/pressure_goggles_frame",
-		"1": "create_submarine:item/pressure_goggles_lens",
-		"2": "create_submarine:item/pressure_goggles_model",
-		"particle": "create_submarine:item/pressure_goggles_frame"
+		"0": "create_submarine:block/pressure_goggles/frame",
+		"1": "create_submarine:block/pressure_goggles/lens",
+		"2": "create_submarine:block/pressure_goggles/strap",
+		"particle": "create_submarine:block/pressure_goggles/frame"
 	},
 	"elements": [
 		{
