@@ -8,24 +8,29 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.ryanhcode.sable.Sable;
+import dev.ryanhcode.sable.sublevel.ClientSubLevel;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.entity.animal.Pufferfish;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 
 public class BarometerBlockEntityRenderer implements BlockEntityRenderer<BarometerBlockEntity> {
+    private static final float NAME_SCALE = 0.02f;
+
     public BarometerBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
     }
 
@@ -109,16 +114,10 @@ public class BarometerBlockEntityRenderer implements BlockEntityRenderer<Baromet
             ms.mulPose(Axis.YP.rotationDegrees(Mth.cos(time * 0.11f) * 25f));
             ms.mulPose(Axis.ZP.rotationDegrees(Mth.sin(time * 0.17f) * 25f));
 
-            pufferfish.setPos(Sable.HELPER.projectOutOfSubLevel(be.getLevel(), Vec3.atCenterOf(be.getBlockPos())));
-            EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-            dispatcher.setRenderShadow(false);
-
             try {
-                dispatcher.render(pufferfish, 0, 0, 0, 0, partialTicks, ms, buffer, light);
+                Minecraft.getInstance().getEntityRenderDispatcher().render(pufferfish, 0, 0, 0, 0, partialTicks, ms, buffer, light);
             } catch (RuntimeException e) {
             }
-
-            dispatcher.setRenderShadow(true);
             ms.popPose();
         }
         
@@ -126,6 +125,28 @@ public class BarometerBlockEntityRenderer implements BlockEntityRenderer<Baromet
 
         FluidStack water = new FluidStack(Fluids.WATER, 1000);
         renderForcedFluid(water, 0.01f / 16f, 4.01f / 16f, 0.01f / 16f, 15.99f / 16f, 15.99f / 16f, 15.99f / 16f, ms, buffer, light, overlay);
+
+        if (be.getCustomName() != null && Minecraft.renderNames())
+            renderName(be, ms, buffer);
+    }
+
+    private void renderName(BarometerBlockEntity be, PoseStack ms, MultiBufferSource buffer) {
+        Minecraft mc = Minecraft.getInstance();
+        Component name = be.getCustomName();
+        Quaternionf facing = new Quaternionf(mc.getEntityRenderDispatcher().cameraOrientation());
+        ClientSubLevel ship = Sable.HELPER.getContainingClient(be);
+        if (ship != null)
+            facing.premul(new Quaternionf(ship.renderPose().orientation()).conjugate());
+
+        ms.pushPose();
+        ms.translate(0.5f, 1.3f, 0.5f);
+        ms.mulPose(facing);
+        ms.scale(NAME_SCALE, -NAME_SCALE, NAME_SCALE);
+
+        int background = (int) (mc.options.getBackgroundOpacity(0.25f) * 255f) << 24;
+        mc.font.drawInBatch(name, -mc.font.width(name) / 2f, 0, 0xFFFFFFFF, false, ms.last().pose(), buffer,
+                Font.DisplayMode.NORMAL, background, LightTexture.FULL_BRIGHT);
+        ms.popPose();
     }
 
     private void renderForcedFluid(FluidStack fluid, float xMin, float yMin, float zMin, float xMax, float yMax, float zMax, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {

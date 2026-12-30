@@ -40,7 +40,6 @@ public class BarometerBlockEntity extends BlockEntity implements IHaveHoveringIn
         this.customName = name;
         if (this.pufferfish != null) {
             this.pufferfish.setCustomName(name);
-            this.pufferfish.setCustomNameVisible(name != null);
         }
         this.setChanged();
         if (level != null && !level.isClientSide) {
@@ -57,7 +56,6 @@ public class BarometerBlockEntity extends BlockEntity implements IHaveHoveringIn
                 this.pufferfish.setInvulnerable(true);
                 if (this.customName != null) {
                     this.pufferfish.setCustomName(this.customName);
-                    this.pufferfish.setCustomNameVisible(true);
                 }
             } catch (RuntimeException e) {
                 this.pufferfishFailed = true;
@@ -154,7 +152,6 @@ public class BarometerBlockEntity extends BlockEntity implements IHaveHoveringIn
                 this.customName = Component.Serializer.fromJson(tag.getString("CustomName"), registries);
                 if (this.pufferfish != null) {
                     this.pufferfish.setCustomName(this.customName);
-                    this.pufferfish.setCustomNameVisible(true);
                 }
             } catch (RuntimeException e) {
             }
