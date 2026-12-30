@@ -256,9 +256,12 @@ class BoatHoldScan {
         for (int i = 0; i < air.length; i++)
             air[i] &= cover[i] == BOXED;
 
+        List<Set<BlockPos>> holds = split(air);
+        int[] tops = tops(holds);
         List<CompartmentDetector.Component> comps = new ArrayList<>();
 
-        for (Set<BlockPos> hold : split(air)) {
+        for (int h = 0; h < holds.size(); h++) {
+            Set<BlockPos> hold = holds.get(h);
             BlockPos anchor = null;
 
             for (BlockPos p : hold) {
@@ -266,7 +269,7 @@ class BoatHoldScan {
                     anchor = p;
             }
 
-            Set<BlockPos> group = brim(hold, solid);
+            Set<BlockPos> group = brim(hold, solid, tops[h]);
             admit(group, partial);
 
             Set<BlockPos> skin = new HashSet<>();
@@ -327,14 +330,68 @@ class BoatHoldScan {
         return groups;
     }
 
-    private static Set<BlockPos> brim(Set<BlockPos> hold, Set<BlockPos> walls) {
-        int top = Integer.MIN_VALUE;
+    private static int[] tops(List<Set<BlockPos>> holds) {
+        int count = holds.size();
+        int[] tops = new int[count];
+        int[] bottoms = new int[count];
+        int[] cluster = new int[count];
+        List<Set<Long>> columns = new ArrayList<>();
+        List<Set<Long>> reach = new ArrayList<>();
+
+        for (int h = 0; h < count; h++) {
+            Set<Long> own = new HashSet<>();
+            Set<Long> around = new HashSet<>();
+            int top = Integer.MIN_VALUE, bottom = Integer.MAX_VALUE;
+
+            for (BlockPos p : holds.get(h)) {
+                top = Math.max(top, p.getY());
+                bottom = Math.min(bottom, p.getY());
+                own.add(BlockPos.asLong(p.getX(), 0, p.getZ()));
+
+                for (Direction dir : Direction.Plane.HORIZONTAL)
+                    around.add(BlockPos.asLong(p.getX() + dir.getStepX(), 0, p.getZ() + dir.getStepZ()));
+            }
+
+            tops[h] = top;
+            bottoms[h] = bottom;
+            cluster[h] = h;
+            columns.add(own);
+            reach.add(around);
+        }
+
+        for (int a = 0; a < count; a++) {
+            for (int b = a + 1; b < count; b++) {
+                if (bottoms[a] > tops[b] || bottoms[b] > tops[a])
+                    continue;
+                if (!Collections.disjoint(columns.get(a), columns.get(b))
+                        || Collections.disjoint(reach.get(a), reach.get(b)))
+                    continue;
+
+                int from = cluster[b], to = cluster[a];
+                for (int h = 0; h < count; h++) {
+                    if (cluster[h] == from)
+                        cluster[h] = to;
+                }
+            }
+        }
+
+        int[] shared = new int[count];
+        Arrays.fill(shared, Integer.MIN_VALUE);
+
+        for (int h = 0; h < count; h++)
+            shared[cluster[h]] = Math.max(shared[cluster[h]], tops[h]);
+
+        for (int h = 0; h < count; h++)
+            tops[h] = shared[cluster[h]];
+
+        return tops;
+    }
+
+    private static Set<BlockPos> brim(Set<BlockPos> hold, Set<BlockPos> walls, int top) {
         Map<Long, Integer> columns = new HashMap<>();
 
-        for (BlockPos p : hold) {
-            top = Math.max(top, p.getY());
+        for (BlockPos p : hold)
             columns.merge(BlockPos.asLong(p.getX(), 0, p.getZ()), p.getY(), Math::min);
-        }
 
         Map<Long, Integer> rim = new HashMap<>();
 

@@ -818,6 +818,10 @@ public class CompartmentTracker {
         }
     }
 
+    public static Set<BlockPos> occlusionBlocks(UUID id) {
+        return OCCLUSION_UNION.getOrDefault(id, Set.of());
+    }
+
     public static boolean isOccluded(Level level, BlockPos worldPos) {
         return findContainingSub(level, worldPos, OCCLUSION_UNION) != null;
     }
