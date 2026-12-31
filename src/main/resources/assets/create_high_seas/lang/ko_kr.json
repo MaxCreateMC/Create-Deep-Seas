@@ -70,7 +70,7 @@
   "item.create_high_seas.boat_engine.tooltip.condition3": "조타 중 우클릭을 누르고 있으면:",
   "item.create_high_seas.boat_engine.tooltip.behaviour4": "마우스를 움직여 속도 제한을\n0에서 15까지 설정합니다.",
   "item.create_high_seas.seaglide.tooltip.summary": "수중 이동용 휴대 추진기입니다.",
-  "item.create_high_seas.seaglide.tooltip.behaviour1": "서로 반대로 도는 두 팬이 물속에서\n당신을 끌어 줍니다. 연료가 아니라\n당신의 체력으로 작동합니다.",
+  "item.create_high_seas.seaglide.tooltip.behaviour1": "서로 반대로 도는 두 팬이 물속에서\n당신을 끌어 줍니다. 연료가 아니라\n당신의 허기로 작동합니다.",
   "item.create_high_seas.seaglide.tooltip.condition1": "좌클릭을 누르고 있으면:",
   "item.create_high_seas.seaglide.tooltip.behaviour2": "팬을 돌려 앞으로 나아갑니다.\n허기가 서서히 줄고, 바닥나면 멈춥니다.\n작동 중에는 공격할 수 없습니다.",
   "item.create_high_seas.seaglide.tooltip.condition2": "수면을 뚫고 나올 때:",
