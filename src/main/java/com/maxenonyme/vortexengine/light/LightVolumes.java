@@ -5,6 +5,7 @@ import com.maxenonyme.createsubmarine.submarine.client.SubmarineFogHandler;
 import com.maxenonyme.vortexengine.VortexConfig;
 import com.maxenonyme.vortexengine.VortexProfiler;
 import com.maxenonyme.vortexengine.atmosphere.Sunlight;
+import com.maxenonyme.vortexengine.mist.MistRenderer;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -363,10 +364,8 @@ public class LightVolumes {
         VortexProfiler.begin(VortexProfiler.Pass.COMPOSITE);
         if (!translucent && LightHistory.active()) {
             int history = LightHistory.accumulate(scene, target.getColorTextureId(), camera, view, projection);
-            scene.bindWrite(true);
             composite(scene, projection, true, history, 1);
         } else {
-            scene.bindWrite(true);
             composite(scene, projection, !translucent, target.getColorTextureId(), lightScale());
         }
         VortexProfiler.end(VortexProfiler.Pass.COMPOSITE);
@@ -437,6 +436,9 @@ public class LightVolumes {
     }
 
     private static void composite(RenderTarget scene, Matrix4f projection, boolean withBloom, int light, int scale) {
+        int depth = scale > 1 ? MistRenderer.copyDepth(scene) : light;
+        scene.bindWrite(true);
+
         boolean blooming = withBloom && VortexConfig.BLOOM.get() && VortexConfig.BLOOM_STRENGTH.get() > 0;
         GlStateManager._bindTexture(light);
         if (blooming) {
@@ -451,7 +453,7 @@ public class LightVolumes {
         RenderSystem.disableDepthTest();
         RenderSystem.enableBlend();
         composite.setSampler("LightSampler", light);
-        composite.setSampler("DepthSampler", scene.getDepthTextureId());
+        composite.setSampler("DepthSampler", depth);
         composite.safeGetUniform("InvProjMat").set(new Matrix4f(projection).invert());
         composite.safeGetUniform("LightScale").set((float) scale);
         RenderSystem.setShader(() -> composite);

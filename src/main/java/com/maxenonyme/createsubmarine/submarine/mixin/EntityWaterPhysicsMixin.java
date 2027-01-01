@@ -7,9 +7,12 @@ import dev.ryanhcode.sable.companion.SableCompanion;
 import dev.ryanhcode.sable.companion.SubLevelAccess;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Pose;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -46,6 +49,9 @@ public abstract class EntityWaterPhysicsMixin {
     @org.spongepowered.asm.mixin.Shadow(remap = false)
     @org.spongepowered.asm.mixin.Final
     private it.unimi.dsi.fastutil.objects.Object2DoubleMap<FluidType> forgeFluidTypeHeight;
+    @Shadow
+    @Final
+    protected SynchedEntityData entityData;
 
     @Inject(method = "updateInWaterStateAndDoFluidPushing", at = @At("HEAD"), cancellable = true)
     private void createsubmarine$cancelWaterPushing(CallbackInfoReturnable<Boolean> cir) {
@@ -132,7 +138,7 @@ public abstract class EntityWaterPhysicsMixin {
     private boolean createsubmarine$isInsideAirtightSub() {
         Entity entity = (Entity) (Object) this;
         Level level = entity.level();
-        if (level == null)
+        if (level == null || entityData == null)
             return false;
 
         long tick = level.getGameTime();

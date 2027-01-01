@@ -192,7 +192,7 @@ public class FloodSystem {
         if (flood.comps != comps || !flood.plugs.equals(plugs)) {
             flood.comps = comps;
             flood.plugs = Set.copyOf(plugs);
-            flood.domains = domains(id, comps, flood.plugs);
+            flood.domains = domains(level, id, comps, flood.plugs);
         }
 
         Set<BlockPos> water = new HashSet<>();
@@ -231,7 +231,8 @@ public class FloodSystem {
         flood.version++;
     }
 
-    private static List<Domain> domains(UUID id, List<CompartmentDetector.Component> comps, Set<BlockPos> plugs) {
+    private static List<Domain> domains(ServerLevel level, UUID id, List<CompartmentDetector.Component> comps,
+            Set<BlockPos> plugs) {
         Set<BlockPos> solid = CompartmentTracker.solidBlocks(id);
         List<Domain> out = new ArrayList<>();
         for (CompartmentDetector.Component c : comps) {
@@ -248,7 +249,7 @@ public class FloodSystem {
                 while (c.internal().contains(top.above()))
                     top = top.above();
                 BlockPos cap = top.above();
-                if (solid.contains(cap)) {
+                if (solid.contains(cap) || !opens(level, solid, top, Direction.UP)) {
                     inside.add(p);
                 } else {
                     open.add(p);
@@ -257,13 +258,20 @@ public class FloodSystem {
                 }
             }
 
+            if (holed(level, c, open, ventOf, solid, plugs)) {
+                inside.addAll(open);
+                open.clear();
+                vents.clear();
+                ventOf.clear();
+            }
+
             Map<BlockPos, BlockPos> mouthOf = new LinkedHashMap<>();
             for (BlockPos p : inside) {
                 for (Direction dir : Direction.values()) {
                     BlockPos n = p.relative(dir);
                     if (inside.contains(n))
                         continue;
-                    if (plugs.contains(n) || !solid.contains(n))
+                    if (plugs.contains(n) || !solid.contains(n) && opens(level, solid, p, dir))
                         mouthOf.putIfAbsent(ventOf.getOrDefault(n, n), p);
                 }
             }
@@ -276,6 +284,28 @@ public class FloodSystem {
             out.add(domain);
         }
         return out;
+    }
+
+    private static boolean holed(ServerLevel level, CompartmentDetector.Component comp, List<BlockPos> open,
+            Map<BlockPos, BlockPos> ventOf, Set<BlockPos> solid, Set<BlockPos> plugs) {
+        for (BlockPos p : open) {
+            if (level.getBlockState(p).is(Blocks.WATER))
+                return true;
+
+            for (Direction dir : Direction.values()) {
+                BlockPos n = p.relative(dir);
+                if (comp.internal().contains(n) || n.equals(ventOf.get(p)))
+                    continue;
+                if (plugs.contains(n) || !solid.contains(n) && opens(level, solid, p, dir))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static boolean opens(ServerLevel level, Set<BlockPos> solid, BlockPos pos, Direction dir) {
+        return !solid.contains(pos) || HullSeal.of(level.getBlockState(pos)).opens(dir);
     }
 
     private static void swamp(ServerLevel level, Pose3dc pose, Domain domain, boolean sunken, Set<BlockPos> soaked,

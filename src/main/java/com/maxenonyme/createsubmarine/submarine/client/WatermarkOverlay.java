@@ -8,7 +8,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
 
 public class WatermarkOverlay {
 
-    public static final boolean ALWAYS_SHOWN = true;
+    public static final boolean ALWAYS_SHOWN = false;
 
     public static void register(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath("create_submarine", "watermark"), (guiGraphics, partialTick) -> {

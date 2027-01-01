@@ -6,6 +6,8 @@
   "plugin": "com.maxenonyme.createsubmarine.submarine.CompatMixinPlugin",
   "mixins": [
     "LevelChunkMixin",
+    "LevelMixin",
+    "ChunkHolderMixin",
     "LightEngineAccessor",
     "BlockLightEngineMixin",
     "RopeStrandHolderBehaviorMixin",
@@ -52,6 +54,7 @@
     "compat.iris.IrisEyeInWaterMixin",
     "compat.flywheel.FlywheelFogUniformsMixin",
     "compat.distanthorizons.DistantHorizonsFogMixin",
+    "compat.particlerain.ParticleRainSpawnerMixin",
     "compat.veil.VeilShaderIncludeFixMixin",
     "compat.veil.VoxelShadowGridMixin",
     "compat.sable.SableSubLevelBEFogMixin",

@@ -223,7 +223,7 @@ public class MistRenderer {
 
     private static void draw(MeshData mesh, Matrix4f projection, Vec3 eye, int lights, boolean underwater) {
         RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
-        copyDepth(main);
+        int depthCopy = copyDepth(main);
         main.bindWrite(false);
 
         boolean shadows = ShadowGrid.ready() && VortexConfig.SHADOWS.get();
@@ -231,7 +231,7 @@ public class MistRenderer {
 
         RenderSystem.setShader(() -> shader);
         RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
-        shader.setSampler("DepthSampler", depth.getDepthTextureId());
+        shader.setSampler("DepthSampler", depthCopy);
         shader.setSampler("LightData", lightTexture);
         shader.safeGetUniform("InvProjMat").set(new Matrix4f(projection).invert());
         shader.safeGetUniform("Scatter").set(underwater ? 0.5f : 0.15f);
@@ -278,7 +278,7 @@ public class MistRenderer {
         }
     }
 
-    private static void copyDepth(RenderTarget main) {
+    public static int copyDepth(RenderTarget main) {
         if (depth == null)
             depth = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
         if (main.isStencilEnabled() && !depth.isStencilEnabled())
@@ -287,5 +287,6 @@ public class MistRenderer {
             depth.resize(main.width, main.height, Minecraft.ON_OSX);
 
         depth.copyDepthFrom(main);
+        return depth.getDepthTextureId();
     }
 }

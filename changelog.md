@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.4.10]
+
+### Bug Fixes
+- Fixed a crash when loading a world with mods that check the water around a player being created, such as Dragon Survival (#173)
+- Fixed top slabs, open trapdoors and waterlogged blocks in an intact hull letting the sea in with progressive flooding (#175)
+- Fixed the sea hanging over a hole in a boat's hold with progressive flooding, the hold now fills up (#168)
+- Fixed boat-shaped holes left in the sea on the client when water changed under a boat
+- Fixed sails bulging backwards on boats going the other way (#162)
+- Fixed Particle Rain ripples showing inside dry holds (#176)
+- Fixed the surface label drawn over the submarine on the Onboard Computer (#171)
+- Fixed Vortex reading the depth buffer it draws on, which could leave a ghost of the pause menu underwater (#164)
+
 ## [3.4.9]
 
 ### Changes
