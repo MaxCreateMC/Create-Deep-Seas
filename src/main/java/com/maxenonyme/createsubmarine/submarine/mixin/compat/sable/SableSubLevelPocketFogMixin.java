@@ -4,9 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
 import dev.ryanhcode.sable.sublevel.render.vanilla.VanillaChunkedSubLevelRenderData;
-import dev.ryanhcode.sable.sublevel.water_occlusion.WaterOcclusionContainer;
 import dev.ryanhcode.sable.sublevel.water_occlusion.WaterOcclusionRegion;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.world.phys.Vec3;
@@ -20,8 +18,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import com.maxenonyme.createsubmarine.submarine.client.renderer.CameraPocket;
 import com.maxenonyme.createsubmarine.submarine.client.renderer.SubLevelRenderPoseCapture;
-import com.maxenonyme.createsubmarine.submarine.compartment.CompartmentTracker;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import java.util.UUID;
 import net.minecraft.util.Mth;
@@ -49,10 +47,7 @@ public abstract class SableSubLevelPocketFogMixin {
             return;
         if (this.subLevel.getLevel() == null)
             return;
-        WaterOcclusionContainer<?> container = WaterOcclusionContainer.getContainer(this.subLevel.getLevel());
-        if (container == null)
-            return;
-        WaterOcclusionRegion region = container.getOccludingRegion(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
+        WaterOcclusionRegion region = CameraPocket.region(this.subLevel.getLevel());
         boolean shouldClearFog = false;
         if (region != null) {
             SubLevel regionSub = Sable.HELPER.getContaining(this.subLevel.getLevel(), region.getVolume().getMinBlockPos());
@@ -68,7 +63,7 @@ public abstract class SableSubLevelPocketFogMixin {
         }
         
         if (!shouldClearFog) {
-            UUID sealedSub = CompartmentTracker.findSealedSublevelExact(this.subLevel.getLevel(), Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
+            UUID sealedSub = CameraPocket.sealedSub(this.subLevel.getLevel());
             if (sealedSub != null && sealedSub.equals(this.subLevel.getUniqueId())) {
                 shouldClearFog = true;
             }

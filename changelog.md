@@ -2,6 +2,13 @@
 
 ## [3.4.10]
 
+### Performance & Optimizations
+- Improved FPS around boats and submarines, up to 24% on large ships in our tests, with the same picture
+- Onboard Computers cost about half as much to render
+- Light halos from the Vortex Engine are only computed where there is light, and moving lights are no longer sent to the graphics card when nothing changed
+- Water culling skips the layers that have nothing to hide, and keeps its volume when a block change leaves the shape of the hold as it was
+- Decompression Chambers in the open no longer search the same space once per side, which lowers the server load
+
 ### Bug Fixes
 - Fixed a crash when loading a world with mods that check the water around a player being created, such as Dragon Survival (#173)
 - Fixed top slabs, open trapdoors and waterlogged blocks in an intact hull letting the sea in with progressive flooding (#175)
@@ -11,6 +18,8 @@
 - Fixed Particle Rain ripples showing inside dry holds (#176)
 - Fixed the surface label drawn over the submarine on the Onboard Computer (#171)
 - Fixed Vortex reading the depth buffer it draws on, which could leave a ghost of the pause menu underwater (#164)
+- Fixed the sea being cut block by block for a moment when joining a world with a boat or when a boat falls into the water
+- Fixed boat-shaped holes left in the sea after leaving and rejoining a world
 
 ## [3.4.9]
 

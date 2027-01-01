@@ -15,6 +15,7 @@ import org.lwjgl.opengl.GL30;
 import org.lwjgl.system.MemoryUtil;
 
 import java.nio.ByteBuffer;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
@@ -60,6 +61,9 @@ public class ShadowGrid {
     private static byte[] builtCells;
     private static byte[] builtEmission;
     private static int[] injected = new int[256];
+    private static int[] injectedColors = new int[256];
+    private static int[] wanted = new int[256];
+    private static int[] wantedColors = new int[256];
     private static int injectedCount;
     private static int originX, originY, originZ;
     private static boolean ready;
@@ -196,20 +200,8 @@ public class ShadowGrid {
         if (!hasField() || injectedCount == 0 && lights.isEmpty())
             return 0;
 
-        VeilUploadGuard.reset();
-        GL11.glPixelStorei(GL11.GL_UNPACK_ALIGNMENT, 1);
-        GL11.glBindTexture(GL12.GL_TEXTURE_3D, emissionTexture);
-
-        int writes = injectedCount;
+        int count = 0;
         frameBox = null;
-
-        for (int i = 0; i < injectedCount; i++) {
-            int index = injected[i] * 4;
-            write(injected[i], (builtEmission[index] & 255) << 24 | (builtEmission[index + 1] & 255) << 16
-                    | (builtEmission[index + 2] & 255) << 8 | builtEmission[index + 3] & 255);
-        }
-
-        injectedCount = 0;
 
         for (Light light : lights) {
             int cx = Mth.floor(light.x()) - originX;
@@ -220,14 +212,39 @@ public class ShadowGrid {
 
             frameBox = Box.union(frameBox, Box.around(cx, cy, cz, 16, SIZE));
             int index = cx + cy * SIZE + cz * SIZE * SIZE;
-            if (builtCells[index * 4 + 3] == (byte) 255 || injectedCount == injected.length)
+            if (builtCells[index * 4 + 3] == (byte) 255 || count == wanted.length)
                 continue;
 
-            write(index, pack(light.red(), light.green(), light.blue(), light.radius(), light.intensity(),
-                    light.behavior()));
-            injected[injectedCount++] = index;
-            writes++;
+            wanted[count] = index;
+            wantedColors[count++] = pack(light.red(), light.green(), light.blue(), light.radius(), light.intensity(),
+                    light.behavior());
         }
+
+        if (Arrays.equals(wanted, 0, count, injected, 0, injectedCount)
+                && Arrays.equals(wantedColors, 0, count, injectedColors, 0, injectedCount))
+            return 0;
+
+        VeilUploadGuard.reset();
+        GL11.glPixelStorei(GL11.GL_UNPACK_ALIGNMENT, 1);
+        GL11.glBindTexture(GL12.GL_TEXTURE_3D, emissionTexture);
+
+        for (int i = 0; i < injectedCount; i++) {
+            int index = injected[i] * 4;
+            write(injected[i], (builtEmission[index] & 255) << 24 | (builtEmission[index + 1] & 255) << 16
+                    | (builtEmission[index + 2] & 255) << 8 | builtEmission[index + 3] & 255);
+        }
+
+        for (int i = 0; i < count; i++)
+            write(wanted[i], wantedColors[i]);
+
+        int writes = injectedCount + count;
+        int[] cells = injected;
+        int[] colors = injectedColors;
+        injected = wanted;
+        injectedColors = wantedColors;
+        injectedCount = count;
+        wanted = cells;
+        wantedColors = colors;
 
         GL11.glBindTexture(GL12.GL_TEXTURE_3D, 0);
         GL11.glPixelStorei(GL11.GL_UNPACK_ALIGNMENT, 4);

@@ -25,6 +25,7 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
+import com.maxenonyme.createsubmarine.submarine.client.renderer.CameraPocket;
 import com.maxenonyme.createsubmarine.submarine.client.renderer.PressureGogglesModel;
 import com.maxenonyme.createsubmarine.submarine.client.renderer.WaterOcclusionLayers;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -177,6 +178,7 @@ public class CreateSubmarineClient {
                 .addListener(SonarView::onFrameEnd);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             SubLevelCrackRenderer.clearAll();
+            CameraPocket.newFrame();
             LightFailure.clear(true);
             SubLevelRegistry.clearAll();
             CompartmentTracker.clearAll();

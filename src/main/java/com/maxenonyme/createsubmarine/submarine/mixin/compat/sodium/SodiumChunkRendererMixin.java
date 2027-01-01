@@ -9,12 +9,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 @Pseudo
 @Mixin(targets = "net.caffeinemc.mods.sodium.client.render.chunk.ShaderChunkRenderer", remap = false)
 public abstract class SodiumChunkRendererMixin {
 
     private static Field createsubmarine$activeProgramField;
+    private static Method createsubmarine$handle;
+    private static Method createsubmarine$translucent;
     private static boolean createsubmarine$lookupFailed;
 
     @Inject(method = "begin", at = @At("TAIL"), remap = false, require = 0)
@@ -39,8 +42,14 @@ public abstract class SodiumChunkRendererMixin {
             if (program == null)
                 return;
 
-            int handle = (int) program.getClass().getMethod("handle").invoke(program);
-            boolean translucent = (boolean) pass.getClass().getMethod("isTranslucent").invoke(pass);
+            if (createsubmarine$handle == null || !createsubmarine$handle.getDeclaringClass().isInstance(program))
+                createsubmarine$handle = program.getClass().getMethod("handle");
+            if (createsubmarine$translucent == null
+                    || !createsubmarine$translucent.getDeclaringClass().isInstance(pass))
+                createsubmarine$translucent = pass.getClass().getMethod("isTranslucent");
+
+            int handle = (int) createsubmarine$handle.invoke(program);
+            boolean translucent = (boolean) createsubmarine$translucent.invoke(pass);
             SodiumWaterOcclusionBridge.applyToProgram(handle, translucent);
         } catch (ReflectiveOperationException e) {
             createsubmarine$lookupFailed = true;

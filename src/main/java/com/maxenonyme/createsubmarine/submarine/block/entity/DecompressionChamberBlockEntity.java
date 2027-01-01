@@ -174,22 +174,23 @@ public class DecompressionChamberBlockEntity extends BlockEntity {
 
     private Set<BlockPos> findVanillaRoom() {
         Direction front = getBlockState().getValue(DecompressionChamberBlock.FACING);
-        Set<BlockPos> room = floodVanilla(worldPosition.relative(front));
+        Set<BlockPos> visited = new HashSet<>();
+        Set<BlockPos> room = floodVanilla(worldPosition.relative(front), visited);
         if (room != null)
             return room;
 
         for (Direction dir : getHolesFaces()) {
             if (dir == front)
                 continue;
-            room = floodVanilla(worldPosition.relative(dir));
+            room = floodVanilla(worldPosition.relative(dir), visited);
             if (room != null)
                 return room;
         }
         return null;
     }
 
-    private Set<BlockPos> floodVanilla(BlockPos start) {
-        if (!insideWorld(start))
+    private Set<BlockPos> floodVanilla(BlockPos start, Set<BlockPos> visited) {
+        if (visited.contains(start) || !insideWorld(start))
             return null;
         HullSeal.Shape startShape = HullSeal.of(level.getBlockState(start));
         if (!startShape.passable())
@@ -199,6 +200,7 @@ public class DecompressionChamberBlockEntity extends BlockEntity {
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         BlockPos origin = start.immutable();
         inside.add(origin);
+        visited.add(origin);
         queue.add(origin);
 
         while (!queue.isEmpty()) {
@@ -219,6 +221,7 @@ public class DecompressionChamberBlockEntity extends BlockEntity {
                     return null;
                 BlockPos cell = next.immutable();
                 inside.add(cell);
+                visited.add(cell);
                 queue.add(cell);
             }
         }

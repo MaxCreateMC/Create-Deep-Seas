@@ -62,6 +62,7 @@ public class SubmarineWaterCullBuffer {
     });
 
     private static final Map<UUID, WaterOcclusionRegion> regions = new HashMap<>();
+    private static final Map<UUID, Set<BlockPos>> regionCells = new HashMap<>();
     private static final Map<UUID, Integer> tickets = new ConcurrentHashMap<>();
     private static final Map<UUID, Vector3d> lastClientPose = new ConcurrentHashMap<>();
     private static final Map<UUID, Collection<BlockPos>> lastBlocks = new HashMap<>();
@@ -170,6 +171,7 @@ public class SubmarineWaterCullBuffer {
         AABB stale = CompartmentTracker.getWorldAABB(id);
         WaterOcclusionContainer<?> occlusion = WaterOcclusionContainer.getContainer(mc.level);
         WaterOcclusionRegion region = regions.remove(id);
+        regionCells.remove(id);
 
         if (region != null && occlusion != null)
             occlusion.removeRegion(region);
@@ -239,6 +241,9 @@ public class SubmarineWaterCullBuffer {
 
     private static void repairFallbackHoles(Minecraft mc) {
         for (Long section : List.copyOf(SodiumWaterOcclusionBridge.FALLBACK_HOLES)) {
+            if (!mc.levelRenderer.isSectionCompiled(SectionPos.of(section).origin()))
+                continue;
+
             SodiumWaterOcclusionBridge.FALLBACK_HOLES.remove(section);
             mc.levelRenderer.setSectionDirty(SectionPos.x(section), SectionPos.y(section), SectionPos.z(section));
         }
@@ -299,6 +304,7 @@ public class SubmarineWaterCullBuffer {
 
             if (blocks == null || blocks.isEmpty()) {
                 WaterOcclusionRegion old = regions.remove(id);
+                regionCells.remove(id);
                 if (old != null)
                     container.removeRegion(old);
                 lastBlocks.remove(id);
@@ -319,6 +325,9 @@ public class SubmarineWaterCullBuffer {
             boolean placed = subLevel != null && subLevel.getPlot() != null;
             PlotSnapshot plot = placed ? new PlotSnapshot(subLevel.getPlot()) : null;
             Pose3d pose = placed ? new Pose3d(subLevel.logicalPose()) : null;
+            WaterOcclusionRegion shown = regions.get(id);
+            boolean live = shown != null && container.getRegions().contains(shown);
+            Set<BlockPos> cells = live ? regionCells.get(id) : null;
 
             WORKER.execute(() -> {
                 if (tickets.get(id) != ticket)
@@ -328,15 +337,18 @@ public class SubmarineWaterCullBuffer {
                 Set<BlockPos> filtered = placed
                         ? filterToCubes(level, plot, pose, solid, blocks)
                         : new HashSet<>(blocks);
-                BoundedBitVolume3i volume = wet && !filtered.isEmpty() ? BoundedBitVolume3i.fromBlocks(filtered) : null;
+                boolean keep = wet && filtered.equals(cells);
+                BoundedBitVolume3i volume = wet && !keep && !filtered.isEmpty()
+                        ? BoundedBitVolume3i.fromBlocks(filtered)
+                        : null;
 
-                mc.execute(() -> apply(level, id, ticket, blocks, changed, filtered, volume));
+                mc.execute(() -> apply(level, id, ticket, blocks, changed, filtered, volume, keep));
             });
         });
     }
 
     private static void apply(ClientLevel level, UUID id, int ticket, Collection<BlockPos> blocks, boolean changed,
-            Set<BlockPos> filtered, BoundedBitVolume3i volume) {
+            Set<BlockPos> filtered, BoundedBitVolume3i volume, boolean keep) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != level || tickets.get(id) != ticket)
             return;
@@ -345,9 +357,13 @@ public class SubmarineWaterCullBuffer {
         if (container == null)
             return;
 
-        WaterOcclusionRegion old = regions.remove(id);
-        if (old != null)
-            container.removeRegion(old);
+        if (!keep) {
+            WaterOcclusionRegion old = regions.remove(id);
+            regionCells.remove(id);
+            if (old != null)
+                container.removeRegion(old);
+        }
+
         lastBlocks.put(id, blocks);
 
         if (changed) {
@@ -362,8 +378,10 @@ public class SubmarineWaterCullBuffer {
             return;
 
         WaterOcclusionRegion region = container.addRegion(volume);
-        if (region != null)
+        if (region != null) {
             regions.put(id, region);
+            regionCells.put(id, filtered);
+        }
     }
 
     private static final Direction[] AROUND = { Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST,

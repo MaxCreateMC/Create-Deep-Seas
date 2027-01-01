@@ -62,6 +62,9 @@ public class LightVolumes {
     private static float fadeRange = 64;
     private static List<Light> movingAll = List.of();
     private static int anchorX, anchorY, anchorZ;
+    private static List<Light> uploaded = List.of();
+    private static long uploadedSection;
+    private static int uploadedTuning;
     private static boolean drawn;
 
     public static void onRegisterShaders(RegisterShadersEvent event) {
@@ -205,7 +208,12 @@ public class LightVolumes {
 
         movingLights = beams;
         movingCount = beams.size();
-        movingBuffer = upload(movingBuffer, beams);
+        if (section != uploadedSection || Tuning.applied() != uploadedTuning || !beams.equals(uploaded)) {
+            movingBuffer = upload(movingBuffer, beams);
+            uploaded = beams;
+            uploadedSection = section;
+            uploadedTuning = Tuning.applied();
+        }
         return spread;
     }
 

@@ -137,6 +137,7 @@ public class Atmosphere {
         shader.safeGetUniform("ShadowGrid").set(LightVolumes.SHADOW_UNIT);
         shader.safeGetUniform("GridOffset").set(Mth.floor(eye.x) - ShadowGrid.originX(),
                 Mth.floor(eye.y) - ShadowGrid.originY(), Mth.floor(eye.z) - ShadowGrid.originZ());
+        LightField.setGlowBounds(shader);
         if (field)
             LightField.setGrid(shader, eye.x, eye.y, eye.z);
 

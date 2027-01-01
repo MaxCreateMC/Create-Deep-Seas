@@ -27,6 +27,8 @@
         { "name": "Motes", "type": "float", "count": 1, "values": [ 0.0 ] },
         { "name": "Blocky", "type": "float", "count": 1, "values": [ 0.0 ] },
         { "name": "BeamCount", "type": "int", "count": 1, "values": [ 0 ] },
+        { "name": "GlowMin", "type": "float", "count": 3, "values": [ -4096.0, -4096.0, -4096.0 ] },
+        { "name": "GlowMax", "type": "float", "count": 3, "values": [ 4096.0, 4096.0, 4096.0 ] },
         { "name": "FieldReady", "type": "float", "count": 1, "values": [ 1.0 ] },
         { "name": "MoteDensity", "type": "float", "count": 1, "values": [ 1.0 ] },
         { "name": "GameTime", "type": "float", "count": 1, "values": [ 0.0 ] },

@@ -1,12 +1,12 @@
 package com.maxenonyme.createsubmarine.submarine.mixin.compat.sable;
 
+import com.maxenonyme.createsubmarine.submarine.client.renderer.CameraPocket;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.mixinhelpers.sublevel_render.vanilla.VanillaSubLevelBlockEntityRenderer;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
 import dev.ryanhcode.sable.sublevel.SubLevel;
-import dev.ryanhcode.sable.sublevel.water_occlusion.WaterOcclusionContainer;
 import dev.ryanhcode.sable.sublevel.water_occlusion.WaterOcclusionRegion;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderBuffers;
@@ -35,10 +35,7 @@ public abstract class SableSubLevelBEFogMixin {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null)
             return;
-        WaterOcclusionContainer<?> container = WaterOcclusionContainer.getContainer(mc.level);
-        if (container == null)
-            return;
-        WaterOcclusionRegion region = container.getOccludingRegion(mc.gameRenderer.getMainCamera().getPosition());
+        WaterOcclusionRegion region = CameraPocket.region(mc.level);
         if (region == null)
             return;
         SubLevel cameraSub = Sable.HELPER.getContaining(mc.level, region.getVolume().getMinBlockPos());
