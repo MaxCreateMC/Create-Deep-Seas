@@ -587,17 +587,24 @@ public class CommandSubRenderer implements BlockEntityRenderer<CommandSubBlockEn
 
             float len = d % 10 == 0 ? 7 : d % 5 == 0 ? 4.5f : 2;
             fill(ms, buffer, AXIS_X - len, y - 0.3f, AXIS_X, y + 0.3f, 0.5f, d % 5 == 0 ? LINE : BUTTON, light);
-            if (d % 10 == 0 && y > TAPE_TOP + 3 && y < TAPE_BOTTOM - 3)
+            if (d % 10 == 0 && y > TAPE_TOP + 3 && y < TAPE_BOTTOM - 3 && Math.abs(y - CENTER_Y) > 8)
                 text(ms, buffer, font, Integer.toString(d), AXIS_X - 9, y - 2.2f, 0.55f, INK, light, false, true);
         }
 
+        RenderType diagram = CommandSubDiagram.textureFor(be);
         float surfaceY = tapeY(0, depth);
         if (surfaceY >= TAPE_TOP && surfaceY <= TAPE_BOTTOM) {
             for (float x = 48; x < 124; x += 4)
                 fill(ms, buffer, x, surfaceY - 0.3f, x + 2, surfaceY + 0.3f, 0.6f, LINE, light);
 
+            float iconTop = diagram != null ? DIAGRAM[1] : CENTER_Y - 5.5f;
+            float iconBottom = diagram != null ? DIAGRAM[3] : CENTER_Y + 2.5f;
+            float labelY = surfaceY <= CENTER_Y ? Math.min(surfaceY, iconTop) - 5 : Math.max(surfaceY, iconBottom) + 1;
+            if (labelY < 19)
+                labelY = Math.max(surfaceY + 1, 19);
+
             text(ms, buffer, font, tr("create_submarine.command_sub.surface"),
-                    123, surfaceY - 5, 0.5f, INK, light, false, true);
+                    123, labelY, 0.5f, INK, light, false, true);
         }
 
         float targetY = tapeY(be.activeTarget(), depth);
@@ -608,7 +615,6 @@ public class CommandSubRenderer implements BlockEntityRenderer<CommandSubBlockEn
             fill(ms, buffer, AXIS_X + 0.6f, targetY - 2.5f, AXIS_X + 4, targetY + 2.5f, 0.7f, INK, light);
         }
 
-        RenderType diagram = CommandSubDiagram.textureFor(be);
         if (diagram != null) {
             fill(ms, buffer, AXIS_X + 4, CENTER_Y - 0.4f, DIAGRAM[0], CENTER_Y + 0.4f, 0.8f, LINE, light);
             picture(ms, buffer.getBuffer(diagram), DIAGRAM, 0.9f, light);
