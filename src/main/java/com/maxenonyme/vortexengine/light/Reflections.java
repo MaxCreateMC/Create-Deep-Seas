@@ -2,6 +2,7 @@ package com.maxenonyme.vortexengine.light;
 
 import com.maxenonyme.createsubmarine.CreateSubmarine;
 import com.maxenonyme.vortexengine.VortexConfig;
+import com.maxenonyme.vortexengine.mist.MistRenderer;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -66,6 +67,7 @@ public class Reflections {
         boolean underwater = camera.getFluidInCamera() == FogType.WATER;
         float skyLight = underwater ? 0 : level.getBrightness(LightLayer.SKY, BlockPos.containing(position)) / 15f;
 
+        int surfaceDepth = MistRenderer.copyDepth(surface);
         surface.bindWrite(true);
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
@@ -75,9 +77,9 @@ public class Reflections {
                 fabulous ? GlStateManager.SourceFactor.ONE : GlStateManager.SourceFactor.ZERO,
                 fabulous ? GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA : GlStateManager.DestFactor.ONE);
 
-        shader.setSampler("SurfaceDepth", surface.getDepthTextureId());
+        shader.setSampler("SurfaceDepth", surfaceDepth);
         shader.setSampler("OpaqueDepth", fabulous ? main.getDepthTextureId() : OpaqueDepth.texture());
-        shader.setSampler("SceneDepth", main.getDepthTextureId());
+        shader.setSampler("SceneDepth", fabulous ? main.getDepthTextureId() : surfaceDepth);
         shader.setSampler("SceneSampler", copy.getColorTextureId());
 
         shader.safeGetUniform("Projection").set(event.getProjectionMatrix());
