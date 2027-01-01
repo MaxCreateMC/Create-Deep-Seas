@@ -11,8 +11,10 @@ import dev.ryanhcode.sable.companion.math.Pose3dc;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
@@ -310,8 +312,10 @@ public class CompartmentTracker {
 
         if (sub instanceof SubLevel sl) {
             expirePlugs(id, sl, result.components());
-            if (sl.getLevel() != null && !sl.getLevel().isClientSide)
+            if (sl.getLevel() != null && !sl.getLevel().isClientSide) {
                 BreachLedger.changed(id, plugs(id));
+                wringHull(id, sl.getLevel(), result.components());
+            }
         }
 
         rebuildUnionsAndPush(id, result.components());
@@ -661,6 +665,37 @@ public class CompartmentTracker {
         }
 
         return false;
+    }
+
+    private static void wringHull(UUID id, Level level, List<CompartmentDetector.Component> comps) {
+        Set<BlockPos> compromised = COMPROMISED_ANCHORS.getOrDefault(id, Set.of());
+
+        for (CompartmentDetector.Component comp : comps) {
+            if (!comp.sealed() || compromised.contains(comp.anchor()) || isSunken(id, comp.anchor())
+                    || isBreached(id, comp))
+                continue;
+
+            boolean soaked = false;
+            for (BlockPos pos : comp.hull()) {
+                BlockState state = level.getBlockState(pos);
+                if (!state.hasProperty(BlockStateProperties.WATERLOGGED)
+                        || !state.getValue(BlockStateProperties.WATERLOGGED) || !opensOutward(id, pos))
+                    continue;
+
+                level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, false),
+                        Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                soaked = true;
+            }
+            if (!soaked)
+                continue;
+
+            for (BlockPos pos : comp.internal()) {
+                BlockState state = level.getBlockState(pos);
+                if (state.is(Blocks.WATER) && !state.getFluidState().isSource())
+                    level.setBlock(pos, Blocks.AIR.defaultBlockState(),
+                            Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
     }
 
     private static boolean leaks(UUID id, BlockPos pos, HullSeal.Shape shape) {
