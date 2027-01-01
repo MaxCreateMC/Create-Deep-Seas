@@ -2,6 +2,7 @@ package com.maxenonyme.createsubmarine.submarine.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.maxenonyme.createsubmarine.submarine.client.renderer.CameraPocket;
 import com.maxenonyme.createsubmarine.submarine.client.renderer.WaterOcclusionLayers;
 import com.maxenonyme.createsubmarine.submarine.compartment.CompartmentTracker;
 import com.mojang.blaze3d.pipeline.RenderTarget;
@@ -29,6 +30,7 @@ public class LevelRendererMixin {
             GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f modelView, Matrix4f projection,
             CallbackInfo ci) {
 
+        CameraPocket.newFrame();
         WaterOcclusionLayers.reset();
         if (!WaterOcclusionRenderer.isEnabled())
             return;

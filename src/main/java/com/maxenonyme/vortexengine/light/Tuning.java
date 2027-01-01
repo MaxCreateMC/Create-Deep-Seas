@@ -22,6 +22,10 @@ class Tuning {
         return VortexConfig.ANIMATED_LIGHTS.get() ? behavior : 0;
     }
 
+    static int applied() {
+        return applied;
+    }
+
     static void refresh() {
         int current = Objects.hash(VortexConfig.REACH.get(), VortexConfig.SATURATION.get(),
                 VortexConfig.ANIMATED_LIGHTS.get(), VortexConfig.ALL_BLOCKS.get());

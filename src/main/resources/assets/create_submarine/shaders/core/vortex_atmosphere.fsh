@@ -23,6 +23,8 @@ uniform float MistScatter;
 uniform float Motes;
 uniform float Blocky;
 uniform int BeamCount;
+uniform vec3 GlowMin;
+uniform vec3 GlowMax;
 uniform float FieldReady;
 uniform float MoteDensity;
 uniform float GameTime;
@@ -247,6 +249,19 @@ void main() {
     float scene = depth >= 1.0 ? 1.0e6 : length(worldAt(uv, depth) - eye);
     float limit = min(scene, REACH);
     float time = GameTime * 1200.0;
+    float from = 0.0;
+
+    if (Shafts <= 0.0 && MistCount == 0 && Motes < 0.5) {
+        vec3 slope = mix(ray, vec3(0.00001), lessThan(abs(ray), vec3(0.00001)));
+        vec3 grid = eye + CameraFract + vec3(GridOffset);
+        vec3 low = (GlowMin - grid) / slope;
+        vec3 high = (GlowMax - grid) / slope;
+        vec3 enter = min(low, high);
+        vec3 leave = max(low, high);
+        from = max(max(enter.x, enter.y), enter.z);
+        float until = min(min(leave.x, leave.y), leave.z);
+        limit = from < until ? clamp(until, 0.0, limit) : 0.0;
+    }
 
     vec3 start = CameraFract + eye;
     vec3 corner = floor(start);
@@ -267,7 +282,7 @@ void main() {
         float end = min(next, limit);
         float span = end - travelled;
 
-        if (span > 0.0) {
+        if (span > 0.0 && end > from) {
             vec3 point = eye + ray * ((travelled + end) * 0.5);
             float fogged = 1.0 - smoothstep(FogStart, FogEnd, travelled);
             vec3 glow = GlowFog > 0.0 || MistCount > 0 ? glowAt(point) : vec3(0.0);

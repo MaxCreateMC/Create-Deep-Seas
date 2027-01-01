@@ -1,5 +1,6 @@
 package com.maxenonyme.createsubmarine.submarine.mixin;
 
+import com.maxenonyme.createsubmarine.submarine.client.renderer.CameraPocket;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.ryanhcode.sable.sublevel.water_occlusion.WaterOcclusionContainer;
@@ -27,9 +28,7 @@ public class EntityPocketFogMixin {
         if (mc.level == null)
             return;
         WaterOcclusionContainer<?> container = WaterOcclusionContainer.getContainer(mc.level);
-        if (container == null)
-            return;
-        if (container.getOccludingRegion(mc.gameRenderer.getMainCamera().getPosition()) == null)
+        if (container == null || CameraPocket.region(mc.level) == null)
             return;
         if (!container.isOccluded(entity.position()))
             return;

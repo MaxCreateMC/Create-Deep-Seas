@@ -1,6 +1,8 @@
 package com.maxenonyme.createsubmarine.submarine.block.entity.renderer;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.locale.Language;
 import com.maxenonyme.createsubmarine.submarine.block.CommandSubBlock;
@@ -146,6 +148,10 @@ public class CommandSubRenderer implements BlockEntityRenderer<CommandSubBlockEn
         ms.pushPose();
         ms.mulPose(canvasToBlock(be.getBlockState()));
 
+        boolean home = be.page < 1 || be.page > 3;
+        if (home)
+            labels = new ArrayList<>();
+
         drawArrow(PREV, "<", hovered == CommandSubClientHandler.PREV, ms, buffer, font, light);
         drawArrow(NEXT, ">", hovered == CommandSubClientHandler.NEXT, ms, buffer, font, light);
 
@@ -213,6 +219,11 @@ public class CommandSubRenderer implements BlockEntityRenderer<CommandSubBlockEn
             String docked = tr("create_submarine.command_sub.docked." + (be.syncedDock == 1 ? "lead" : "follow"));
             text(ms, buffer, font, docked, 123, 18, 0.5f, INK, light, false, true);
         }
+
+        List<Label> waiting = labels;
+        labels = null;
+        for (Label label : waiting)
+            draw(label, ms, buffer, font, light);
 
         ms.popPose();
     }
@@ -701,6 +712,10 @@ public class CommandSubRenderer implements BlockEntityRenderer<CommandSubBlockEn
         vc.addVertex(pose, x1, y0, z).setColor(argb).setLight(light);
     }
 
+    private record Label(String text, float x, float y, float scale, int color) {
+    }
+
+    private static List<Label> labels;
     private static final Map<String, String> LABELS = new HashMap<>();
     private static Language labelsFor;
 
@@ -723,10 +738,20 @@ public class CommandSubRenderer implements BlockEntityRenderer<CommandSubBlockEn
             int color, int light, boolean centered, boolean rightAligned) {
         float width = font.width(s) * scale;
         float left = centered ? x - width / 2 : rightAligned ? x - width : x;
+        Label label = new Label(s, left, y, scale, color);
+
+        if (labels != null)
+            labels.add(label);
+        else
+            draw(label, ms, buffer, font, light);
+    }
+
+    private static void draw(Label label, PoseStack ms, MultiBufferSource buffer, Font font, int light) {
         ms.pushPose();
-        ms.translate(left, y, 1.5f);
-        ms.scale(scale, scale, 1);
-        font.drawInBatch(s, 0, 0, color, false, ms.last().pose(), buffer, Font.DisplayMode.POLYGON_OFFSET, 0, light);
+        ms.translate(label.x, label.y, 1.5f);
+        ms.scale(label.scale, label.scale, 1);
+        font.drawInBatch(label.text, 0, 0, label.color, false, ms.last().pose(), buffer,
+                Font.DisplayMode.POLYGON_OFFSET, 0, light);
         ms.popPose();
     }
 

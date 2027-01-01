@@ -169,9 +169,15 @@ public class SodiumWaterOcclusionBridge {
             return;
         }
 
-        boolean bound = WaterOcclusionRenderer.isEnabled() && bind(u);
+        boolean enabled = WaterOcclusionRenderer.isEnabled();
+        boolean bound = enabled && bind(u);
         GL20.glUniform1f(u.enabled, bound ? 1.0f : 0.0f);
-        setPixelPerfect(bound);
+        setPixelPerfect(bound || enabled && noHulls());
+    }
+
+    private static boolean noHulls() {
+        return ((WaterOcclusionRendererAccessor) (Object) SableClient.WATER_OCCLUSION_RENDERER)
+                .createsubmarine$getRegions().isEmpty();
     }
 
 //ne fonctionne pas sur la version alpha 0.9.3 :(

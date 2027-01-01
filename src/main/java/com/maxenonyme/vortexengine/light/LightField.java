@@ -40,6 +40,7 @@ public class LightField {
     private static boolean ready;
     private static Box box;
     private static Box stale;
+    private static Box drawn;
     private static int staleFrames;
 
     public static void onRegisterShaders(RegisterShadersEvent event) {
@@ -118,6 +119,7 @@ public class LightField {
 
         box = Box.union(box, ShadowGrid.litBox());
         Box region = staleFrames > 0 ? Box.union(box, stale) : box;
+        drawn = region;
         mode = wanted;
         originX = ShadowGrid.originX();
         originY = ShadowGrid.originY();
@@ -184,6 +186,25 @@ public class LightField {
         shader.safeGetUniform("FieldMode").set((float) mode);
         shader.safeGetUniform("GridOffset").set(Mth.floor(cameraX) - originX, Mth.floor(cameraY) - originY,
                 Mth.floor(cameraZ) - originZ);
+    }
+
+    public static void setGlowBounds(ShaderInstance shader) {
+        if (!ready || drawn == null) {
+            shader.safeGetUniform("GlowMin").set(0f, 0f, 0f);
+            shader.safeGetUniform("GlowMax").set(0f, 0f, 0f);
+            return;
+        }
+
+        shader.safeGetUniform("GlowMin").set(lowEdge(drawn.minX()), lowEdge(drawn.minY()), lowEdge(drawn.minZ()));
+        shader.safeGetUniform("GlowMax").set(highEdge(drawn.maxX()), highEdge(drawn.maxY()), highEdge(drawn.maxZ()));
+    }
+
+    private static float lowEdge(int edge) {
+        return edge <= 1 ? -4096 : edge - 1;
+    }
+
+    private static float highEdge(int edge) {
+        return edge >= SIZE - 1 ? 4096 : edge + 1;
     }
 
     private static void create() {

@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL30;
 import org.lwjgl.opengl.GL32;
 
@@ -26,6 +27,7 @@ public class WaterOcclusionLayers {
     private static final int LAYERS = 4;
 
     private static ShaderInstance shader;
+    private static final int[] queries = new int[LAYERS];
     private static int closeBuffer, farBuffer;
     private static int closeTexture, farTexture, depthTexture;
     private static int width, height;
@@ -92,12 +94,24 @@ public class WaterOcclusionLayers {
         clear(closeBuffer, inside ? 0f : 1f);
         clear(farBuffer, 1f);
 
+        boolean conditional = false;
+
         for (int layer = 0; layer < LAYERS; layer++) {
-            if (layer > 0 || !inside)
+            if (layer > 0 || !inside) {
+                GL15.glBeginQuery(GL15.GL_SAMPLES_PASSED, queries[layer]);
                 draw(regions, closeBuffer, farTexture, layer, layer - 1, GL11.GL_BACK, modelView, projection);
+                GL15.glEndQuery(GL15.GL_SAMPLES_PASSED);
+
+                if (conditional)
+                    GL30.glEndConditionalRender();
+                GL30.glBeginConditionalRender(queries[layer], GL30.GL_QUERY_WAIT);
+                conditional = true;
+            }
 
             draw(regions, farBuffer, closeTexture, layer, layer, GL11.GL_FRONT, modelView, projection);
         }
+
+        GL30.glEndConditionalRender();
 
         GL11.glDisable(GL32.GL_DEPTH_CLAMP);
         GL11.glCullFace(GL11.GL_BACK);
@@ -141,6 +155,7 @@ public class WaterOcclusionLayers {
             closeTexture = GlStateManager._genTexture();
             farTexture = GlStateManager._genTexture();
             depthTexture = GlStateManager._genTexture();
+            GL15.glGenQueries(queries);
         }
 
         store(closeTexture, GL30.GL_RGBA32F, GL11.GL_RGBA);
