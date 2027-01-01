@@ -258,6 +258,13 @@ public class FloodSystem {
                 }
             }
 
+            if (holed(level, c, open, ventOf, solid, plugs)) {
+                inside.addAll(open);
+                open.clear();
+                vents.clear();
+                ventOf.clear();
+            }
+
             Map<BlockPos, BlockPos> mouthOf = new LinkedHashMap<>();
             for (BlockPos p : inside) {
                 for (Direction dir : Direction.values()) {
@@ -277,6 +284,24 @@ public class FloodSystem {
             out.add(domain);
         }
         return out;
+    }
+
+    private static boolean holed(ServerLevel level, CompartmentDetector.Component comp, List<BlockPos> open,
+            Map<BlockPos, BlockPos> ventOf, Set<BlockPos> solid, Set<BlockPos> plugs) {
+        for (BlockPos p : open) {
+            if (level.getBlockState(p).is(Blocks.WATER))
+                return true;
+
+            for (Direction dir : Direction.values()) {
+                BlockPos n = p.relative(dir);
+                if (comp.internal().contains(n) || n.equals(ventOf.get(p)))
+                    continue;
+                if (plugs.contains(n) || !solid.contains(n) && opens(level, solid, p, dir))
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     private static boolean opens(ServerLevel level, Set<BlockPos> solid, BlockPos pos, Direction dir) {
