@@ -4,6 +4,7 @@ import com.maxenonyme.highseas.sail.BoatClassifier;
 import com.maxenonyme.highseas.sail.FurlState;
 import com.maxenonyme.highseas.sail.RudderDetector;
 import com.maxenonyme.highseas.sail.SailDetector;
+import com.maxenonyme.highseas.sail.SailForce;
 import com.maxenonyme.highseas.sail.SailGroup;
 import com.maxenonyme.highseas.wind.WindManager;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
@@ -94,6 +95,7 @@ public class SailShaderState {
         List<SailBox> sails;
         Vec3 rudder;
         long lastScan;
+        double heading;
         List<DecayingSailBox> decaying = new ArrayList<>();
         
         SailData(List<SailBox> sails, Vec3 rudder, long lastScan) {
@@ -170,15 +172,11 @@ public class SailShaderState {
         Vector3d keel;
         if (root != null && root != sub) {
             SailData rootData = lookup(root);
-            BoundingBox3ic rbb = root.getPlot() != null ? root.getPlot().getBoundingBox() : null;
-            boolean square = rbb != null && (rbb.maxX() - rbb.minX()) == (rbb.maxZ() - rbb.minZ());
-            if (rootData.rudder == null && square) {
-                keel = sailDir(rot, activeSails);
-            } else {
-                keel = forward(root, root.logicalPose().orientation(), rootData.sails, rootData.rudder);
-            }
+            Vector3d push = supportPush(root.logicalPose().orientation(), rootData.sails)
+                    .add(supportPush(rot, activeSails));
+            keel = forward(root, rootData, push);
         } else {
-            keel = forward(sub, rot, activeSails, data.rudder);
+            keel = forward(sub, data, supportPush(rot, activeSails));
         }
         if (keel == null) {
             keel = sailDir(rot, activeSails);
@@ -264,8 +262,40 @@ public class SailShaderState {
         return dir;
     }
 
-    private static Vector3d forward(ClientSubLevel sub, Quaterniondc rot, List<SailBox> sails, Vec3 rudder) {
-        return sailDir(rot, sails);
+    private static Vector3d supportPush(Quaterniondc rot, List<SailBox> sails) {
+        Vector3d push = new Vector3d();
+        for (SailBox b : sails)
+            push.add(rot.transform(new Vector3d(b.axisX, b.axisY, b.axisZ)).mul(-b.supportSign * b.area));
+        return push;
+    }
+
+    private static Vector3d forward(ClientSubLevel sub, SailData data, Vector3d push) {
+        if (sub.getPlot() == null)
+            return null;
+
+        BoundingBox3ic bb = sub.getPlot().getBoundingBox();
+        int spanX = bb.maxX() - bb.minX();
+        int spanZ = bb.maxZ() - bb.minZ();
+        Quaterniondc rot = sub.logicalPose().orientation();
+        if (data.rudder != null) {
+            Vec3 center = new Vec3((bb.minX() + bb.maxX() + 1) * 0.5, 0.0, (bb.minZ() + bb.maxZ() + 1) * 0.5);
+            return SailForce.forward(rot, data.rudder, center, spanX, spanZ, List.of());
+        }
+
+        Vector3d axis = rot.transform(spanX >= spanZ ? new Vector3d(1, 0, 0) : new Vector3d(0, 0, 1));
+        axis.y = 0;
+        if (axis.lengthSquared() < 1.0e-9)
+            return null;
+        axis.normalize();
+
+        double sign = push.dot(axis);
+        if (Math.abs(sign) < 1.0e-6) {
+            double speed = new Vector3d(sub.logicalPose().position()).sub(sub.lastPose().position()).dot(axis);
+            if (Math.abs(speed) > 0.01)
+                data.heading = Math.signum(speed);
+            sign = data.heading;
+        }
+        return sign < 0 ? axis.negate() : axis;
     }
 
     private static Vec3 windBulge(SailBox b, Pose3dc renderPose, Quaterniondc rot, ClientLevel level, Vector3d keel, double decayFactor) {
@@ -305,14 +335,14 @@ public class SailShaderState {
 
         fill *= decayFactor;
 
+        double along = keel == null ? 0.0 : worldNormal.x * keel.x + worldNormal.z * keel.z;
         Vector3d bulgeDir;
         if (b.supportSign != 0) {
             bulgeDir = new Vector3d(b.axisX, b.axisY, b.axisZ).mul(-b.supportSign);
-        } else if (b.bulgeSign != 0.0) {
+        } else if (b.bulgeSign != 0.0 && Math.abs(along) < 0.5) {
             bulgeDir = new Vector3d(b.axisX, b.axisY, b.axisZ).mul(b.bulgeSign);
         } else {
-            double s = (keel != null && worldNormal.x * keel.x + worldNormal.z * keel.z < 0) ? -1.0 : 1.0;
-            bulgeDir = new Vector3d(b.axisX, b.axisY, b.axisZ).mul(s);
+            bulgeDir = new Vector3d(b.axisX, b.axisY, b.axisZ).mul(along < 0 ? -1.0 : 1.0);
         }
 
         double depth = fill * maxDepth(b);
@@ -364,12 +394,14 @@ public class SailShaderState {
         if (data == null || now < data.lastScan || now - data.lastScan >= SCAN_INTERVAL) {
             SailData newData = compute(sub, now);
             if (data != null) {
+                newData.heading = data.heading;
                 for (SailBox oldBox : data.sails) {
                     boolean found = false;
                     for (SailBox newBox : newData.sails) {
                         if (newBox.matches(oldBox)) {
                             newBox.startTick = oldBox.startTick;
                             newBox.smoothedPower = oldBox.smoothedPower;
+                            newBox.bulgeSign = oldBox.bulgeSign;
                             newBox.lastUpdate = oldBox.lastUpdate;
                             newBox.furlAmount = oldBox.furlAmount;
                             newBox.furlLastMs = oldBox.furlLastMs;
