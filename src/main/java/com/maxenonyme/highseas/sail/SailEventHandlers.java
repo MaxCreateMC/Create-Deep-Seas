@@ -46,7 +46,7 @@ public class SailEventHandlers {
                 
                 Quaternionf particleOrientation = new Quaternionf();
                 parentLevel.sendParticles(new GustParticleData(particleOrientation), localPos.x, localPos.y, localPos.z, 1, 0, 0, 0, 0);
-                parentLevel.sendParticles(new AirPoofParticleData(), localPos.x, localPos.y, localPos.z, 4, 0.5, 0.5, 0.5, 0);
+                parentLevel.sendParticles(AirPoofParticleData.INSTANCE, localPos.x, localPos.y, localPos.z, 4, 0.5, 0.5, 0.5, 0);
                 
                 SailWindRegistry.addDecayingSail(ship.getUniqueId(), group, time);
                 break;
